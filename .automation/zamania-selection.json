@@ -1,12 +1,1 @@
-{
-  "status": "published",
-  "choice": "1",
-  "proposal_date": "2026-06-29",
-  "published_at": "2026-06-29T12:05:00Z",
-  "slug": "ia-triage-priorisation-demandes-clients",
-  "links": {
-    "fr": "https://zamania.fr/blog/ia-triage-priorisation-demandes-clients.html",
-    "en": "https://zamania.fr/en/blog/ia-triage-priorisation-demandes-clients.html",
-    "ar": "https://zamania.fr/ar/blog/ia-triage-priorisation-demandes-clients.html"
-  }
-}
+{"status":"published","choice":"2","proposal_date":"2026-11-08","published_at":"2026-11-08T21:18:42Z","slug":"crm-erp-donnees-contradictoires-agent-ia-reconciliation","links":{"fr":"https://zamania.fr/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html","en":"https://zamania.fr/en/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html","ar":"https://zamania.fr/ar/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html"}}

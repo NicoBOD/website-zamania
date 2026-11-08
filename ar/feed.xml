@@ -7,7 +7,15 @@
         <atom:link href="https://zamania.fr/ar/feed.xml" rel="self" type="application/rss+xml"/>
         <description>أتمتة الذكاء الاصطناعي للشركات الصغيرة والمتوسطة: تحليلات وحالات استخدام وممارسات عملية.</description>
         <language>ar</language>
-        <lastBuildDate>Sat, 19 Sep 2026 08:00:00 +0200</lastBuildDate>
+        <lastBuildDate>Sun, 08 Nov 2026 08:00:00 +0200</lastBuildDate>
+        <item>
+            <title>نظام CRM ونظام ERP لا يتحدثان معاً: كلفة البيانات المتضاربة وكيف يوحّد وكيل ذكاء اصطناعي أنظمتكم</title>
+            <link>https://zamania.fr/ar/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html</link>
+            <guid isPermaLink="true">https://zamania.fr/ar/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html</guid>
+            <description>ثلاث نسخ مختلفة للعميل نفسه في CRM وERP والفوترة؟ اكتشفوا كيف يوحّد وكيل الذكاء الاصطناعي بياناتكم ويحمي قراراتكم من الأخطاء المكلفة.</description>
+            <enclosure url="https://zamania.fr/images/blog/img-crm-erp-donnees-contradictoires-agent-ia-reconciliation.jpg" type="image/jpeg" length="0"/>
+            <pubDate>Sun, 08 Nov 2026 08:00:00 +0200</pubDate>
+        </item>
         <item>
             <title>لا تتركوا رسالة واتساب بلا جواب: وكيل ذكاء اصطناعي يردّ ويُسعّر ويُسجّل على مدار الساعة</title>
             <link>https://zamania.fr/ar/blog/agent-whatsapp-ia-reponse-clients-24-7.html</link>

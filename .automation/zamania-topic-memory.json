@@ -1,7 +1,7 @@
 {
   "project": "zamania-blog",
   "version": 1,
-  "updated_at": "2026-09-19T03:22:51+00:00",
+  "updated_at": "2026-11-08T21:18:42+00:00",
   "rules": {
     "recent_window": 2,
     "history_window": 6,
@@ -508,6 +508,31 @@
         "fr": "https://zamania.fr/blog/agent-whatsapp-ia-reponse-clients-24-7.html",
         "en": "https://zamania.fr/en/blog/agent-whatsapp-ia-reponse-clients-24-7.html",
         "ar": "https://zamania.fr/ar/blog/agent-whatsapp-ia-reponse-clients-24-7.html"
+      }
+    },
+    {
+      "slug": "crm-erp-donnees-contradictoires-agent-ia-reconciliation",
+      "published_at": "2026-11-08T21:18:42Z",
+      "title_fr": "CRM et ERP qui ne se parlent pas : le coût des données contradictoires et comment un agent IA réconcilie vos systèmes",
+      "summary_fr": "Disposer d'une source de vérité fiable entre vos outils, sans refondre votre système d'information, et éviter les erreurs de commande, de relance et de facturation.",
+      "angle": "Quand le CRM affiche un client, l'ERP une autre version et la facturation une troisième, chaque décision devient incertaine. L'article présente une couche de synchronisation pilotée par agent IA : détection des écarts, règles de priorité entre systèmes, et escalade vers un humain seulement en cas de conflit réel.",
+      "business_positioning": "Fiabiliser le socle de données pour sécuriser la croissance : meilleure qualité de service, moins de litiges clients, et une base saine pour que les futurs projets IA produisent des résultats exploitables.",
+      "theme_family": "crm-erp-data-consistency",
+      "angle_family": null,
+      "keywords": [
+        "synchronisation CRM ERP",
+        "qualité des données",
+        "intégration applicative",
+        "source de vérité",
+        "agent IA",
+        "système d'information PME"
+      ],
+      "proposal_date": "2026-11-08",
+      "choice": "2",
+      "links": {
+        "fr": "https://zamania.fr/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html",
+        "en": "https://zamania.fr/en/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html",
+        "ar": "https://zamania.fr/ar/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html"
       }
     }
   ]

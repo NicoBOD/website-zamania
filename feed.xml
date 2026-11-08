@@ -7,7 +7,15 @@
         <atom:link href="https://zamania.fr/feed.xml" rel="self" type="application/rss+xml"/>
         <description>Automatisation IA pour TPE et PME : analyses, cas d'usage et bonnes pratiques pour gagner du temps et de la marge.</description>
         <language>fr</language>
-        <lastBuildDate>Sat, 19 Sep 2026 08:00:00 +0200</lastBuildDate>
+        <lastBuildDate>Sun, 08 Nov 2026 08:00:00 +0200</lastBuildDate>
+        <item>
+            <title>CRM et ERP qui ne se parlent pas : le coût des données contradictoires et comment un agent IA réconcilie vos systèmes</title>
+            <link>https://zamania.fr/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html</link>
+            <guid isPermaLink="true">https://zamania.fr/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html</guid>
+            <description>Trois versions du même client dans le CRM, l'ERP et la facturation ? Découvrez comment un agent IA réconcilie vos données et sécurise vos décisions.</description>
+            <enclosure url="https://zamania.fr/images/blog/img-crm-erp-donnees-contradictoires-agent-ia-reconciliation.jpg" type="image/jpeg" length="0"/>
+            <pubDate>Sun, 08 Nov 2026 08:00:00 +0200</pubDate>
+        </item>
         <item>
             <title>Ne laissez plus un message WhatsApp sans réponse : l'agent IA qui répond, chiffre et enregistre 24h/24</title>
             <link>https://zamania.fr/blog/agent-whatsapp-ia-reponse-clients-24-7.html</link>
