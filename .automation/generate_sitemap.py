@@ -24,6 +24,9 @@ from article_index import LANGS, SITE_URL, all_articles  # noqa: E402
 LEGAL_PAGES = ['cgu.html', 'cgv.html', 'mentions-legales.html',
                'politique-de-confidentialite.html', 'charte-ia-ethique.html']
 
+# Pages dédiées (publicités), en français seulement.
+LANDING_PAGES = ['remise-en-ordre/', 'artisans/']
+
 # Pages trilingues hors blog : chemin par langue.
 CONTACT_PAGES = {'fr': 'contact.html', 'en': 'en/contact.html', 'ar': 'ar/contact.html'}
 
@@ -92,6 +95,9 @@ def build_sitemap(base: Path) -> str:
     for lang in LANGS:
         entries.append(url_entry(contact_alts[lang], changefreq='yearly',
                                  priority='0.6', alternates=contact_alts))
+    for page in LANDING_PAGES:
+        entries.append(url_entry(f'{SITE_URL}/{page}', changefreq='monthly',
+                                 priority='0.8'))
     for page in LEGAL_PAGES:
         entries.append(url_entry(f'{SITE_URL}/{page}', changefreq='yearly',
                                  priority='0.3'))

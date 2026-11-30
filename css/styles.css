@@ -401,11 +401,12 @@ header.scrolled {
 /* Bouton principal (accent) */
 .btn-primary {
     background: var(--accent);
-    color: white;
+    color: #1a2332;   /* texte foncé sur l'or : lisible (contraste ≥ 7:1) */
 }
 
 .btn-primary:hover {
     background: var(--primary);
+    color: #ffffff;
     transform: translateY(-3px) scale(1.05);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
@@ -1138,7 +1139,7 @@ footer {
 /* Bouton accepter */
 .cookie-btn-accept {
     background: var(--accent);
-    color: white;
+    color: #1a2332;   /* texte foncé sur l'or : lisible */
 }
 
 .cookie-btn-accept:hover {
@@ -1490,6 +1491,12 @@ footer {
 .btn:hover::before {
     width: 300px;
     height: 300px;
+}
+
+/* La 2e définition de .btn (ci-dessus) remettait la bordure à
+   « transparent » : on rend au bouton secondaire son contour or. */
+.btn.btn-secondary {
+    border-color: var(--accent);
 }
 
 /* Style "light" utilisé par le bouton */
@@ -2036,5 +2043,105 @@ footer {
     .carousel-card:hover {
         transition: none;
         transform: none;
+    }
+}
+
+
+/* ==========================================
+   SECTION « POUR QUI ? » (ACCUEIL FR)
+   ==========================================
+   Deux cartes qui mènent aux pages dédiées :
+   /remise-en-ordre/ (PME) et /artisans/ (BTP).
+   ========================================== */
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.audience-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.audience-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 36px rgba(15, 20, 25, 0.12);
+}
+
+.audience-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.audience-card h3 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.audience-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.audience-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-weight: 600;
+    color: #87611f;      /* or foncé : lisible sur fond clair */
+}
+
+[data-theme="dark"] .audience-link {
+    color: var(--accent);
+}
+
+.audience-link svg {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.audience-card:hover .audience-link svg {
+    transform: translateX(4px);
+}
+
+.audience-note {
+    margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .audience-card:hover {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+    .audience-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .audience-card,
+    .audience-link svg {
+        transition: none;
     }
 }

@@ -810,6 +810,16 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://zamania.fr/contact.html"/>
     </url>
     <url>
+        <loc>https://zamania.fr/remise-en-ordre/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://zamania.fr/artisans/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://zamania.fr/cgu.html</loc>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
