@@ -331,12 +331,15 @@
                         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sans engagement</li>
                         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Réponse sous 24&nbsp;h</li>
                     </ul>
+                    <p class="lp-direct">Vous préférez choisir votre créneau tout de suite&nbsp;? <a href="https://cal.com/zamania/diagnostic-flash" data-booking target="_blank" rel="noopener">Voir les créneaux libres</a></p>
                 </div>
 
-                <!-- Même formulaire que contact.html (js/contact-form.js, envoi Formspree).
+                <!-- Même formulaire que contact.html (js/contact-form.js : Formspree + réponse automatique n8n ;
+                     après l'envoi, bouton « Choisir mon créneau » de js/booking.js).
                      Le champ « source » indique de quelle page vient la demande. -->
                 <form class="contact-form lp-form" method="post" novalidate
-                      data-success="Merci, votre demande est bien partie. Je vous réponds sous 24 h pour fixer le créneau de 30 minutes."
+                      data-success="Merci, votre demande est bien partie. Choisissez maintenant votre créneau de 30 minutes (le lien vous arrive aussi par e-mail)."
+                      data-booking-class="lp-btn"
                       data-error="L'envoi a échoué. Réessayez dans un instant ou écrivez directement à contact@zamania.fr."
                       data-mail-subject="Diagnostic gratuit – Remise en ordre"
                       data-label-name="Nom"
@@ -388,6 +391,7 @@
 
     <script src="/js/theme.js" defer></script>
     <script src="/js/scrolled-effect.js" defer></script>
+    <script src="/js/booking.js" defer></script>
     <script src="/js/contact-form.js" defer></script>
     <script src="/js/analytics.js" defer></script>
     <script src="/js/consent.js" data-page="remise-en-ordre" defer></script>

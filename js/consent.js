@@ -17,7 +17,10 @@
      - Lead     : le formulaire a été envoyé AVEC SUCCÈS (événement
                   « zamania:lead-sent » émis par js/contact-form.js),
                   avec content_name = nom de la page (attribut data-page
-                  de la balise <script>).
+                  de la balise <script>) ;
+     - Schedule : un créneau a été réservé dans l'agenda Cal.com ouvert
+                  depuis la page (événement « zamania:rdv-booked » émis
+                  par js/booking.js).
 
    Le choix est conservé dans le stockage local du navigateur
    (clé « zamania-consent »), jamais dans un cookie.
@@ -111,6 +114,13 @@
     document.addEventListener('zamania:lead-sent', function () {
         if (readChoice() === 'granted' && pixelLoaded && window.fbq) {
             window.fbq('track', 'Lead', { content_name: pageName });
+        }
+    });
+
+    /* Créneau réservé dans l'agenda Cal.com ouvert depuis la page (js/booking.js). */
+    document.addEventListener('zamania:rdv-booked', function () {
+        if (readChoice() === 'granted' && pixelLoaded && window.fbq) {
+            window.fbq('track', 'Schedule', { content_name: pageName });
         }
     });
 

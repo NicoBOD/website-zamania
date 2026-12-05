@@ -1299,6 +1299,10 @@ footer {
 .form-status.success { color: #4caf50; }
 .form-status.error { color: #e57373; }
 
+/* Après l'envoi : bouton « Choisir mon créneau » (js/booking.js) */
+.form-booking { margin: 0; }
+.form-booking a { display: inline-block; }
+
 .contact-direct {
     margin-top: 28px;
     text-align: center;

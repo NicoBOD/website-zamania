@@ -1,18 +1,24 @@
 /* ==========================================
    FORMULAIRE DE CONTACT
    ==========================================
-   Envoi du formulaire statique vers un service compatible
-   (Formspree, Web3Forms...). Configuration en UNE ligne ci-dessous.
+   Chaque demande part en parallèle vers deux destinations :
+     1. Formspree (FORM_ENDPOINT) : archive des demandes + e-mail de Formspree ;
+     2. n8n (AUTO_REPLY_ENDPOINT, workflow « ZamanIA – Demandes du site ») :
+        réponse automatique au prospect avec le lien pour choisir son
+        créneau, et alerte immédiate au propriétaire.
+   La demande est considérée comme reçue dès que la PREMIÈRE des deux répond
+   (l'autre continue en arrière-plan) : une panne, un serveur muet (délai de
+   15 s) ou le plafond mensuel de Formspree ne perdent aucun prospect.
 
-   Tant que FORM_ENDPOINT est vide, le bouton compose un e-mail
-   (repli mailto) : le site reste fonctionnel sans configuration.
+   Après l'envoi : bouton « Choisir mon créneau » (js/booking.js, Cal.com)
+   et événement « zamania:lead-sent » (js/consent.js : pixel Meta « Lead »).
 
-   Activation (5 minutes) :
-     1. créer un formulaire sur https://formspree.io (gratuit) ;
-     2. coller son URL ici, ex. : 'https://formspree.io/f/abcdwxyz'.
+   Tant que FORM_ENDPOINT et AUTO_REPLY_ENDPOINT sont vides, le bouton
+   compose un e-mail (repli mailto) : le site reste fonctionnel.
    ========================================== */
 
 const FORM_ENDPOINT = 'https://formspree.io/f/xeewlejp';
+const AUTO_REPLY_ENDPOINT = 'https://n8n.zamania.fr/webhook/zamania-demande';
 
 (function () {
     'use strict';
@@ -22,6 +28,13 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xeewlejp';
 
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('button[type="submit"]');
+    const lang = (document.documentElement.lang || 'fr').slice(0, 2);
+
+    const BOOKING_LABELS = {
+        fr: 'Choisir mon créneau',
+        en: 'Pick my time slot',
+        ar: 'اختيار موعدي'
+    };
 
     function show(kind, message) {
         status.className = 'form-status ' + kind;
@@ -42,6 +55,61 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xeewlejp';
             + '&body=' + encodeURIComponent(lines.join('\n'));
     }
 
+    /* Délai maximal d'un envoi : un serveur qui ne répond pas ne bloque pas le visiteur. */
+    const SEND_TIMEOUT_MS = 15000;
+
+    function timeoutSignal() {
+        return (window.AbortSignal && AbortSignal.timeout) ? AbortSignal.timeout(SEND_TIMEOUT_MS) : undefined;
+    }
+
+    /* Formspree : réponse JSON, échec si le statut n'est pas 2xx. */
+    function sendToFormspree(fields) {
+        return fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            body: fields,
+            headers: { 'Accept': 'application/json' },
+            signal: timeoutSignal()
+        }).then(function (response) {
+            if (!response.ok) throw new Error('Formspree HTTP ' + response.status);
+        });
+    }
+
+    /* n8n : envoi « simple » (sans pré-vol CORS), même si la page se ferme. */
+    function sendToAutoReply(fields) {
+        const payload = new URLSearchParams();
+        fields.forEach(function (value, key) {
+            if (typeof value === 'string') payload.append(key, value);
+        });
+        payload.append('lang', lang);
+        return fetch(AUTO_REPLY_ENDPOINT, {
+            method: 'POST',
+            body: payload,
+            keepalive: true,
+            signal: timeoutSignal()
+        }).then(function (response) {
+            if (!response.ok) throw new Error('n8n HTTP ' + response.status);
+        });
+    }
+
+    /* Bouton « Choisir mon créneau », pré-rempli avec le nom et l'e-mail. */
+    function showBooking(prefill) {
+        if (!window.zamaniaBooking) return;
+        let holder = form.querySelector('.form-booking');
+        if (!holder) {
+            holder = document.createElement('p');
+            holder.className = 'form-booking';
+            status.insertAdjacentElement('afterend', holder);
+        }
+        const link = document.createElement('a');
+        link.className = form.dataset.bookingClass || 'btn btn-light';
+        link.href = window.zamaniaBooking.url(prefill);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('data-booking', '');
+        link.textContent = form.dataset.bookingLabel || BOOKING_LABELS[lang] || BOOKING_LABELS.fr;
+        holder.replaceChildren(link);
+    }
+
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!form.reportValidity()) return;
@@ -49,22 +117,30 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xeewlejp';
         const fields = new FormData(form);
         if (fields.get('_gotcha')) return;          /* robot pris au piège */
 
-        if (!FORM_ENDPOINT) {
+        if (!FORM_ENDPOINT && !AUTO_REPLY_ENDPOINT) {
             mailtoFallback(fields);
             return;
         }
 
+        const prefill = {
+            name: fields.get('name'),
+            email: fields.get('email'),
+            entreprise: fields.get('company')
+        };
+
         submit.disabled = true;
         show('', '…');
         try {
-            const response = await fetch(FORM_ENDPOINT, {
-                method: 'POST',
-                body: fields,
-                headers: { 'Accept': 'application/json' }
-            });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const sends = [];
+            if (FORM_ENDPOINT) sends.push(sendToFormspree(fields));
+            if (AUTO_REPLY_ENDPOINT) sends.push(sendToAutoReply(fields));
+            /* La première destination qui répond « OK » suffit pour l'interface :
+               l'autre envoi continue en arrière-plan. Échec seulement si toutes
+               échouent (ou dépassent le délai). */
+            await Promise.any(sends);
             form.reset();
             show('success', form.dataset.success || 'OK');
+            showBooking(prefill);
             /* Demande réellement reçue : js/consent.js peut compter un « Lead »
                (uniquement si le visiteur a accepté la mesure des publicités). */
             form.dispatchEvent(new CustomEvent('zamania:lead-sent', { bubbles: true }));
