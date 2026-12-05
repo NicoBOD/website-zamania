@@ -1,0 +1,183 @@
+/* ==========================================
+   BANDEAU DE CONSENTEMENT (pixel Meta)
+   ==========================================
+   Pages : /remise-en-ordre/, /artisans/, /contact.html
+   Script : js/consent.js (construit le bandeau).
+
+   Carte posée en bas à droite sur grand écran
+   (loin du bouton principal du héros),
+   feuille pleine largeur en bas sur téléphone.
+   Pas de voile ni de blocage : la page reste
+   lisible et utilisable sans répondre.
+
+   « Refuser » et « Accepter » ont exactement
+   le même style : aucun bouton n'est mis en avant.
+   ========================================== */
+
+.consent {
+    --consent-bg: var(--surface);
+    --consent-ink: var(--text-primary);
+    --consent-muted: var(--text-secondary);
+    --consent-line: var(--border);
+    --consent-link: #87611f;               /* or foncé, contraste ≥ 4.5:1 sur blanc */
+    --consent-shadow: 0 18px 40px -12px rgba(15, 20, 25, 0.28), 0 2px 6px rgba(15, 20, 25, 0.08);
+
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 1500;
+    width: min(26rem, calc(100vw - 2rem));
+    padding: 1.35rem 1.4rem 1.1rem;
+    border-radius: 14px;
+    background: var(--consent-bg);
+    color: var(--consent-ink);
+    box-shadow: var(--consent-shadow);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.consent[hidden] {
+    display: none;
+}
+
+.consent.is-open {
+    opacity: 1;
+    transform: none;
+}
+
+[data-theme="dark"] .consent {
+    --consent-link: var(--accent);
+    --consent-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border);
+}
+
+/* Préfixe .consent : passe devant « .lp p » de landing.css */
+.consent .consent-title {
+    max-width: none;
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--consent-ink);
+}
+
+.consent-title:focus {
+    outline: none;
+}
+
+.consent-title:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.consent .consent-text,
+.consent .consent-note {
+    max-width: none;
+    margin: 0;
+    color: var(--consent-muted);
+}
+
+.consent-text a {
+    color: var(--consent-link);
+    font-weight: 500;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.consent-text a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* Deux boutons jumeaux, côte à côte */
+.consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin: 1.1rem 0 0.8rem;
+}
+
+.consent-btn {
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--consent-ink);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--consent-ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.consent-btn:hover {
+    background: var(--consent-ink);
+    color: var(--consent-bg);
+    transform: translateY(-1px);
+}
+
+.consent-btn:active {
+    transform: translateY(0);
+}
+
+.consent-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.consent .consent-note {
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Bouton « Gérer les cookies » du pied de page : il a l'air d'un lien */
+.consent-open {
+    display: inline-block;
+    padding: 0.6rem 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.consent-open:hover {
+    text-decoration: underline;
+}
+
+.consent-open:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Téléphone : feuille collée en bas, pleine largeur */
+@media (max-width: 560px) {
+    .consent {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        padding: 1.15rem 1rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+        border-radius: 14px 14px 0 0;
+        font-size: 0.92rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .consent,
+    .consent-btn {
+        transition: none;
+    }
+    .consent {
+        transform: none;
+    }
+}
+
+/* Pied de page de contact.html : même couleur que le lien voisin */
+.footer-bottom .consent-open {
+    color: var(--accent);
+}

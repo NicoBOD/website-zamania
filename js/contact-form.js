@@ -65,6 +65,9 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xeewlejp';
             if (!response.ok) throw new Error('HTTP ' + response.status);
             form.reset();
             show('success', form.dataset.success || 'OK');
+            /* Demande réellement reçue : js/consent.js peut compter un « Lead »
+               (uniquement si le visiteur a accepté la mesure des publicités). */
+            form.dispatchEvent(new CustomEvent('zamania:lead-sent', { bubbles: true }));
         } catch (err) {
             show('error', form.dataset.error || 'Erreur');
         } finally {
