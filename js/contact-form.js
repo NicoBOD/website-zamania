@@ -6,8 +6,9 @@
      2. n8n (AUTO_REPLY_ENDPOINT, workflow « ZamanIA – Demandes du site ») :
         réponse automatique au prospect avec le lien pour choisir son
         créneau, et alerte immédiate au propriétaire.
-   La demande est considérée comme reçue si AU MOINS UNE des deux répond :
-   une panne (ou le plafond mensuel de Formspree) ne perd aucun prospect.
+   La demande est considérée comme reçue dès que la PREMIÈRE des deux répond
+   (l'autre continue en arrière-plan) : une panne, un serveur muet (délai de
+   15 s) ou le plafond mensuel de Formspree ne perdent aucun prospect.
 
    Après l'envoi : bouton « Choisir mon créneau » (js/booking.js, Cal.com)
    et événement « zamania:lead-sent » (js/consent.js : pixel Meta « Lead »).
@@ -54,12 +55,20 @@ const AUTO_REPLY_ENDPOINT = 'https://n8n.zamania.fr/webhook/zamania-demande';
             + '&body=' + encodeURIComponent(lines.join('\n'));
     }
 
+    /* Délai maximal d'un envoi : un serveur qui ne répond pas ne bloque pas le visiteur. */
+    const SEND_TIMEOUT_MS = 15000;
+
+    function timeoutSignal() {
+        return (window.AbortSignal && AbortSignal.timeout) ? AbortSignal.timeout(SEND_TIMEOUT_MS) : undefined;
+    }
+
     /* Formspree : réponse JSON, échec si le statut n'est pas 2xx. */
     function sendToFormspree(fields) {
         return fetch(FORM_ENDPOINT, {
             method: 'POST',
             body: fields,
-            headers: { 'Accept': 'application/json' }
+            headers: { 'Accept': 'application/json' },
+            signal: timeoutSignal()
         }).then(function (response) {
             if (!response.ok) throw new Error('Formspree HTTP ' + response.status);
         });
@@ -75,7 +84,8 @@ const AUTO_REPLY_ENDPOINT = 'https://n8n.zamania.fr/webhook/zamania-demande';
         return fetch(AUTO_REPLY_ENDPOINT, {
             method: 'POST',
             body: payload,
-            keepalive: true
+            keepalive: true,
+            signal: timeoutSignal()
         }).then(function (response) {
             if (!response.ok) throw new Error('n8n HTTP ' + response.status);
         });
@@ -124,10 +134,10 @@ const AUTO_REPLY_ENDPOINT = 'https://n8n.zamania.fr/webhook/zamania-demande';
             const sends = [];
             if (FORM_ENDPOINT) sends.push(sendToFormspree(fields));
             if (AUTO_REPLY_ENDPOINT) sends.push(sendToAutoReply(fields));
-            const results = await Promise.allSettled(sends);
-            if (!results.some(function (r) { return r.status === 'fulfilled'; })) {
-                throw new Error('aucune destination n\'a reçu la demande');
-            }
+            /* La première destination qui répond « OK » suffit pour l'interface :
+               l'autre envoi continue en arrière-plan. Échec seulement si toutes
+               échouent (ou dépassent le délai). */
+            await Promise.any(sends);
             form.reset();
             show('success', form.dataset.success || 'OK');
             showBooking(prefill);
