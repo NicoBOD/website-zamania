@@ -820,6 +820,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://zamania.fr/automatisation/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://zamania.fr/cgu.html</loc>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>

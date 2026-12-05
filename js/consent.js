@@ -2,7 +2,8 @@
    CONSENTEMENT AUX COOKIES + PIXEL META
    ==========================================
    Utilisé uniquement sur les pages qui servent de destination aux
-   publicités Meta : /remise-en-ordre/, /artisans/ et /contact.html.
+   publicités Meta : /remise-en-ordre/, /artisans/, /automatisation/
+   et /contact.html.
 
    Règles (recommandations CNIL) :
      - le pixel Meta n'est JAMAIS chargé avant un clic sur « Accepter » ;
