@@ -977,6 +977,22 @@
 [data-theme="dark"] .lp .form-status.success { color: #81c784; }
 .lp .form-status.error { color: var(--lp-risk-high); }
 
+/* Après l'envoi : bouton « Choisir mon créneau » (js/booking.js) */
+.lp-form .form-booking { margin: 0; }
+.lp-form .form-booking .lp-btn { width: 100%; }
+
+/* Lien direct vers l'agenda, sous les garanties du dernier appel */
+.lp-direct {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+}
+
+.lp-direct a {
+    color: var(--lp-accent-ink);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
 
 /* ==========================================
    10. PIED DE PAGE
