@@ -979,7 +979,7 @@
 
 /* Après l'envoi : bouton « Choisir mon créneau » (js/booking.js) */
 .lp-form .form-booking { margin: 0; }
-.lp-form .form-booking .lp-btn { width: 100%; }
+.lp-form .form-booking .lp-btn { width: 100%; justify-content: center; text-align: center; }
 
 /* Lien direct vers l'agenda, sous les garanties du dernier appel */
 .lp-direct {
