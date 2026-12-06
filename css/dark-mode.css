@@ -193,6 +193,17 @@
     transition: opacity 0.3s ease;
 }
 
+/* Sélecteur de langue en mode sombre */
+[data-theme="dark"] .lang-globe,
+[data-theme="dark"] .lang-check {
+    color: var(--accent);
+}
+
+[data-theme="dark"] .lang-menu {
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
 
 /* ==========================================
    NOTES SUR L'ACCESSIBILITÉ
