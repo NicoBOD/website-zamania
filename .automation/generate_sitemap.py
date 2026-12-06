@@ -24,8 +24,8 @@ from article_index import LANGS, SITE_URL, all_articles  # noqa: E402
 LEGAL_PAGES = ['cgu.html', 'cgv.html', 'mentions-legales.html',
                'politique-de-confidentialite.html', 'charte-ia-ethique.html']
 
-# Pages dédiées (publicités), en français seulement.
-LANDING_PAGES = ['remise-en-ordre/', 'artisans/', 'automatisation/']
+# Pages dédiées (publicités et bio réseaux), en français seulement.
+LANDING_PAGES = ['remise-en-ordre/', 'artisans/', 'automatisation/', 'liens/']
 
 # Pages trilingues hors blog : chemin par langue.
 CONTACT_PAGES = {'fr': 'contact.html', 'en': 'en/contact.html', 'ar': 'ar/contact.html'}

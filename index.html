@@ -104,6 +104,7 @@
     
     <!-- Lien vers la feuille de style pour le mode sombre -->
     <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/consent.css">
     
     <!-- Données structurées Schema.org pour le SEO -->
     <script type="application/ld+json">
@@ -970,35 +971,23 @@
 
         <!-- Bas du pied de page avec copyright -->
         <div class="footer-bottom">
-            <p>&copy; 2026 Zaman<span class="highlight-ia">IA</span>. Tous droits réservés. | <a href="/mentions-legales.html">Mentions légales</a> | <a href="/cgv.html">CGV</a> | <a href="/cgu.html">CGU</a> | <a href="/politique-de-confidentialite.html">Politique de confidentialité</a> | <a href="/charte-ia-ethique.html">Charte IA éthique</a></p>
+            <p>&copy; 2026 Zaman<span class="highlight-ia">IA</span>. Tous droits réservés. | <a href="/mentions-legales.html">Mentions légales</a> | <a href="/cgv.html">CGV</a> | <a href="/cgu.html">CGU</a> | <a href="/politique-de-confidentialite.html">Politique de confidentialité</a> | <a href="/charte-ia-ethique.html">Charte IA éthique</a> | <button type="button" class="consent-open" data-consent-open>Gérer les cookies</button></p>
         </div>
     </footer>
-
-    <!-- Bandeau d'information (cette page n'utilise aucun cookie de suivi) -->
-    <div class="cookie-banner" id="cookieBanner">
-        <div class="cookie-content">
-            <div class="cookie-text">
-                <p>ℹ️ Cette page n'utilise aucun cookie de suivi. Vos préférences (thème clair/sombre) restent sur votre appareil et l'audience est mesurée de façon anonyme, sans cookie. <a href="/politique-de-confidentialite.html">Politique de confidentialité</a>.</p>
-            </div>
-            <div class="cookie-buttons">
-                <button class="cookie-btn cookie-btn-accept" id="acknowledgeNotice">J'ai compris</button>
-            </div>
-        </div>
-    </div>
 
     <!-- Chargement des scripts JavaScript externes -->
     
     <!-- defer permet de charger le script en parallèle et de l'exécuter après le parsing du HTML -->
     <script src="js/theme.js" defer></script>
-    <script src="js/cookies.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/animations.js" defer></script>
     <script src="js/scrolled-effect.js" defer></script>
     <script src="js/faq.js" defer></script>
     <script src="js/canvas-network.js" defer></script>
     <script src="js/home-articles.js" defer></script>
-    
+    <script src="js/booking.js" defer></script>
     <script src="js/analytics.js" defer></script>
+    <script src="js/consent.js" data-page="accueil" defer></script>
 </body>
 
 </html>
