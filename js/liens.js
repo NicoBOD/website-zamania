@@ -4,12 +4,16 @@
    Par défaut, les liens de /liens/ portent utm_source=social
    pour ne jamais attribuer à tort un clic Facebook ou direct
    à Instagram. Si l'URL entrante (?utm_source= ou ?src=) ou
-   le référent du navigateur prouve l'origine (Instagram ou
+   le domaine exact du référent prouve l'origine (Instagram ou
    Facebook), ce script affine utm_source sur les liens sortants.
    ========================================== */
 
 (function () {
     'use strict';
+
+    function matchesDomain(host, domain) {
+        return host === domain || host.endsWith('.' + domain);
+    }
 
     let detected = '';
     try {
@@ -22,8 +26,8 @@
     if (!detected && document.referrer) {
         try {
             const host = new URL(document.referrer).hostname.toLowerCase();
-            if (host.includes('instagram.com')) detected = 'instagram';
-            else if (host.includes('facebook.com') || host.includes('fb.com')) detected = 'facebook';
+            if (matchesDomain(host, 'instagram.com')) detected = 'instagram';
+            else if (matchesDomain(host, 'facebook.com') || matchesDomain(host, 'fb.com')) detected = 'facebook';
         } catch (err) { /* ignore */ }
     }
 
