@@ -37,19 +37,23 @@ const backdrop = document.querySelector('.nav-backdrop');       // Fond sombre d
  * - Empêche le scroll du body quand le menu est ouvert
  */
 function toggleMenu() {
+    // Ferme le menu de langue s'il était ouvert
+    document.querySelectorAll('.lang-dropdown.open').forEach(dropdown => {
+        dropdown.classList.remove('open');
+        const btn = dropdown.querySelector('.lang-btn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+
     // toggle() ajoute la classe si elle n'existe pas, la retire sinon
     navLinks.classList.toggle('active');
     backdrop.classList.toggle('active');
     
-    // Change l'icône du bouton selon l'état du menu
-    // Si le menu a la classe 'active', affiche ✕, sinon affiche ☰
-    mobileBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+    const isOpen = navLinks.classList.contains('active');
+    mobileBtn.textContent = isOpen ? '✕' : '☰';
+    mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     
     // Gestion du scroll du body
-    // Si le menu est ouvert (active), empêche le scroll de la page
-    // overflow: 'hidden' cache la scrollbar et empêche le défilement
-    // '' restaure la valeur par défaut (permet le scroll)
-    document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
 /**
@@ -150,6 +154,76 @@ window.addEventListener('scroll', () => {
     // Si scrolled est true, ajoute la classe 'scrolled'
     // Si scrolled est false, retire la classe 'scrolled'
     header.classList.toggle('scrolled', scrolled);
+});
+
+
+// ==========================================
+// 4. SÉLECTEUR DE LANGUE (BOUTON UNIQUE)
+// ==========================================
+
+document.querySelectorAll('.lang-dropdown').forEach(dropdown => {
+    const btn = dropdown.querySelector('.lang-btn');
+    const options = Array.from(dropdown.querySelectorAll('.lang-option'));
+    if (!btn || !options.length) return;
+
+    function setOpen(open) {
+        dropdown.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains('open'));
+    });
+
+    dropdown.addEventListener('keydown', (e) => {
+        const isOpen = dropdown.classList.contains('open');
+        const currentIndex = options.indexOf(document.activeElement);
+
+        if (e.key === 'Escape' && isOpen) {
+            e.preventDefault();
+            setOpen(false);
+            btn.focus();
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (!isOpen) {
+                setOpen(true);
+                options[0].focus();
+            } else {
+                options[(currentIndex + 1) % options.length].focus();
+            }
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!isOpen) {
+                setOpen(true);
+                options[options.length - 1].focus();
+            } else {
+                options[(currentIndex - 1 + options.length) % options.length].focus();
+            }
+        } else if (e.key === 'Home' && isOpen) {
+            e.preventDefault();
+            options[0].focus();
+        } else if (e.key === 'End' && isOpen) {
+            e.preventDefault();
+            options[options.length - 1].focus();
+        }
+    });
+
+    dropdown.addEventListener('focusout', (e) => {
+        if (!dropdown.contains(e.relatedTarget)) {
+            setOpen(false);
+        }
+    });
+});
+
+document.addEventListener('click', (e) => {
+    document.querySelectorAll('.lang-dropdown.open').forEach(dropdown => {
+        if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('open');
+            const btn = dropdown.querySelector('.lang-btn');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+    });
 });
 
 

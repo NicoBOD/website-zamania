@@ -67,15 +67,20 @@
                         <span class="theme-toggle-slider"><span class="theme-toggle-icon">🌙</span></span>
                     </button>
                 </li>
-                <li class="lang-switch">
-                    <a href="../../blog/index.html" title="Version française">FR</a>
-                    <span style="color: var(--text-secondary); margin: 0 5px;">|</span>
-                    <a href="index.html" style="font-weight: bold; color: var(--accent);" title="English version">EN</a>
-                    <span style="color: var(--text-secondary); margin: 0 5px;">|</span>
-                    <a href="../../ar/blog/index.html" title="Arabic version">AR</a>
-                </li>
                 <li><a href="../contact.html" class="cta-nav">Contact</a></li>
             </ul>
+            <div class="lang-dropdown">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-label="Change language (current: English)">
+                    <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span class="lang-code">EN</span>
+                    <svg class="lang-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <ul class="lang-menu" aria-label="Available languages">
+                    <li><a href="../../blog/fluidifiez-integration-onboarding-rh-agent-virtuel.html" hreflang="fr" class="lang-option"><span lang="fr" dir="ltr">Français</span></a></li>
+                    <li><a href="fluidifiez-integration-onboarding-rh-agent-virtuel.html" hreflang="en" class="lang-option active" aria-current="page"><span lang="en" dir="ltr">English</span><svg class="lang-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></a></li>
+                    <li><a href="../../ar/blog/fluidifiez-integration-onboarding-rh-agent-virtuel.html" hreflang="ar" class="lang-option"><span lang="ar" dir="rtl">العربية</span></a></li>
+                </ul>
+            </div>
             <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
         </nav>
     </header>

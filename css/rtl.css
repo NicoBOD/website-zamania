@@ -59,6 +59,11 @@ html[dir="rtl"] .theme-toggle {
     direction: ltr; 
 }
 
+/* Origine d'ouverture du menu déroulant de langue en RTL */
+html[dir="rtl"] .lang-menu {
+    transform-origin: top left;
+}
+
 /* Police spécifique pour l'arabe (déclarée dans css/fonts.css, auto-hébergée) */
 html[dir="rtl"] body,
 html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4 {
