@@ -189,7 +189,10 @@ Aucun cookie, aucune donnée personnelle : pas de bandeau de consentement à ajo
 
 Les woff2 de `fonts/` (Cormorant Garamond, Work Sans, Tajawal — licence OFL)
 ont été téléchargés depuis l'API Google Fonts puis figés dans le dépôt :
-le navigateur ne contacte plus jamais Google. Pour ajouter une graisse ou
+le navigateur ne contacte plus jamais Google. Cormorant Garamond et Work Sans
+sont des polices variables : un seul woff2 par famille et par sous-ensemble
+couvre toute la plage de graisses (`font-weight: 300 600`), d'où une seule
+déclaration `@font-face` par sous-ensemble. Pour ajouter une graisse ou
 une police, télécharger le woff2 correspondant dans `fonts/` et déclarer
 son `@font-face` dans [`css/fonts.css`](css/fonts.css).
 
