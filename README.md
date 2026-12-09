@@ -13,7 +13,7 @@ Le site est **100 % statique** (HTML/CSS/JS, sans framework ni étape de build),
 | 🇬🇧 Anglais | [zamania.fr/en/](https://zamania.fr/en/) | [en/feed.xml](https://zamania.fr/en/feed.xml) | |
 | 🇸🇦 Arabe | [zamania.fr/ar/](https://zamania.fr/ar/) | [ar/feed.xml](https://zamania.fr/ar/feed.xml) | Sens de lecture RTL (`dir="rtl"` + `css/rtl.css`) |
 
-Le blog est alimenté **automatiquement tous les 2 jours** par un agent IA (« Hermes ») qui propose des sujets, attend une validation humaine via Telegram, puis publie l'article dans les trois langues. Voir [Pipeline de publication](#-pipeline-de-publication-automatique-hermes).
+Le blog est alimenté **automatiquement le 1er de chaque mois** par un agent IA (« Hermes ») qui propose des sujets, attend une validation humaine via Telegram, puis publie l'article dans les trois langues. Voir [Pipeline de publication](#-pipeline-de-publication-automatique-hermes).
 
 ---
 
@@ -75,7 +75,7 @@ Le blog est alimenté **automatiquement tous les 2 jours** par un agent IA (« H
 
 ## 🤖 Pipeline de publication automatique (Hermes)
 
-Un agent IA publie un article de blog **tous les 2 jours**, selon ce cycle :
+Un agent IA publie un article de blog **le 1er de chaque mois**, selon ce cycle :
 
 1. **Proposition** — L'agent génère 3 sujets d'articles (`zamania-proposals-latest.json`) orientés B2B/ROI pour les décideurs de PME.
 2. **Garde-fou** — `zamania_topic_guard.py` compare les propositions à la mémoire des sujets déjà traités (`zamania-topic-memory.json`) : similarité lexicale, thèmes récurrents, fenêtres récentes. Objectif : ne jamais republier deux fois le même angle.
