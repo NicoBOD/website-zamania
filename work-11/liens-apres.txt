@@ -1,0 +1,21 @@
+[dark] /index.html : 0 ancre(s) en couleur navigateur
+[dark] /en/index.html : 0 ancre(s) en couleur navigateur
+[dark] /ar/index.html : 0 ancre(s) en couleur navigateur
+[dark] /blog/cout-saisie-manuelle.html : 0 ancre(s) en couleur navigateur
+[dark] /ar/blog/cout-saisie-manuelle.html : 0 ancre(s) en couleur navigateur
+[dark] /blog/agents-ia-levier-productivite.html : 0 ancre(s) en couleur navigateur
+[dark] /blog/agent-whatsapp-ia-reponse-clients-24-7.html : 0 ancre(s) en couleur navigateur
+    texte : rgb(201, 160, 95) / underline
+    sommaire : rgb(228, 230, 235) / none
+    partage : rgb(168, 179, 193) / underline
+[light] /index.html : 0 ancre(s) en couleur navigateur
+[light] /en/index.html : 0 ancre(s) en couleur navigateur
+[light] /ar/index.html : 0 ancre(s) en couleur navigateur
+[light] /blog/cout-saisie-manuelle.html : 0 ancre(s) en couleur navigateur
+[light] /ar/blog/cout-saisie-manuelle.html : 0 ancre(s) en couleur navigateur
+[light] /blog/agents-ia-levier-productivite.html : 0 ancre(s) en couleur navigateur
+[light] /blog/agent-whatsapp-ia-reponse-clients-24-7.html : 0 ancre(s) en couleur navigateur
+    texte : rgb(135, 97, 31) / underline
+    sommaire : rgb(26, 35, 50) / none
+    partage : rgb(90, 108, 125) / underline
+TOTAL : 0

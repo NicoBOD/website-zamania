@@ -1,0 +1,132 @@
+
+http://127.0.0.1:18092/index.html
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  [line-length] ~92 chars on 2 of 3 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~93 chars on 2 of 3 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  [nested-cards] Card inside card (and 3 more)
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+  [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  [kicker-above-heading] kicker "Nos Services IA" above h2 "Solutions d'automatisation des processus par IA"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Notre Approche" above h2 "Technologie IA + expertise humaine"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Avantages Clients" above h2 "Transformation digitale mesurable"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Cas d'usage concrets" above h2 "Des exemples d'automatisations IA"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "F.A.Q." above h2 "Questions fréquentes"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [skipped-heading] <h2> "Technologie IA + expertise humaine" followed by <h4> "Analyse & audit" (missing h3)
+    → Heading levels should not skip (e.g. h1 then h3 with no h2). Screen readers use heading hierarchy for navigation. Skipping levels breaks the document outline.
+  [skipped-heading] <h2> "Des exemples d'automatisations IA" followed by <h4> "Prospection automatisée" (missing h3)
+    → Heading levels should not skip (e.g. h1 then h3 with no h2). Screen readers use heading hierarchy for navigation. Skipping levels breaks the document outline.
+
+http://127.0.0.1:18092/blog/agent-whatsapp-ia-reponse-clients-24-7.html
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  [line-length] ~88 chars on 4 of 6 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~90 chars on 2 of 4 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~91 chars on 3 of 4 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 3 of 6 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 4 of 6 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~89 chars on 4 of 6 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~87 chars on 2 of 7 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 4 of 5 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~87 chars on 2 of 6 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~90 chars on 3 of 7 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~87 chars on 2 of 4 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~87 chars on 3 of 5 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 2 of 3 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~90 chars on 2 of 3 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 3 of 3 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~87 chars on 4 of 6 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 2 of 4 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~89 chars on 5 of 5 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~89 chars on 4 of 7 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~86 chars on 2 of 3 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~86 chars on 2 of 5 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~87 chars on 4 of 7 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 5 of 7 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 4 of 9 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~86 chars on 2 of 5 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~89 chars on 3 of 6 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~87 chars on 2 of 4 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [line-length] ~88 chars on 3 of 5 rendered lines (aim for <80)
+    → Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.
+  [skipped-heading] <h1> "Ne laissez plus un message WhatsApp sans réponse : l'agent I" followed by <h3> "Sommaire" (missing h2)
+    → Heading levels should not skip (e.g. h1 then h3 with no h2). Screen readers use heading hierarchy for navigation. Skipping levels breaks the document outline.
+
+47 anti-patterns found.
+
+── Advisory (not counted as failures) ──
+
+http://127.0.0.1:18092/index.html
+  [straggler] "temps." alone on the last of 5 lines (22% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "douceur." alone on the last of 4 lines (17% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "durable." alone on the last of 3 lines (9% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "épanouies." alone on the last of 3 lines (16% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "CRM" alone on the last of 5 lines (11% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+
+http://127.0.0.1:18092/blog/agent-whatsapp-ia-reponse-clients-24-7.html
+  [straggler] "répondre." alone on the last of 3 lines (11% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "soir." alone on the last of 2 lines (5% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "redémarre." alone on the last of 5 lines (13% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "écrit." alone on the last of 3 lines (6% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "configuration." alone on the last of 4 lines (16% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+  [straggler] "main." alone on the last of 4 lines (6% of the measure)
+    → The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.
+
+11 advisory notes. Suppress with --no-advisory.
+
+Hid the cookie notice consent banner on http://127.0.0.1:18092/index.html before scanning. Pass --no-consent-hiding to scan it.

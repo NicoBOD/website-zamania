@@ -1,0 +1,48 @@
+light  390 /index.html : data-theme=light dir=ltr débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(26, 35, 50)","bordure":"1px rgb(201, 160, 95)","taille":"351x61","centre":0}
+light  390 /en/index.html : data-theme=light dir=ltr débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(26, 35, 50)","bordure":"1px rgb(201, 160, 95)","taille":"351x61","centre":0}
+light  390 /ar/index.html : data-theme=light dir=rtl débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(26, 35, 50)","bordure":"1px rgb(201, 160, 95)","taille":"351x61","centre":0}
+light  390 /blog/agent-whatsapp-ia-reponse-clients-24-7.html : data-theme=light dir=ltr débordement=0px images cassées=0
+light  390 /ar/blog/agent-whatsapp-ia-reponse-clients-24-7.html : data-theme=light dir=rtl débordement=0px images cassées=0
+light  390 /blog/cout-saisie-manuelle.html : data-theme=light dir=ltr débordement=0px images cassées=0
+light  390 /ar/blog/cout-saisie-manuelle.html : data-theme=light dir=rtl débordement=0px images cassées=0
+light 1440 /index.html : data-theme=light dir=ltr débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(26, 35, 50)","bordure":"1px rgb(201, 160, 95)","taille":"249x61","centre":0}
+light 1440 /en/index.html : data-theme=light dir=ltr débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(26, 35, 50)","bordure":"1px rgb(201, 160, 95)","taille":"207x61","centre":0}
+light 1440 /ar/index.html : data-theme=light dir=rtl débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(26, 35, 50)","bordure":"1px rgb(201, 160, 95)","taille":"219x61","centre":0}
+light 1440 /blog/agent-whatsapp-ia-reponse-clients-24-7.html : data-theme=light dir=ltr débordement=0px images cassées=0
+light 1440 /ar/blog/agent-whatsapp-ia-reponse-clients-24-7.html : data-theme=light dir=rtl débordement=0px images cassées=0
+light 1440 /blog/cout-saisie-manuelle.html : data-theme=light dir=ltr débordement=0px images cassées=0
+light 1440 /ar/blog/cout-saisie-manuelle.html : data-theme=light dir=rtl débordement=0px images cassées=0
+      focus light lien de texte : cible=true focus-visible=true contour=solid 2px rgb(135, 97, 31) décalage=2px
+      focus light .related-card : cible=true focus-visible=true contour=solid 2px rgb(135, 97, 31) décalage=3px
+      focus light .prevnext-card : cible=true focus-visible=true contour=solid 2px rgb(135, 97, 31) décalage=3px
+dark   390 /index.html : data-theme=dark dir=ltr débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(228, 230, 235)","bordure":"1px rgb(201, 160, 95)","taille":"351x61","centre":0}
+dark   390 /en/index.html : data-theme=dark dir=ltr débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(228, 230, 235)","bordure":"1px rgb(201, 160, 95)","taille":"351x61","centre":0}
+dark   390 /ar/index.html : data-theme=dark dir=rtl débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(228, 230, 235)","bordure":"1px rgb(201, 160, 95)","taille":"351x61","centre":0}
+dark   390 /blog/agent-whatsapp-ia-reponse-clients-24-7.html : data-theme=dark dir=ltr débordement=0px images cassées=0
+dark   390 /ar/blog/agent-whatsapp-ia-reponse-clients-24-7.html : data-theme=dark dir=rtl débordement=0px images cassées=0
+dark   390 /blog/cout-saisie-manuelle.html : data-theme=dark dir=ltr débordement=0px images cassées=0
+dark   390 /ar/blog/cout-saisie-manuelle.html : data-theme=dark dir=rtl débordement=0px images cassées=0
+dark  1440 /index.html : data-theme=dark dir=ltr débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(228, 230, 235)","bordure":"1px rgb(201, 160, 95)","taille":"249x61","centre":0}
+dark  1440 /en/index.html : data-theme=dark dir=ltr débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(228, 230, 235)","bordure":"1px rgb(201, 160, 95)","taille":"207x61","centre":0}
+dark  1440 /ar/index.html : data-theme=dark dir=rtl débordement=0px images cassées=0
+      bouton : {"classe":"btn btn-secondary","style":null,"couleur":"rgb(228, 230, 235)","bordure":"1px rgb(201, 160, 95)","taille":"219x61","centre":0}
+dark  1440 /blog/agent-whatsapp-ia-reponse-clients-24-7.html : data-theme=dark dir=ltr débordement=0px images cassées=0
+dark  1440 /ar/blog/agent-whatsapp-ia-reponse-clients-24-7.html : data-theme=dark dir=rtl débordement=0px images cassées=0
+dark  1440 /blog/cout-saisie-manuelle.html : data-theme=dark dir=ltr débordement=0px images cassées=0
+dark  1440 /ar/blog/cout-saisie-manuelle.html : data-theme=dark dir=rtl débordement=0px images cassées=0
+      focus dark lien de texte : cible=true focus-visible=true contour=solid 2px rgb(201, 160, 95) décalage=2px
+      focus dark .related-card : cible=true focus-visible=true contour=solid 2px rgb(201, 160, 95) décalage=3px
+      focus dark .prevnext-card : cible=true focus-visible=true contour=solid 2px rgb(201, 160, 95) décalage=3px
+ERREURS CONSOLE / HTTP : 0
+PROBLÈMES (débordement, image cassée, focus) : 0

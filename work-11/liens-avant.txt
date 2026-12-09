@@ -1,0 +1,71 @@
+[dark] /index.html : 1 ancre(s) en couleur navigateur
+    - cta-button → blog/index.html
+[dark] /en/index.html : 1 ancre(s) en couleur navigateur
+    - cta-button → blog/index.html
+[dark] /ar/index.html : 1 ancre(s) en couleur navigateur
+    - cta-button → blog/index.html
+[dark] /blog/cout-saisie-manuelle.html : 4 ancre(s) en couleur navigateur
+    - related-card → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    - related-card → agent-whatsapp-ia-reponse-clients-24-7.html
+    - related-card → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - prevnext-card prevnext-next → agents-ia-levier-productivite.html
+[dark] /ar/blog/cout-saisie-manuelle.html : 4 ancre(s) en couleur navigateur
+    - related-card → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    - related-card → agent-whatsapp-ia-reponse-clients-24-7.html
+    - related-card → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - prevnext-card prevnext-next → agents-ia-levier-productivite.html
+[dark] /blog/agents-ia-levier-productivite.html : 5 ancre(s) en couleur navigateur
+    - related-card → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    - related-card → agent-whatsapp-ia-reponse-clients-24-7.html
+    - related-card → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - prevnext-card prevnext-prev → cout-saisie-manuelle.html
+    - prevnext-card prevnext-next → cout-taches-repetitives-entreprise.html
+[dark] /blog/agent-whatsapp-ia-reponse-clients-24-7.html : 9 ancre(s) en couleur navigateur
+    - (sans classe) → ia-triage-priorisation-demandes-clients.html
+    - (sans classe) → agent-ia-qualification-leads-entrants.html
+    - (sans classe) → mailto:contact@zamania.fr
+    - (sans classe) → ../contact.html
+    - related-card → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    - related-card → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - related-card → ia-triage-priorisation-demandes-clients.html
+    - prevnext-card prevnext-prev → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - prevnext-card prevnext-next → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    texte : rgb(0, 0, 238) / underline
+    sommaire : rgb(228, 230, 235) / none
+    partage : rgb(168, 179, 193) / underline
+[light] /index.html : 1 ancre(s) en couleur navigateur
+    - cta-button → blog/index.html
+[light] /en/index.html : 1 ancre(s) en couleur navigateur
+    - cta-button → blog/index.html
+[light] /ar/index.html : 1 ancre(s) en couleur navigateur
+    - cta-button → blog/index.html
+[light] /blog/cout-saisie-manuelle.html : 4 ancre(s) en couleur navigateur
+    - related-card → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    - related-card → agent-whatsapp-ia-reponse-clients-24-7.html
+    - related-card → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - prevnext-card prevnext-next → agents-ia-levier-productivite.html
+[light] /ar/blog/cout-saisie-manuelle.html : 4 ancre(s) en couleur navigateur
+    - related-card → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    - related-card → agent-whatsapp-ia-reponse-clients-24-7.html
+    - related-card → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - prevnext-card prevnext-next → agents-ia-levier-productivite.html
+[light] /blog/agents-ia-levier-productivite.html : 5 ancre(s) en couleur navigateur
+    - related-card → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    - related-card → agent-whatsapp-ia-reponse-clients-24-7.html
+    - related-card → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - prevnext-card prevnext-prev → cout-saisie-manuelle.html
+    - prevnext-card prevnext-next → cout-taches-repetitives-entreprise.html
+[light] /blog/agent-whatsapp-ia-reponse-clients-24-7.html : 9 ancre(s) en couleur navigateur
+    - (sans classe) → ia-triage-priorisation-demandes-clients.html
+    - (sans classe) → agent-ia-qualification-leads-entrants.html
+    - (sans classe) → mailto:contact@zamania.fr
+    - (sans classe) → ../contact.html
+    - related-card → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    - related-card → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - related-card → ia-triage-priorisation-demandes-clients.html
+    - prevnext-card prevnext-prev → securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html
+    - prevnext-card prevnext-next → crm-erp-donnees-contradictoires-agent-ia-reconciliation.html
+    texte : rgb(0, 0, 238) / underline
+    sommaire : rgb(26, 35, 50) / none
+    partage : rgb(90, 108, 125) / underline
+TOTAL : 50
