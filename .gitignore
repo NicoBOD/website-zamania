@@ -33,3 +33,8 @@ __pycache__/
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Fichiers de travail du pipeline de publication (jamais publiés)
+article_temp.json
+article_draft_*.json
+.automation/article_draft_*.json
