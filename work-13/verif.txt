@@ -1,0 +1,54 @@
+OK   390 light / : hauteur 181px, top 663 ≥ h1.bottom 603, texte 14.72px, note none, boutons [Refuser | Accepter], débordement false, erreurs 0
+OK   390 light /contact.html : hauteur 181px, top 663 ≥ h1.bottom 158, texte 14.72px, note none, boutons [Refuser | Accepter], débordement false, erreurs 0
+OK   390 light /en/ : hauteur 181px, top 663 ≥ h1.bottom 603, texte 14.72px, note none, boutons [Got it], débordement false, erreurs 0
+OK   390 light /ar/ : hauteur 181px, top 663 ≥ h1.bottom 576, texte 14.72px, note none, boutons [حسناً], débordement false, erreurs 0
+OK   390 light /en/contact.html : hauteur 181px, top 663 ≥ h1.bottom 158, texte 14.72px, note none, boutons [Got it], débordement false, erreurs 0
+OK   390 light /ar/contact.html : hauteur 181px, top 663 ≥ h1.bottom 158, texte 14.72px, note none, boutons [حسناً], débordement false, erreurs 0
+OK   390 light /cgu.html : hauteur 181px, top 663 ≥ h1.bottom 271, texte 14.72px, note none, boutons [J’ai compris], débordement false, erreurs 0
+OK   390 dark / : hauteur 181px, top 663 ≥ h1.bottom 603, texte 14.72px, note none, boutons [Refuser | Accepter], débordement false, erreurs 0
+OK   390 dark /contact.html : hauteur 181px, top 663 ≥ h1.bottom 158, texte 14.72px, note none, boutons [Refuser | Accepter], débordement false, erreurs 0
+OK   390 dark /en/ : hauteur 181px, top 663 ≥ h1.bottom 603, texte 14.72px, note none, boutons [Got it], débordement false, erreurs 0
+OK   390 dark /ar/ : hauteur 181px, top 663 ≥ h1.bottom 576, texte 14.72px, note none, boutons [حسناً], débordement false, erreurs 0
+OK   390 dark /en/contact.html : hauteur 181px, top 663 ≥ h1.bottom 158, texte 14.72px, note none, boutons [Got it], débordement false, erreurs 0
+OK   390 dark /ar/contact.html : hauteur 181px, top 663 ≥ h1.bottom 158, texte 14.72px, note none, boutons [حسناً], débordement false, erreurs 0
+OK   390 dark /cgu.html : hauteur 181px, top 663 ≥ h1.bottom 271, texte 14.72px, note none, boutons [J’ai compris], débordement false, erreurs 0
+OK   / sans clic : 0 requête(s) Meta
+OK   / après Refuser + rechargement : 0 requête(s) Meta, bandeau masqué
+OK   / après Accepter : fbevents.js demandé (2 requête(s) Meta)
+OK   /en/ avec zamania-consent=granted : 0 requête(s) Meta
+OK   /ar/ avec zamania-consent=granted : 0 requête(s) Meta
+OK   /cgu.html avec zamania-consent=granted : 0 requête(s) Meta
+OK   /en/contact.html avec zamania-consent=granted : 0 requête(s) Meta
+OK   /en/ : bouton unique « Got it », texte « Your preferences (light/dark theme) stay… »
+OK   /en/ : carte ancrée à droite (gauche 992px, droite 32px)
+OK   /en/ : cookieConsent=acknowledged, zamania-consent non écrit
+OK   /en/ : bandeau absent après rechargement
+OK   /en/ : bouton pied de page « Manage cookies »
+OK   /en/ : réouverture visible, note affichée, focus sur le titre
+OK   /en/ : focus rendu au bouton du pied de page
+OK   /en/ : bouton pied de page 44px de haut
+OK   /en/ : erreurs console 0 
+OK   /ar/ : bouton unique « حسناً », texte « تبقى تفضيلاتك (السمة الفاتحة/الداكنة) عل… »
+OK   /ar/ : carte ancrée à gauche (gauche 32px, droite 992px)
+OK   /ar/ : cookieConsent=acknowledged, zamania-consent non écrit
+OK   /ar/ : bandeau absent après rechargement
+OK   /ar/ : bouton pied de page « إدارة ملفات تعريف الارتباط »
+OK   /ar/ : réouverture visible, note affichée, focus sur le titre
+OK   /ar/ : focus rendu au bouton du pied de page
+OK   /ar/ : bouton pied de page 44px de haut
+OK   /ar/ : erreurs console 0 
+OK   /cgu.html : bouton unique « J’ai compris », texte « Vos préférences (thème clair/sombre) res… »
+OK   /cgu.html : carte ancrée à droite (gauche 992px, droite 32px)
+OK   /cgu.html : cookieConsent=acknowledged, zamania-consent non écrit
+OK   /cgu.html : bandeau absent après rechargement
+OK   /cgu.html : bouton pied de page « Gérer les cookies »
+OK   /cgu.html : réouverture visible, note affichée, focus sur le titre
+OK   /cgu.html : focus rendu au bouton du pied de page
+OK   /cgu.html : bouton pied de page 44px de haut
+OK   /cgu.html : erreurs console 0 
+OK   pixel light : Refuser rgb(26, 35, 50)/rgba(0, 0, 0, 0)/rgb(26, 35, 50)/1px/14.72px/600/174/44 | Accepter rgb(26, 35, 50)/rgba(0, 0, 0, 0)/rgb(26, 35, 50)/1px/14.72px/600/174/44
+OK   pixel light : note après réouverture « Choix modifiable à tout moment : « Gérer les cookies » en bas de page. Choix actuel : refusé. »
+OK   pixel dark : Refuser rgb(228, 230, 235)/rgba(0, 0, 0, 0)/rgb(228, 230, 235)/1px/14.72px/600/174/44 | Accepter rgb(228, 230, 235)/rgba(0, 0, 0, 0)/rgb(228, 230, 235)/1px/14.72px/600/174/44
+OK   pixel dark : note après réouverture « Choix modifiable à tout moment : « Gérer les cookies » en bas de page. Choix actuel : refusé. »
+OK   /en/ sans localStorage : affiché true, fermé, erreurs consent.js 0
+OK   / sans localStorage : affiché true, fermé, erreurs consent.js 0
