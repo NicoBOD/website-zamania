@@ -1,0 +1,90 @@
+/* ==========================================
+   JETONS DE DESIGN - ZAMANIA
+   ==========================================
+   Miroir CSS des jetons de DESIGN.md (normatifs).
+   Chaque valeur existe déjà dans css/styles.css,
+   css/dark-mode.css ou css/landing.css.
+
+   Ce fichier n'est inclus dans aucune page pour
+   l'instant : les tickets de la rénovation l'ajoutent
+   page par page (avant css/styles.css), puis
+   remplacent les valeurs en dur par ces variables.
+   ========================================== */
+
+:root {
+    /* Couleurs de marque */
+    --color-night-blue: #1a2332;
+    --color-ink: #0f1419;
+    --color-gold: #c9a05f;
+    --color-gold-light: #e8d4b0;
+    --color-gold-soft: #d4b589;
+    --color-gold-ink: #87611f;      /* or lisible sur fond clair (>= 4.5:1) */
+    --color-slate: #5a6c7d;
+    --color-mist: #a8b3c1;
+
+    /* Rôles, mode clair */
+    --color-bg: #fafbfc;
+    --color-surface: #ffffff;
+    --color-band: #f1f4f7;
+    --color-text: var(--color-night-blue);
+    --color-text-muted: var(--color-slate);
+    --color-line: #e1e8ed;
+    --color-link: var(--color-gold-ink);
+    --color-on-accent: var(--color-night-blue);
+
+    /* Rayons */
+    --radius-sm: 4px;
+    --radius-md: 12px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+
+    /* Espacements */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: clamp(1.5rem, 4vw, 2.5rem);
+    --space-xl: clamp(2rem, 5vw, 4rem);
+    --space-2xl: clamp(3rem, 7vw, 6rem);
+    --space-section: clamp(4rem, 9vw, 7rem);
+    --space-gutter: clamp(1.25rem, 5vw, 3rem);
+    --wrap: 1120px;
+
+    /* Typographie */
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-arabic: 'Tajawal', 'Work Sans', sans-serif;
+
+    /* Ombres (carte d'exemple et survol de bouton uniquement) */
+    --shadow-piece: 0 24px 60px rgba(15, 20, 25, 0.12);
+    --shadow-hover: 0 6px 16px rgba(15, 20, 25, 0.18);
+
+    /* Mouvement */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-reveal: 500ms;
+    --reveal-distance: 16px;
+    --reveal-stagger: 60ms;
+}
+
+/* Rôles, mode sombre (mode par défaut du site) */
+[data-theme="dark"] {
+    --color-bg: var(--color-ink);
+    --color-surface: #1a1f2e;
+    --color-band: #151b26;
+    --color-text: #e4e6eb;
+    --color-text-muted: var(--color-mist);
+    --color-line: #2d3748;
+    --color-link: var(--color-gold);
+    --shadow-piece: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-base: 0ms;
+        --duration-reveal: 0ms;
+        --reveal-distance: 0px;
+        --reveal-stagger: 0ms;
+    }
+}
