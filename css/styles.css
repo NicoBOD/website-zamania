@@ -1004,36 +1004,31 @@ section {
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* ==========================================
-   IMAGES + EMOJIS
-   ========================================== */
-
+/* Pictogramme au trait : or, sans cercle, aligné sur le début du texte (RTL compris) */
 .use-case-icon {
-    /* On utilise Flexbox pour mettre l'emoji et l'img côte à côte */
     display: flex;
-    align-items: center;     /* Centrage vertical */
-    justify-content: center; /* Centrage horizontal dans la carte */
-    gap: 15px;               /* Espace entre l'emoji et l'image */
-    
-    /* Propriétés existantes conservées pour l'animation */
-    font-size: 2.5rem;
+    width: fit-content;
+    color: var(--accent);
     margin-bottom: 1rem;
     transition: transform 0.3s ease;
 }
 
-/* Style de la nouvelle image ajoutée */
-.use-case-img {
-    height: 60px;       /* Hauteur fixe pour uniformiser */
-    width: auto;        /* Largeur s'adapte auto */
-    object-fit: contain;
+.use-case-icon svg {
     display: block;
+    width: 28px;
+    height: 28px;
 }
-
-/* L'animation s'applique déjà sur .use-case-icon, 
-   donc l'image bougera AVEC l'emoji automatiquement */
 
 .use-case:hover .use-case-icon {
     transform: scale(1.2) rotate(5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .use-case-icon,
+    .use-case:hover .use-case-icon {
+        transition: none;
+        transform: none;
+    }
 }
 
 /* Titre du cas d'usage */
