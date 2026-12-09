@@ -38,3 +38,6 @@ __pycache__/
 article_temp.json
 article_draft_*.json
 .automation/article_draft_*.json
+
+# Captures locales des PR (script .automation/screenshots/capture.mjs)
+.automation/screenshots/out/

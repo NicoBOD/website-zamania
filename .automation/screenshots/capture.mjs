@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+/**
+ * Captures et relevé visuel de zamania.fr pour les PR (outil local, jamais en CI).
+ *
+ * Sert le dépôt sur un port libre (127.0.0.1), capture chaque page à 390 et 1440 px,
+ * en mode sombre et clair, consentement déjà enregistré, puis écrit mesures.json.
+ * Avec --compare <dossier>, produit en plus une planche avant/après par capture.
+ *
+ * Usage :
+ *   node .automation/screenshots/capture.mjs --pages / /ar/ --out /tmp/apres
+ *   node .automation/screenshots/capture.mjs --pages / /ar/ --out /tmp/apres --compare /tmp/avant
+ * Options : --widths 390,1440  --themes dark,light  --first-visit (capture aussi le
+ * premier écran avec le bandeau de consentement).
+ *
+ * Playwright n'est pas une dépendance du site : le script le charge depuis
+ * l'installation globale, ou depuis le chemin donné par PLAYWRIGHT_MODULE.
+ */
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+function args() {
+  const a = process.argv.slice(2), o = { pages: [], widths: [390, 1440], themes: ['dark', 'light'], out: null, compare: null, firstVisit: false };
+  for (let i = 0; i < a.length; i++) {
+    const k = a[i];
+    if (k === '--pages') { while (a[i + 1] && !a[i + 1].startsWith('--')) o.pages.push(a[++i]); }
+    else if (k === '--out') o.out = path.resolve(a[++i]);
+    else if (k === '--compare') o.compare = path.resolve(a[++i]);
+    else if (k === '--widths') o.widths = a[++i].split(',').map(Number);
+    else if (k === '--themes') o.themes = a[++i].split(',');
+    else if (k === '--first-visit') o.firstVisit = true;
+    else throw new Error(`Option inconnue : ${k}`);
+  }
+  if (!o.out) throw new Error('--out est obligatoire');
+  if (!o.pages.length) o.pages = ['/', '/ar/'];
+  return o;
+}
+
+async function loadPlaywright() {
+  const tries = [process.env.PLAYWRIGHT_MODULE, 'playwright'].filter(Boolean);
+  try {
+    const { execSync } = await import('node:child_process');
+    tries.push(path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), 'playwright'));
+  } catch { /* npm absent : on garde les autres pistes */ }
+  for (const t of tries) {
+    try { return createRequire(path.join(ROOT, 'x.js'))(t); } catch { /* piste suivante */ }
+  }
+  throw new Error('Playwright introuvable : npm i -g playwright, ou PLAYWRIGHT_MODULE=/chemin/vers/node_modules/playwright');
+}
+
+function freePort() {
+  return new Promise((res, rej) => {
+    const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); });
+    s.on('error', rej);
+  });
+}
+
+async function startServer(port) {
+  const srv = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
+  for (let i = 0; i < 50; i++) {
+    const ok = await new Promise(r => { const c = net.connect(port, '127.0.0.1', () => { c.end(); r(true); }); c.on('error', () => r(false)); });
+    if (ok) return srv;
+    await new Promise(r => setTimeout(r, 100));
+  }
+  srv.kill();
+  throw new Error('Le serveur local ne répond pas');
+}
+
+const slug = p => (p.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'accueil');
+
+// Relevé exécuté dans la page
+function measure() {
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05; };
+  const inX = e => { const r = e.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth; };
+  const taps = [...document.querySelectorAll('a,button,[role=button],input,select,summary')].filter(e => vis(e) && inX(e) && !e.closest('[aria-hidden=true]'));
+  const size = e => e.getBoundingClientRect();
+  const label = e => (e.getAttribute('aria-label') || e.textContent.trim() || e.className || e.tagName).toString().slice(0, 40);
+  const texts = [...document.querySelectorAll('p,li,a,span,button,summary,td,th,label,h1,h2,h3,h4,h5,h6,small,figcaption')]
+    .filter(e => vis(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 2));
+  const h1 = document.querySelector('h1');
+  return {
+    hauteur: document.documentElement.scrollHeight,
+    ecrans: +(document.documentElement.scrollHeight / innerHeight).toFixed(1),
+    debordementX: document.documentElement.scrollWidth > innerWidth,
+    h1Haut: h1 ? Math.round(h1.getBoundingClientRect().top + scrollY) : null,
+    cibles: taps.length,
+    ciblesMoins44: taps.filter(e => size(e).width < 44 || size(e).height < 44).length,
+    ciblesMoins24: taps.filter(e => size(e).width < 24 || size(e).height < 24).map(label),
+    texteMoins14: texts.filter(e => parseFloat(getComputedStyle(e).fontSize) < 14).length,
+    liensNonStyles: [...document.querySelectorAll('a')].filter(a => vis(a) && ['rgb(0, 0, 238)', 'rgb(85, 26, 139)'].includes(getComputedStyle(a).color)).map(label),
+    imagesCassees: [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').map(i => i.src),
+  };
+}
+
+async function shoot(browser, base, o) {
+  const res = [];
+  for (const theme of o.themes) for (const w of o.widths) for (const first of (o.firstVisit ? [true, false] : [false])) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: w < 768 ? 844 : 900 }, colorScheme: theme });
+    await ctx.addInitScript(([t, fv]) => {
+      localStorage.setItem('theme', t);
+      if (!fv) { localStorage.setItem('cookieConsent', 'acknowledged'); localStorage.setItem('zamania-consent', JSON.stringify({ choice: 'denied', at: Date.now() })); }
+    }, [theme, first]);
+    for (const p of o.pages) {
+      const page = await ctx.newPage(), erreurs = [], reponses = [];
+      page.on('console', m => m.type() === 'error' && erreurs.push(m.text()));
+      page.on('pageerror', e => erreurs.push(String(e)));
+      page.on('response', r => r.status() >= 400 && reponses.push(`${r.status()} ${r.url()}`));
+      await page.goto(base + p, { waitUntil: 'networkidle' });
+      const nom = `${slug(p)}-${w}-${theme}${first ? '-premiere-visite' : ''}.png`;
+      if (first) {
+        await page.waitForTimeout(500);
+        await page.screenshot({ path: path.join(o.out, nom) });
+      } else {
+        await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); } });
+        await page.evaluate(() => document.querySelectorAll('.will-animate').forEach(e => e.classList.add('show')));
+        await page.waitForTimeout(1200);
+        await page.evaluate(() => scrollTo(0, 0));
+        res.push({ capture: nom, page: p, largeur: w, theme, ...(await page.evaluate(measure)), erreursConsole: erreurs, reponses400: reponses });
+        await page.screenshot({ path: path.join(o.out, nom), fullPage: true });
+      }
+      await page.close();
+    }
+    await ctx.close();
+  }
+  return res;
+}
+
+// Planche avant/après rendue par le navigateur lui-même (aucune dépendance d'image)
+async function compare(browser, o) {
+  const files = fs.readdirSync(o.out).filter(f => f.endsWith('.png') && !f.startsWith('comparaison-') && fs.existsSync(path.join(o.compare, f)));
+  const page = await browser.newPage();
+  for (const f of files) {
+    const src = d => 'data:image/png;base64,' + fs.readFileSync(path.join(d, f)).toString('base64');
+    await page.setContent(`<body style="margin:0;display:flex;gap:16px;background:#888;font:14px sans-serif">
+      <figure style="margin:0"><figcaption style="padding:6px;color:#fff">Avant</figcaption><img src="${src(o.compare)}" style="display:block;max-width:900px"></figure>
+      <figure style="margin:0"><figcaption style="padding:6px;color:#fff">Après</figcaption><img src="${src(o.out)}" style="display:block;max-width:900px"></figure></body>`);
+    await page.waitForLoadState('load');
+    await page.screenshot({ path: path.join(o.out, `comparaison-${f}`), fullPage: true });
+  }
+  await page.close();
+  return files.length;
+}
+
+async function main() {
+  const o = args();
+  fs.mkdirSync(o.out, { recursive: true });
+  const { chromium } = await loadPlaywright();
+  const port = await freePort();
+  const srv = await startServer(port);
+  const stop = () => { try { srv.kill(); } catch { /* déjà arrêté */ } };
+  process.on('SIGINT', () => { stop(); process.exit(130); });
+  let browser;
+  try {
+    browser = await chromium.launch();
+    const mesures = await shoot(browser, `http://127.0.0.1:${port}`, o);
+    fs.writeFileSync(path.join(o.out, 'mesures.json'), JSON.stringify(mesures, null, 1));
+    const n = o.compare ? await compare(browser, o) : 0;
+    console.log(`${mesures.length} captures dans ${o.out}${n ? `, ${n} planches avant/après` : ''}`);
+  } finally {
+    if (browser) await browser.close();
+    stop();
+  }
+}
+
+main().catch(e => { console.error(e.message); process.exit(1); });
