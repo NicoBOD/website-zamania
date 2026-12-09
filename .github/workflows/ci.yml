@@ -25,3 +25,37 @@ jobs:
 
       - name: Contrôles d'intégrité (liens, parité FR/EN/AR, placeholders, carrousel, SEO)
         run: python3 .automation/checks/check_site.py
+
+  impeccable:
+    name: Anti-motifs de design (Impeccable, non bloquant)
+    # Non bloquant tant que le site n'est pas nettoyé (jalon « Rénovation design v2 ») :
+    # les constats apparaissent en annotations dans la PR sans faire échouer la CI.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: impeccable detect sur les fichiers d'interface modifiés
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          # Version épinglée de la CLI Impeccable (npm « impeccable », Apache-2.0) : à monter volontairement.
+          IMPECCABLE_VERSION: "4.13.2"
+        run: |
+          mapfile -t FICHIERS < <(git diff --name-only --diff-filter=ACMR "origin/${BASE_REF}...HEAD" -- '*.html' '*.css' '*.js' ':!.automation/**' ':!.github/**')
+          if [ "${#FICHIERS[@]}" -eq 0 ]; then
+            echo "Aucun fichier HTML/CSS/JS modifié : rien à analyser."
+            exit 0
+          fi
+          printf 'Fichiers analysés :\n'; printf '  %s\n' "${FICHIERS[@]}"
+          # Code 2 = constats trouvés : signalés en annotations, sans échec (à retirer pour rendre le job bloquant).
+          npx --yes "impeccable@${IMPECCABLE_VERSION}" detect --github "${FICHIERS[@]}" || echo "Constats Impeccable relevés (non bloquant)."
