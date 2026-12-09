@@ -10,7 +10,8 @@
  *   node .automation/screenshots/capture.mjs --pages / /ar/ --out /tmp/apres
  *   node .automation/screenshots/capture.mjs --pages / /ar/ --out /tmp/apres --compare /tmp/avant
  * Options : --widths 390,1440  --themes dark,light  --first-visit (capture aussi le
- * premier écran avec le bandeau de consentement).
+ * premier écran avec le bandeau de consentement)  --live (garde les animations, figées
+ * par défaut)  --check-stable (capture deux fois et signale les captures qui diffèrent).
  *
  * Playwright n'est pas une dépendance du site : le script le charge depuis
  * l'installation globale, ou depuis le chemin donné par PLAYWRIGHT_MODULE.
@@ -25,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 function args() {
-  const a = process.argv.slice(2), o = { pages: [], widths: [390, 1440], themes: ['dark', 'light'], out: null, compare: null, firstVisit: false };
+  const a = process.argv.slice(2), o = { pages: [], widths: [390, 1440], themes: ['dark', 'light'], out: null, compare: null, firstVisit: false, freeze: true, checkStable: false };
   for (let i = 0; i < a.length; i++) {
     const k = a[i];
     if (k === '--pages') { while (a[i + 1] && !a[i + 1].startsWith('--')) o.pages.push(a[++i]); }
@@ -34,6 +35,8 @@ function args() {
     else if (k === '--widths') o.widths = a[++i].split(',').map(Number);
     else if (k === '--themes') o.themes = a[++i].split(',');
     else if (k === '--first-visit') o.firstVisit = true;
+    else if (k === '--live') o.freeze = false;
+    else if (k === '--check-stable') o.checkStable = true;
     else throw new Error(`Option inconnue : ${k}`);
   }
   if (!o.out) throw new Error('--out est obligatoire');
@@ -97,10 +100,38 @@ function measure() {
   };
 }
 
+// Exécuté dans la page avant ses propres scripts (mode figé, par défaut) : rend les
+// captures reproductibles, à pixels identiques tant que la page ne change pas.
+function freezePage() {
+  // Hasard rejoué à l'identique (graine fixe) : le fond à particules part toujours du même état.
+  let seed = 0x2f6b1d3;
+  Math.random = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  // Une boucle requestAnimationFrame (un rappel qui se redemande lui-même) s'arrête après
+  // sa première image ; les demandes isolées (défilement, ouverture d'un bandeau) passent.
+  const raf = window.requestAnimationFrame.bind(window);
+  let current = null;
+  window.requestAnimationFrame = cb => {
+    if (cb === current) return 0;
+    return raf(t => { const prev = current; current = cb; try { cb(t); } finally { current = prev; } });
+  };
+  // Animations et transitions CSS ramenées directement à leur état final.
+  const css = '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;'
+    + 'animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important;'
+    + 'caret-color:transparent!important;scroll-behavior:auto!important}';
+  const add = () => { const st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+}
+
 async function shoot(browser, base, o) {
   const res = [];
   for (const theme of o.themes) for (const w of o.widths) for (const first of (o.firstVisit ? [true, false] : [false])) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: w < 768 ? 844 : 900 }, colorScheme: theme });
+    const ctx = await browser.newContext({ viewport: { width: w, height: w < 768 ? 844 : 900 }, colorScheme: theme, reducedMotion: o.freeze ? 'reduce' : 'no-preference' });
+    if (o.freeze) await ctx.addInitScript(freezePage);
     await ctx.addInitScript(([t, fv]) => {
       localStorage.setItem('theme', t);
       if (!fv) { localStorage.setItem('cookieConsent', 'acknowledged'); localStorage.setItem('zamania-consent', JSON.stringify({ choice: 'denied', at: Date.now() })); }
@@ -120,6 +151,15 @@ async function shoot(browser, base, o) {
         await page.evaluate(() => document.querySelectorAll('.will-animate').forEach(e => e.classList.add('show')));
         await page.waitForTimeout(1200);
         await page.evaluate(() => scrollTo(0, 0));
+        if (o.freeze) {
+          // Carrousels et zones défilantes horizontales ramenés à leur début (sinon le recalage
+          // du défilement aimanté peut changer la carte et le point actifs d'une exécution à l'autre).
+          // L'événement scroll relancé force aussi la mise à jour des indicateurs (points du carrousel).
+          await page.evaluate(() => document.querySelectorAll('*').forEach(e => {
+            if (e.scrollWidth > e.clientWidth + 1) { e.scrollLeft = 0; e.dispatchEvent(new Event('scroll')); }
+          }));
+          await page.waitForTimeout(300);
+        }
         res.push({ capture: nom, page: p, largeur: w, theme, ...(await page.evaluate(measure)), erreursConsole: erreurs, reponses400: reponses });
         await page.screenshot({ path: path.join(o.out, nom), fullPage: true });
       }
@@ -159,6 +199,14 @@ async function main() {
     browser = await chromium.launch();
     const mesures = await shoot(browser, `http://127.0.0.1:${port}`, o);
     fs.writeFileSync(path.join(o.out, 'mesures.json'), JSON.stringify(mesures, null, 1));
+    if (o.checkStable) {
+      const bis = fs.mkdtempSync(path.join(o.out, '.stabilite-'));
+      await shoot(browser, `http://127.0.0.1:${port}`, { ...o, out: bis });
+      const diff = fs.readdirSync(bis).filter(f => f.endsWith('.png') && !fs.readFileSync(path.join(bis, f)).equals(fs.readFileSync(path.join(o.out, f))));
+      fs.rmSync(bis, { recursive: true, force: true });
+      if (diff.length) { console.error(`Captures instables (diffèrent d'une exécution à l'autre) : ${diff.join(', ')}`); process.exitCode = 2; }
+      else console.log('Stabilité : les deux exécutions donnent des captures identiques.');
+    }
     const n = o.compare ? await compare(browser, o) : 0;
     console.log(`${mesures.length} captures dans ${o.out}${n ? `, ${n} planches avant/après` : ''}`);
   } finally {

@@ -27,8 +27,22 @@ Options :
 | `--widths` | Largeurs de fenêtre | `390,1440` |
 | `--themes` | Thèmes | `dark,light` |
 | `--first-visit` | Capture aussi le premier écran avec le bandeau de consentement | non |
+| `--live` | Garde les animations (par défaut, elles sont figées : captures reproductibles) | non |
+| `--check-stable` | Capture deux fois et signale (code 2) les captures qui diffèrent d'une exécution à l'autre | non |
 
 Le script démarre `python3 -m http.server` sur un port libre lié à `127.0.0.1` et l'arrête toujours à la fin, y compris en cas d'erreur.
+
+## Captures figées (par défaut)
+
+Pour que l'avant et l'après ne diffèrent que par les vrais changements, le script fige la page avant chaque capture :
+
+- préférence « mouvement réduit » activée (le carrousel ne défile plus seul, les révélations sont immédiates) ;
+- hasard rejoué à l'identique (le fond à particules part toujours du même dessin) ;
+- toute boucle `requestAnimationFrame` s'arrête après sa première image ;
+- animations et transitions CSS ramenées à leur état final ;
+- carrousels et zones défilantes horizontales remis à leur début.
+
+Résultat vérifié : sur `main`, quatre exécutions donnent des captures identiques octet pour octet (accueil FR, EN, AR et blog, 390 et 1440 px, clair et sombre). En cas de doute, `--check-stable` le revérifie. Pour regarder une animation elle-même, utiliser `--live`.
 
 ## Ce que contient `mesures.json`
 
