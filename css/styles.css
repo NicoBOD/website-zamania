@@ -79,6 +79,15 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;  /* Transition douce lors du changement de thème */
 }
 
+/* Les contrôles héritent de la police du texte (sinon Arial 13 px du navigateur) */
+button,
+input,
+select,
+textarea,
+summary {
+    font: inherit;
+}
+
 
 /* ==========================================
    3. TYPOGRAPHIE
@@ -399,7 +408,7 @@ header.scrolled {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0.5rem 0.75rem;
     border-radius: 8px;
     color: var(--text-primary);
@@ -443,15 +452,28 @@ header.scrolled {
     }
 }
 
-/* Bouton du menu mobile (hamburger) */
+/* Bouton du menu mobile (hamburger) : zone tactile 44 × 44 px,
+   icône de 24 px centrée ; la marge négative garde l'icône à sa place */
 .mobile-menu-btn {
     display: none;  /* Caché par défaut, visible sur mobile */
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline-end: -10px;
+    padding: 10px;
     background: none;
     border: none;
     font-size: 1.5rem;
+    line-height: 1;
     color: var(--text-primary);
+    cursor: pointer;
     z-index: 1001;
     transition: color 0.3s ease;
+}
+
+.mobile-menu-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: 4px;
 }
 
 
@@ -865,14 +887,14 @@ section {
 }
 
 /* Contenu de l'étape */
-.step-content h4 {
+.step-content h3 {
     font-size: 1.3rem;
     margin-bottom: 0.8rem;
     color: var(--text-primary);
     transition: color 0.3s ease;
 }
 
-.step:hover .step-content h4 {
+.step:hover .step-content h3 {
     color: var(--accent);
 }
 
@@ -1031,7 +1053,7 @@ section {
 }
 
 /* Titre du cas d'usage */
-.use-case h4 {
+.use-case h3 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.4rem;
     font-weight: 400;
@@ -1040,7 +1062,7 @@ section {
     transition: color 0.3s ease;
 }
 
-.use-case:hover h4 {
+.use-case:hover h3 {
     color: var(--accent);
 }
 
@@ -1198,6 +1220,11 @@ footer {
 }
 
 .footer-links a {
+    /* Zone tactile de 40 px de haut ; les marges négatives la rendent
+       neutre pour la mise en page (même rythme vertical qu'avant) */
+    display: inline-block;
+    padding-block: 0.4rem;
+    margin-block: -0.4rem;
     color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
     transition: color 0.3s;
@@ -1216,6 +1243,9 @@ footer {
 }
 
 .footer-bottom a {
+    /* Lien dans une phrase : le remplissage vertical agrandit la zone
+       tactile (≥ 24 px) sans changer la hauteur des lignes */
+    padding-block: 0.35rem;
     color: var(--accent);
     text-decoration: none;
 }
@@ -1436,11 +1466,13 @@ footer {
 
     .lang-dropdown {
         margin-inline-start: 0;
-        margin-inline-end: 0.75rem;
+        /* 0.75rem d'écart visible : les 10 px de marge intérieure
+           du bouton de menu font le reste */
+        margin-inline-end: calc(0.75rem - 10px);
     }
 
     .lang-btn {
-        min-height: 40px;
+        min-height: 44px;
         padding: 0.45rem 0.8rem;
     }
 
@@ -1732,7 +1764,9 @@ footer {
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
-    text-align: left;
+    color: inherit;
+    line-height: 1.4;   /* intitulé de question : plus serré que le texte courant */
+    text-align: start;
     transition: all 0.3s ease;
 }
 
@@ -1747,6 +1781,7 @@ footer {
     color: var(--text-primary);
     flex: 1;
     padding-right: 1rem;
+    text-wrap: pretty;   /* évite un « ? » seul en fin de question */
 }
 
 /* Icône + / - */
@@ -2094,27 +2129,50 @@ footer {
 .carousel-dots {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin-top: 4px;
+    /* Zones tactiles de 24 px côte à côte : le point visible est inséré
+       de 7,5 px. Marges négatives : le point reste à 4 px du carrousel
+       et la suite de la page ne bouge pas. */
+    margin-top: -3.5px;
+    margin-bottom: -7.5px;
 }
 
+/* Zone tactile de 24 × 24 px ; le point visible (9 px, actif 26 px)
+   est dessiné par ::before */
 .carousel-dot {
-    width: 9px;
-    height: 9px;
+    position: relative;
+    width: 24px;
+    height: 24px;
     padding: 0;
     border: none;
-    border-radius: 5px;
-    background: var(--border);
+    background: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: width 0.3s ease;
 }
 
-.carousel-dot:hover {
+.carousel-dot::before {
+    content: "";
+    position: absolute;
+    inset: 7.5px;
+    border-radius: 5px;
+    background: var(--border);
+    transition: background-color 0.3s ease;
+}
+
+.carousel-dot:hover::before {
     background: var(--accent-light);
 }
 
+.carousel-dot:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: 4px;
+}
+
 .carousel-dot.active {
-    width: 26px;
+    width: 41px;
+}
+
+.carousel-dot.active::before {
     background: var(--accent);
 }
 
@@ -2146,6 +2204,10 @@ footer {
     .carousel-card:hover {
         transition: none;
         transform: none;
+    }
+    .carousel-dot,
+    .carousel-dot::before {
+        transition: none;
     }
 }
 
