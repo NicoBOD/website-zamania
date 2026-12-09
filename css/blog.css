@@ -277,6 +277,8 @@
     overflow-x: auto;            /* ...au lieu d'élargir toute la page */
     border-collapse: collapse;
     margin-bottom: 20px;
+    scrollbar-width: thin;                          /* barre visible au bureau */
+    scrollbar-color: var(--border) transparent;
 }
 
 .post-content th,
@@ -284,6 +286,34 @@
     border: 1px solid var(--border);
     padding: 8px 12px;
     text-align: start;
+}
+
+/* Indice de défilement des tableaux, en CSS seul : un fondu sur le bord où
+   il reste du contenu. La timeline de défilement suit le geste de
+   l'utilisateur ; quand le tableau n'est pas défilable elle est inactive,
+   donc aucun fondu. Pas de mouvement autonome → rien pour reduced-motion. */
+@property --fade-start { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-end   { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+@supports (animation-timeline: scroll()) {
+    .post-content table {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+        mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+        animation: indice-defilement-tableau linear both;
+        animation-timeline: scroll(self inline);
+    }
+    /* en arabe, le contenu caché est à gauche : on inverse le fondu */
+    html[dir="rtl"] .post-content table {
+        -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+        mask-image: linear-gradient(to left, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+    }
+}
+
+@keyframes indice-defilement-tableau {
+    from { --fade-start: 0px;    --fade-end: 2.5rem; }
+    10%  { --fade-start: 2.5rem; }
+    90%  { --fade-end: 2.5rem; }
+    to   { --fade-start: 2.5rem; --fade-end: 0px; }
 }
 
 .post-content pre {
@@ -631,6 +661,16 @@ html[dir="rtl"] .prevnext-next .prevnext-label::after {
     .post-content h2 {
         margin-top: 32px;
         scroll-margin-top: 90px;  /* header replié plus compact */
+    }
+
+    /* tableaux : typographie et marges resserrées pour tenir en 350 px */
+    .post-content table {
+        font-size: 0.95rem;
+    }
+
+    .post-content th,
+    .post-content td {
+        padding: 8px 10px;
     }
 
     .post-cta {
