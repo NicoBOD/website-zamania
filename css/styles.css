@@ -229,6 +229,13 @@ header.scrolled {
     color: var(--accent);
 }
 
+/* Enveloppe <picture> transparente : le style reste porté par l'<img> */
+.logo picture,
+.visual-circle picture,
+.handshake-container picture {
+    display: contents;
+}
+
 /* Liste des liens de navigation */
 .nav-links {
     display: flex;

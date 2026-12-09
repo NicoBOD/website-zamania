@@ -365,7 +365,11 @@
             <!-- Logo de l'entreprise (lien vers la page d'accueil) -->
             <a href="https://zamania.fr" class="logo" itemprop="url" aria-label="Retour à l'accueil ZamanIA">
                 <!-- Image du logo avec gestion d'erreur : si l'image ne charge pas, elle sera cachée -->
-                <img src="images/logo.png" alt="Logo ZamanIA" class="logo-img" onerror="this.style.display='none';">
+                <picture>
+                  <source type="image/avif" srcset="images/logo-82.avif 1x, images/logo-165.avif 2x">
+                  <source type="image/webp" srcset="images/logo-82.webp 1x, images/logo-165.webp 2x">
+                  <img src="images/logo.png" alt="Logo ZamanIA" class="logo-img" width="349" height="360" onerror="this.style.display='none';">
+                </picture>
                 <!-- Nom de l'entreprise avec mise en valeur de "IA" -->
                 ZAMAN<span class="highlight-ia">IA</span>
             </a>
@@ -441,8 +445,12 @@
             <div class="hero-visual">
                 <div class="visual-circle">
                     <!-- Image de la mascotte avec gestion d'erreur : si l'image ne charge pas, affiche ⚡ -->
-                    <img src="images/mascotte.png" alt="Mascotte ZamanIA"
+                    <picture>
+                      <source type="image/avif" srcset="images/mascotte-320.avif 320w, images/mascotte-458.avif 458w" sizes="(max-width: 500px) calc(80vw - 6rem), 304px">
+                      <source type="image/webp" srcset="images/mascotte-320.webp 320w, images/mascotte-458.webp 458w" sizes="(max-width: 500px) calc(80vw - 6rem), 304px">
+                      <img src="images/mascotte.png" alt="Mascotte ZamanIA" width="458" height="474" fetchpriority="high"
                         onerror="this.style.display='none'; this.parentElement.innerHTML='⚡';">
+                    </picture>
                 </div>
             </div>
         </div>
@@ -491,7 +499,7 @@
             <article class="service-card animate" itemprop="itemListElement" itemscope itemtype="https://schema.org/Service">
                 <span class="service-icon" aria-hidden="true">
                   <img src="images/service-1.png" class="service-img" alt="Audit Icon" 
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" loading="lazy" decoding="async" width="1484" height="809">
                     <span class="service-emoji">🔍</span>
                 </span>
                 <h3 itemprop="name">Audit de processus métier</h3>
@@ -502,7 +510,7 @@
             <article class="service-card animate" itemprop="itemListElement" itemscope itemtype="https://schema.org/Service">
                 <span class="service-icon" aria-hidden="true">
                     <img src="images/service-2.png" class="service-img" alt="Automatisation Icon" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" loading="lazy" decoding="async" width="1484" height="809">
                     <span class="service-emoji">⚙️</span>
                 </span>
                <h3 itemprop="name">Automatisation personnalisée</h3>
@@ -513,7 +521,7 @@
             <article class="service-card animate" itemprop="itemListElement" itemscope itemtype="https://schema.org/Service">
                 <span class="service-icon" aria-hidden="true">
                     <img src="images/service-3.png" class="service-img" alt="IA Agent Icon" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" loading="lazy" decoding="async" width="1484" height="809">
                     <span class="service-emoji">🤖</span>
                </span>
                 <h3 itemprop="name">Intégration d'agent IA</h3>
@@ -524,7 +532,7 @@
             <article class="service-card animate" itemprop="itemListElement" itemscope itemtype="https://schema.org/Service">
                 <span class="service-icon" aria-hidden="true">
                     <img src="images/service-4.png" class="service-img" alt="Formation Icon" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" loading="lazy" decoding="async" width="1484" height="809">
                     <span class="service-emoji">📚</span>
                 </span>
                 <h3 itemprop="name">Formation IA pour équipes</h3>
@@ -543,7 +551,11 @@
             vos enjeux métiers pour créer des solutions qui font vraiment la différence.</p>
             
         <div class="handshake-container">
-            <img src="images/ia-humain.png" alt="Poignée de main IA et Humain" class="handshake-anim">
+            <picture>
+              <source type="image/avif" srcset="images/ia-humain-300.avif 1x, images/ia-humain-600.avif 2x">
+              <source type="image/webp" srcset="images/ia-humain-300.webp 1x, images/ia-humain-600.webp 2x">
+              <img src="images/ia-humain.png" alt="Poignée de main IA et Humain" class="handshake-anim" width="1024" height="763" loading="lazy" decoding="async">
+            </picture>
         </div>
         </div>
 
