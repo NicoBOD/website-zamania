@@ -128,19 +128,6 @@
     color: #e8d4b0;
 }
 
-/* Bannière de cookies - fond adapté */
-[data-theme="dark"] .cookie-banner {
-    background: #1a1f2e;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
-}
-
-/* Bouton accepter cookies - couleur inversée au survol */
-[data-theme="dark"] .cookie-btn-accept:hover {
-    background: #e8d4b0;
-    color: #1a2332;
-}
-
-
 /* ==========================================
    BOUTON DE BASCULE DE THÈME
    ==========================================

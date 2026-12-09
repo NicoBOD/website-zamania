@@ -1,9 +1,12 @@
 /* ==========================================
    CONSENTEMENT AUX COOKIES + PIXEL META
    ==========================================
-   Utilisé uniquement sur les pages qui reçoivent les visiteurs des profils
-   et publicités Meta : /, /liens/, /remise-en-ordre/, /artisans/,
-   /automatisation/ et /contact.html.
+   Mode « pixel » (attribut data-pixel) : pages FR qui reçoivent les visiteurs
+   Meta (/, /liens/, /remise-en-ordre/, /artisans/, /automatisation/, /contact.html).
+   Mode « information » (sans data-pixel) : EN, AR et pages légales FR. Jamais de
+   pixel ; « zamania-consent » n'est ni lu ni écrit ; la clé « cookieConsent »
+   (celle de l'ancien bandeau) retient que le message a été vu.
+   Textes en FR, EN et AR selon <html lang> (repli sur le français).
 
    Règles (recommandations CNIL) :
      - le pixel Meta n'est JAMAIS chargé avant un clic sur « Accepter » ;
@@ -36,6 +39,21 @@
 
     const script = document.currentScript;
     const pageName = (script && script.dataset.page) || location.pathname;
+    const mode = script && script.hasAttribute('data-pixel') ? 'pixel' : 'info';
+    const lang = (document.documentElement.lang || 'fr').slice(0, 2);
+
+    /* Textes constants (aucun texte de visiteur) : innerHTML sans risque. */
+    const MORE = { fr: 'En savoir plus', en: 'Learn more', ar: 'اعرف المزيد' };
+    const TEXTS = {
+        pixel: { fr: { title: 'Mesurer nos publicités&nbsp;?', text: 'Avec votre accord, le pixel de Meta nous dit si nos publicités amènent des demandes. Sans accord, rien n’est chargé.', buttons: [['denied', 'Refuser'], ['granted', 'Accepter']], note: 'Choix modifiable à tout moment&nbsp;: «&nbsp;Gérer les cookies&nbsp;» en bas de page.' } },
+        info: {
+            fr: { title: 'Pas de cookie de suivi', text: 'Vos préférences (thème clair/sombre) restent sur votre appareil et l’audience est mesurée de façon anonyme, sans cookie.', buttons: [['ack', 'J’ai compris']], note: 'Ce message reste disponible&nbsp;: «&nbsp;Gérer les cookies&nbsp;» en bas de page.' },
+            en: { title: 'No tracking cookies', text: 'Your preferences (light/dark theme) stay on your device and traffic is measured anonymously, without cookies.', buttons: [['ack', 'Got it']], note: 'This notice stays available: “Manage cookies” at the bottom of the page.' },
+            ar: { title: 'لا ملفات تعريف ارتباط للتتبع', text: 'تبقى تفضيلاتك (السمة الفاتحة/الداكنة) على جهازك، ويُقاس عدد الزيارات بشكل مجهول ودون ملفات تعريف ارتباط.', buttons: [['ack', 'حسناً']], note: 'تبقى هذه الرسالة متاحة في أي وقت: «إدارة ملفات تعريف الارتباط» أسفل الصفحة.' }
+        }
+    };
+    const T = TEXTS[mode][lang] || TEXTS[mode].fr;
+    const textLang = T === TEXTS[mode][lang] ? lang : 'fr';
 
     let banner = null;
     let opener = null;          /* bouton qui a rouvert le bandeau (retour du focus) */
@@ -112,14 +130,14 @@
 
     /* Le formulaire signale une demande réellement envoyée. */
     document.addEventListener('zamania:lead-sent', function () {
-        if (readChoice() === 'granted' && pixelLoaded && window.fbq) {
+        if (pixelLoaded && readChoice() === 'granted' && window.fbq) {
             window.fbq('track', 'Lead', { content_name: pageName });
         }
     });
 
     /* Créneau réservé dans l'agenda Cal.com ouvert depuis la page (js/booking.js). */
     document.addEventListener('zamania:rdv-booked', function () {
-        if (readChoice() === 'granted' && pixelLoaded && window.fbq) {
+        if (pixelLoaded && readChoice() === 'granted' && window.fbq) {
             window.fbq('track', 'Schedule', { content_name: pageName });
         }
     });
@@ -138,19 +156,18 @@
         el.hidden = true;
         el.innerHTML =
             '<div class="consent-body">' +
-                '<p class="consent-title" id="consent-title" tabindex="-1">Mesurer nos publicités&nbsp;?</p>' +
-                '<p class="consent-text" id="consent-text">' +
-                    'Avec votre accord, le pixel de Meta (Facebook, Instagram) nous dit si nos publicités ' +
-                    'amènent des demandes de diagnostic. Sans accord, rien n’est chargé et le site fonctionne pareil. ' +
-                    '<a href="' + PRIVACY_URL + '">En savoir plus</a>' +
+                '<p class="consent-title" id="consent-title" tabindex="-1">' + T.title + '</p>' +
+                '<p class="consent-text" id="consent-text">' + T.text + ' ' +
+                    /* La politique de confidentialité n'existe qu'en français. */
+                    '<a href="' + PRIVACY_URL + '"' + (textLang === 'fr' ? '' : ' hreflang="fr"') + '>' + MORE[textLang] + '</a>' +
                 '</p>' +
             '</div>' +
             '<div class="consent-actions">' +
-                '<button type="button" class="consent-btn" data-consent="denied">Refuser</button>' +
-                '<button type="button" class="consent-btn" data-consent="granted">Accepter</button>' +
+                T.buttons.map(function (b) {
+                    return '<button type="button" class="consent-btn" data-consent="' + b[0] + '">' + b[1] + '</button>';
+                }).join('') +
             '</div>' +
-            '<p class="consent-note">Choix modifiable à tout moment&nbsp;: «&nbsp;Gérer les cookies&nbsp;» en bas de page.' +
-                '<span class="consent-current"></span></p>';
+            '<p class="consent-note">' + T.note + '<span class="consent-current"></span></p>';
 
         el.addEventListener('click', function (event) {
             const button = event.target.closest('[data-consent]');
@@ -166,10 +183,11 @@
 
     function showBanner(fromButton) {
         if (!banner) banner = buildBanner();
-        const current = readChoice();
+        const current = mode === 'pixel' ? readChoice() : null;
         banner.querySelector('.consent-current').textContent =
             current === 'granted' ? ' Choix actuel\u00a0: accepté.' :
             current === 'denied' ? ' Choix actuel\u00a0: refusé.' : '';
+        banner.classList.toggle('is-reopened', Boolean(fromButton));   /* note visible seulement à la réouverture */
         banner.hidden = false;
         requestAnimationFrame(function () { banner.classList.add('is-open'); });
         if (fromButton) {
@@ -187,6 +205,11 @@
     }
 
     function decide(choice) {
+        if (mode === 'info') {      /* information seule : jamais de pixel */
+            try { localStorage.setItem('cookieConsent', 'acknowledged'); } catch (err) { /* navigation privée stricte */ }
+            hideBanner();
+            return;
+        }
         saveChoice(choice);
         if (choice === 'granted') loadPixel();
         else revokePixel();
@@ -200,7 +223,13 @@
 
     /* ---------- Démarrage ---------- */
 
-    const initial = readChoice();
-    if (initial === 'granted') loadPixel();
-    else if (initial === null) showBanner(null);
+    if (mode === 'info') {
+        let seen = false;
+        try { seen = Boolean(localStorage.getItem('cookieConsent')); } catch (err) { /* stockage indisponible : on affiche */ }
+        if (!seen) showBanner(null);
+    } else {
+        const initial = readChoice();
+        if (initial === 'granted') loadPixel();
+        else if (initial === null) showBanner(null);
+    }
 })();
