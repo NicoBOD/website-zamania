@@ -2208,6 +2208,12 @@ footer {
     background: var(--accent);
 }
 
+/* Lien « Voir tous nos articles » sous le carrousel (bouton secondaire) */
+.blog-preview-more {
+    margin-top: 30px;
+    text-align: center;
+}
+
 /* Adaptations mobiles : cartes presque pleine largeur, flèches masquées
    (le défilement tactile + les points suffisent) */
 @media (max-width: 768px) {
