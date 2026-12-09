@@ -233,6 +233,37 @@
     font-weight: 600;
 }
 
+/* Liens du texte des articles (sans classe). Le sommaire et les boutons de
+   partage, eux aussi dans .post-content, gardent leurs propres règles.
+   Valeurs en dur : css/tokens.css n'est pas encore chargé par les pages. */
+.post-content a:not([class]):not(.post-sommaire a):not(.post-share-buttons a),
+.post-content a:not([class]):not(.post-sommaire a):not(.post-share-buttons a):visited {
+    color: #87611f; /* gold-ink */
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+.post-content a:not([class]):not(.post-sommaire a):not(.post-share-buttons a):hover {
+    color: #6b4c18;
+    text-decoration-thickness: 2px;
+}
+
+.post-content a:not([class]):not(.post-sommaire a):not(.post-share-buttons a):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+[data-theme="dark"] .post-content a:not([class]):not(.post-sommaire a):not(.post-share-buttons a),
+[data-theme="dark"] .post-content a:not([class]):not(.post-sommaire a):not(.post-share-buttons a):visited {
+    color: var(--accent); /* gold */
+}
+
+[data-theme="dark"] .post-content a:not([class]):not(.post-sommaire a):not(.post-share-buttons a):hover {
+    color: #e8d4b0; /* gold-light */
+}
+
 /* Contenus riches éventuels (futurs articles) : jamais de débordement */
 .post-content img {
     max-width: 100%;
@@ -462,6 +493,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
+    color: var(--text-primary);
     text-decoration: none;
     transition: transform 0.3s, border-color 0.3s;
 }
@@ -507,6 +539,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
+    color: var(--text-primary);
     text-decoration: none;
     transition: border-color 0.3s, transform 0.3s;
 }
@@ -515,6 +548,19 @@
 .prevnext-card:focus-visible {
     border-color: var(--accent);
     transform: translateY(-2px);
+}
+
+/* Focus clavier des cartes : or encre en clair (l'or simple est sous 3:1
+   sur fond clair), or en sombre */
+.related-card:focus-visible,
+.prevnext-card:focus-visible {
+    outline: 2px solid #87611f; /* gold-ink */
+    outline-offset: 3px;
+}
+
+[data-theme="dark"] .related-card:focus-visible,
+[data-theme="dark"] .prevnext-card:focus-visible {
+    outline-color: var(--accent);
 }
 
 .prevnext-next {
