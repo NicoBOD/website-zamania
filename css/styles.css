@@ -1023,14 +1023,6 @@ section {
     transform: scale(1.2) rotate(5deg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .use-case-icon,
-    .use-case:hover .use-case-icon {
-        transition: none;
-        transform: none;
-    }
-}
-
 /* Titre du cas d'usage */
 .use-case h4 {
     font-family: 'Cormorant Garamond', serif;
@@ -1043,6 +1035,20 @@ section {
 
 .use-case:hover h4 {
     color: var(--accent);
+}
+
+/* Mouvement réduit : la carte, son titre et son pictogramme ne bougent plus au survol */
+@media (prefers-reduced-motion: reduce) {
+    .use-case,
+    .use-case-icon,
+    .use-case h4 {
+        transition: none;
+    }
+
+    .use-case:hover,
+    .use-case:hover .use-case-icon {
+        transform: none;
+    }
 }
 
 /* Description du cas d'usage */
