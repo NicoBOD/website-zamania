@@ -15,6 +15,7 @@
     <!-- Feuilles de style du site (chemins identiques à index.html) -->
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/consent.css">
 
     <style>
         /* ==========================================
@@ -251,26 +252,14 @@
 
         <!-- Bas du pied de page avec copyright -->
         <div class="footer-bottom">
-            <p>&copy; 2026 Zaman<span class="highlight-ia">IA</span>. Tous droits réservés. | <a href="/mentions-legales.html">Mentions légales</a> | <a href="/cgv.html">CGV</a> | <a href="/cgu.html">CGU</a> | <a href="/politique-de-confidentialite.html">Politique de confidentialité</a></p>
+            <p>&copy; 2026 Zaman<span class="highlight-ia">IA</span>. Tous droits réservés. | <a href="/mentions-legales.html">Mentions légales</a> | <a href="/cgv.html">CGV</a> | <a href="/cgu.html">CGU</a> | <a href="/politique-de-confidentialite.html">Politique de confidentialité</a> | <button type="button" class="consent-open" data-consent-open>Gérer les cookies</button></p>
         </div>
     </footer>
-
-    <!-- Bandeau d'information (cette page n'utilise aucun cookie de suivi) -->
-    <div class="cookie-banner" id="cookieBanner">
-        <div class="cookie-content">
-            <div class="cookie-text">
-                <p>ℹ️ Cette page n'utilise aucun cookie de suivi. Vos préférences (thème clair/sombre) restent sur votre appareil et l'audience est mesurée de façon anonyme, sans cookie. <a href="/politique-de-confidentialite.html">Politique de confidentialité</a>.</p>
-            </div>
-            <div class="cookie-buttons">
-                <button class="cookie-btn cookie-btn-accept" id="acknowledgeNotice">J'ai compris</button>
-            </div>
-        </div>
-    </div>
 
     <!-- Scripts du site principal (si nécessaire pour le header/toggle thème) -->
     <!-- Décommenter et adapter selon vos scripts existants : -->
     <!-- <script src="js/theme.js" defer></script> -->
-    <script src="js/cookies.js" defer></script>
+    <script src="js/consent.js" defer></script>
     <script src="js/analytics.js" defer></script>
 </body>
 </html>
