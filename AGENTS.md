@@ -57,6 +57,9 @@
   * Pages modifiées en desktop (`1440px`) et mobile (`390px`), plus vérification RTL si `/ar/` est touché.
   * `0` erreur console navigateur, `0` image cassée (`naturalWidth > 0`), `0` débordement horizontal.
 * **Nettoyage impératif :** toujours arrêter le serveur HTTP éphémère (`kill $SRV_PID`) après contrôle.
+* **Preuve visuelle dans la PR (toute PR qui touche une page, un CSS ou un JS) :**
+  * Captures avant/après avec `node .automation/screenshots/capture.mjs --pages <pages> --out <dossier> --compare <dossier avant>` : 390 et 1440 px, FR **et** AR, mode clair **et** mode sombre. Joindre les planches utiles et résumer les écarts de `mesures.json`.
+  * Sortie de `impeccable detect` sur les fichiers modifiés : aucun nouveau constat par rapport à `main`.
 
 ---
 
@@ -71,11 +74,18 @@
   * **`Lead-Architect` (Spec) :** lit `AGENTS.md`, vérifie la parité FR/EN/AR si concernée, rédige la spec sans modifier de code.
   * **`Builder` (Build) :** code en worktree isolé, valide `check_site.py` + `playwright-mcp` (max 5 essais sinon `Blocked`), ouvre la PR. Ne fusionne jamais.
   * **`Reviewer-Merger` (Code Review & Merge auto) :** aucun commit de code, vérifie CI verte + parité + Playwright, publie `[Review #N/3]` (`[Blocker]`/`[Nitpick]`). Si `≥ 1 [Blocker]` et `N < 3` → `Build` ; si `N >= 3` → `Blocked` ; si `0 [Blocker]` et CI verte → `gh pr merge --squash --delete-branch` (webhook GitHub → `Done`).
+* **Tickets de design (label `design`) : workflow Multica `Zamania-Design`** (projet `website-zamania (design)`) :
+  * `Lead-Architect-Web` (Spec, avec `impeccable`) → `Builder-Design` (Build, avec `impeccable`) → `Reviewer-Web` (Code Review) → **Validation design** (étape humaine) → **Fusion** → `Done`.
+  * Le `Reviewer-Web` **ne fusionne jamais** une PR `design` en Code Review : si `0 [Blocker]` et CI verte, il passe le ticket en Validation design.
+  * **Porte `design-ok` :** seul Nicolas pose le label `design-ok` sur la PR, après avoir regardé les captures. En Fusion, l'agent vérifie la présence de `design-ok` et la CI verte avant `gh pr merge --squash --delete-branch` ; sinon, aucune fusion.
+  * Les tickets techniques (sans label `design`) restent dans le workflow `Dev-Autonome` (fusion automatique inchangée).
 
 ---
 
 ## 6. Pièges connus (*Gotchas*)
 
+* **Charte avant interface :** lire `PRODUCT.md` et `DESIGN.md` avant toute modification d'une page, d'un CSS ou d'un JS, et s'y tenir (un seul accent or, deux modes égaux, pas de lueur, pas d'emoji comme icône, chiffres présentés comme exemples datés).
+* **Choix de marque à ne jamais retirer :** la mascotte (identité de marque), l'image de la poignée de main IA/humain `images/ia-humain.png` (optimisation technique seule permise) et la phrase « La bonne question en 2026 n'est plus : … Combien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ? » juste avant le CTA final de l'accueil (mise en forme modifiable, sens intangible).
 * **Parité multilingue FR / EN / AR :** toute nouvelle page ou section majeure doit respecter les contrôles de parité de `.automation/checks/check_site.py` (et la direction `dir="rtl"` côté `/ar/`).
 * **Placeholders de gabarits :** ne jamais laisser de `{{SLUG}}` ou balise de gabarit non substituée dans une page publiée.
 * **Chemins relatifs vs absolus :** les liens internes racine (`/mentions-legales.html`, `/css/...`) sont testés avec `--root-dir` par `lychee` et `check_site.py`.
