@@ -1,0 +1,518 @@
+[
+ {
+  "capture": "accueil-390-dark.png",
+  "page": "/",
+  "largeur": 390,
+  "theme": "dark",
+  "hauteur": 16709,
+  "ecrans": 19.8,
+  "debordementX": false,
+  "h1Haut": 526,
+  "cibles": 45,
+  "ciblesMoins44": 25,
+  "ciblesMoins24": [],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "Voir tous nos articles"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "ar-390-dark.png",
+  "page": "/ar/",
+  "largeur": 390,
+  "theme": "dark",
+  "hauteur": 13329,
+  "ecrans": 15.8,
+  "debordementX": false,
+  "h1Haut": 499,
+  "cibles": 37,
+  "ciblesMoins44": 21,
+  "ciblesMoins24": [
+   "سياسة الخصوصية"
+  ],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "عرض جميع المقالات"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "en-390-dark.png",
+  "page": "/en/",
+  "largeur": 390,
+  "theme": "dark",
+  "hauteur": 14513,
+  "ecrans": 17.2,
+  "debordementX": false,
+  "h1Haut": 526,
+  "cibles": 39,
+  "ciblesMoins44": 20,
+  "ciblesMoins24": [
+   "Privacy policy"
+  ],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "View all articles"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "contact-html-390-dark.png",
+  "page": "/contact.html",
+  "largeur": 390,
+  "theme": "dark",
+  "hauteur": 1651,
+  "ecrans": 2,
+  "debordementX": false,
+  "h1Haut": 120,
+  "cibles": 11,
+  "ciblesMoins44": 4,
+  "ciblesMoins24": [
+   "contact@zamania.fr"
+  ],
+  "texteMoins14": 0,
+  "liensNonStyles": [],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "blog-cout-saisie-manuelle-html-390-dark.png",
+  "page": "/blog/cout-saisie-manuelle.html",
+  "largeur": 390,
+  "theme": "dark",
+  "hauteur": 7033,
+  "ecrans": 8.3,
+  "debordementX": false,
+  "h1Haut": 201,
+  "cibles": 17,
+  "ciblesMoins44": 5,
+  "ciblesMoins24": [],
+  "texteMoins14": 4,
+  "liensNonStyles": [
+   "8 Novembre 2026\n                        ",
+   "19 Septembre 2026\n                      ",
+   "1 Septembre 2026\n                       ",
+   "Article suivant\n                        "
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "ar-blog-cout-saisie-manuelle-html-390-dark.png",
+  "page": "/ar/blog/cout-saisie-manuelle.html",
+  "largeur": 390,
+  "theme": "dark",
+  "hauteur": 6057,
+  "ecrans": 7.2,
+  "debordementX": false,
+  "h1Haut": 201,
+  "cibles": 17,
+  "ciblesMoins44": 8,
+  "ciblesMoins24": [],
+  "texteMoins14": 4,
+  "liensNonStyles": [
+   "8 نوفمبر 2026\n                        نظ",
+   "19 سبتمبر 2026\n                        ل",
+   "1 سبتمبر 2026\n                        تأ",
+   "المقال التالي\n                        وك"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "accueil-1440-dark.png",
+  "page": "/",
+  "largeur": 1440,
+  "theme": "dark",
+  "hauteur": 11217,
+  "ecrans": 12.5,
+  "debordementX": false,
+  "h1Haut": 254,
+  "cibles": 56,
+  "ciblesMoins44": 35,
+  "ciblesMoins24": [],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "Voir tous nos articles"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "ar-1440-dark.png",
+  "page": "/ar/",
+  "largeur": 1440,
+  "theme": "dark",
+  "hauteur": 9320,
+  "ecrans": 10.4,
+  "debordementX": false,
+  "h1Haut": 327,
+  "cibles": 48,
+  "ciblesMoins44": 31,
+  "ciblesMoins24": [
+   "سياسة الخصوصية"
+  ],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "عرض جميع المقالات"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "en-1440-dark.png",
+  "page": "/en/",
+  "largeur": 1440,
+  "theme": "dark",
+  "hauteur": 9964,
+  "ecrans": 11.1,
+  "debordementX": false,
+  "h1Haut": 309,
+  "cibles": 50,
+  "ciblesMoins44": 31,
+  "ciblesMoins24": [],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "View all articles"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "contact-html-1440-dark.png",
+  "page": "/contact.html",
+  "largeur": 1440,
+  "theme": "dark",
+  "hauteur": 1528,
+  "ecrans": 1.7,
+  "debordementX": false,
+  "h1Haut": 150,
+  "cibles": 12,
+  "ciblesMoins44": 7,
+  "ciblesMoins24": [
+   "contact@zamania.fr"
+  ],
+  "texteMoins14": 0,
+  "liensNonStyles": [],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "blog-cout-saisie-manuelle-html-1440-dark.png",
+  "page": "/blog/cout-saisie-manuelle.html",
+  "largeur": 1440,
+  "theme": "dark",
+  "hauteur": 5404,
+  "ecrans": 6,
+  "debordementX": false,
+  "h1Haut": 231,
+  "cibles": 19,
+  "ciblesMoins44": 13,
+  "ciblesMoins24": [],
+  "texteMoins14": 4,
+  "liensNonStyles": [
+   "8 Novembre 2026\n                        ",
+   "19 Septembre 2026\n                      ",
+   "1 Septembre 2026\n                       ",
+   "Article suivant\n                        "
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "ar-blog-cout-saisie-manuelle-html-1440-dark.png",
+  "page": "/ar/blog/cout-saisie-manuelle.html",
+  "largeur": 1440,
+  "theme": "dark",
+  "hauteur": 4963,
+  "ecrans": 5.5,
+  "debordementX": false,
+  "h1Haut": 231,
+  "cibles": 19,
+  "ciblesMoins44": 13,
+  "ciblesMoins24": [],
+  "texteMoins14": 4,
+  "liensNonStyles": [
+   "8 نوفمبر 2026\n                        نظ",
+   "19 سبتمبر 2026\n                        ل",
+   "1 سبتمبر 2026\n                        تأ",
+   "المقال التالي\n                        وك"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "accueil-390-light.png",
+  "page": "/",
+  "largeur": 390,
+  "theme": "light",
+  "hauteur": 16709,
+  "ecrans": 19.8,
+  "debordementX": false,
+  "h1Haut": 526,
+  "cibles": 45,
+  "ciblesMoins44": 25,
+  "ciblesMoins24": [],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "Voir tous nos articles"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "ar-390-light.png",
+  "page": "/ar/",
+  "largeur": 390,
+  "theme": "light",
+  "hauteur": 13329,
+  "ecrans": 15.8,
+  "debordementX": false,
+  "h1Haut": 499,
+  "cibles": 37,
+  "ciblesMoins44": 21,
+  "ciblesMoins24": [
+   "سياسة الخصوصية"
+  ],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "عرض جميع المقالات"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "en-390-light.png",
+  "page": "/en/",
+  "largeur": 390,
+  "theme": "light",
+  "hauteur": 14513,
+  "ecrans": 17.2,
+  "debordementX": false,
+  "h1Haut": 526,
+  "cibles": 39,
+  "ciblesMoins44": 20,
+  "ciblesMoins24": [
+   "Privacy policy"
+  ],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "View all articles"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "contact-html-390-light.png",
+  "page": "/contact.html",
+  "largeur": 390,
+  "theme": "light",
+  "hauteur": 1651,
+  "ecrans": 2,
+  "debordementX": false,
+  "h1Haut": 120,
+  "cibles": 11,
+  "ciblesMoins44": 4,
+  "ciblesMoins24": [
+   "contact@zamania.fr"
+  ],
+  "texteMoins14": 0,
+  "liensNonStyles": [],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "blog-cout-saisie-manuelle-html-390-light.png",
+  "page": "/blog/cout-saisie-manuelle.html",
+  "largeur": 390,
+  "theme": "light",
+  "hauteur": 7033,
+  "ecrans": 8.3,
+  "debordementX": false,
+  "h1Haut": 201,
+  "cibles": 17,
+  "ciblesMoins44": 5,
+  "ciblesMoins24": [],
+  "texteMoins14": 4,
+  "liensNonStyles": [
+   "8 Novembre 2026\n                        ",
+   "19 Septembre 2026\n                      ",
+   "1 Septembre 2026\n                       ",
+   "Article suivant\n                        "
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "ar-blog-cout-saisie-manuelle-html-390-light.png",
+  "page": "/ar/blog/cout-saisie-manuelle.html",
+  "largeur": 390,
+  "theme": "light",
+  "hauteur": 6057,
+  "ecrans": 7.2,
+  "debordementX": false,
+  "h1Haut": 201,
+  "cibles": 17,
+  "ciblesMoins44": 8,
+  "ciblesMoins24": [],
+  "texteMoins14": 4,
+  "liensNonStyles": [
+   "8 نوفمبر 2026\n                        نظ",
+   "19 سبتمبر 2026\n                        ل",
+   "1 سبتمبر 2026\n                        تأ",
+   "المقال التالي\n                        وك"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "accueil-1440-light.png",
+  "page": "/",
+  "largeur": 1440,
+  "theme": "light",
+  "hauteur": 11217,
+  "ecrans": 12.5,
+  "debordementX": false,
+  "h1Haut": 254,
+  "cibles": 56,
+  "ciblesMoins44": 35,
+  "ciblesMoins24": [],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "Voir tous nos articles"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "ar-1440-light.png",
+  "page": "/ar/",
+  "largeur": 1440,
+  "theme": "light",
+  "hauteur": 9320,
+  "ecrans": 10.4,
+  "debordementX": false,
+  "h1Haut": 327,
+  "cibles": 48,
+  "ciblesMoins44": 31,
+  "ciblesMoins24": [
+   "سياسة الخصوصية"
+  ],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "عرض جميع المقالات"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "en-1440-light.png",
+  "page": "/en/",
+  "largeur": 1440,
+  "theme": "light",
+  "hauteur": 9964,
+  "ecrans": 11.1,
+  "debordementX": false,
+  "h1Haut": 309,
+  "cibles": 50,
+  "ciblesMoins44": 31,
+  "ciblesMoins24": [],
+  "texteMoins14": 6,
+  "liensNonStyles": [
+   "View all articles"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "contact-html-1440-light.png",
+  "page": "/contact.html",
+  "largeur": 1440,
+  "theme": "light",
+  "hauteur": 1528,
+  "ecrans": 1.7,
+  "debordementX": false,
+  "h1Haut": 150,
+  "cibles": 12,
+  "ciblesMoins44": 7,
+  "ciblesMoins24": [
+   "contact@zamania.fr"
+  ],
+  "texteMoins14": 0,
+  "liensNonStyles": [],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "blog-cout-saisie-manuelle-html-1440-light.png",
+  "page": "/blog/cout-saisie-manuelle.html",
+  "largeur": 1440,
+  "theme": "light",
+  "hauteur": 5404,
+  "ecrans": 6,
+  "debordementX": false,
+  "h1Haut": 231,
+  "cibles": 19,
+  "ciblesMoins44": 13,
+  "ciblesMoins24": [],
+  "texteMoins14": 4,
+  "liensNonStyles": [
+   "8 Novembre 2026\n                        ",
+   "19 Septembre 2026\n                      ",
+   "1 Septembre 2026\n                       ",
+   "Article suivant\n                        "
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ },
+ {
+  "capture": "ar-blog-cout-saisie-manuelle-html-1440-light.png",
+  "page": "/ar/blog/cout-saisie-manuelle.html",
+  "largeur": 1440,
+  "theme": "light",
+  "hauteur": 4963,
+  "ecrans": 5.5,
+  "debordementX": false,
+  "h1Haut": 231,
+  "cibles": 19,
+  "ciblesMoins44": 13,
+  "ciblesMoins24": [],
+  "texteMoins14": 4,
+  "liensNonStyles": [
+   "8 نوفمبر 2026\n                        نظ",
+   "19 سبتمبر 2026\n                        ل",
+   "1 سبتمبر 2026\n                        تأ",
+   "المقال التالي\n                        وك"
+  ],
+  "imagesCassees": [],
+  "erreursConsole": [],
+  "reponses400": []
+ }
+]
