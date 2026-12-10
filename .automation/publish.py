@@ -5,8 +5,9 @@ Point d'entrée unique du pipeline de publication : à partir d'un fichier
 JSON décrivant l'article (voir examples/article.example.json), le script
 
   1. valide le contenu (slug, date, champs requis, ancres du sommaire) ;
-  2. vérifie que l'illustration images/blog/img-<slug>.jpg existe et génère
-     ses variantes WebP (480/800/1200 px) ;
+  2. vérifie que l'illustration images/blog/img-<slug>.jpg existe (ou, avec
+     --cover-fallback, dessine une couverture de secours locale via cover.py)
+     et génère ses variantes WebP (480/800/1200 px) ;
   3. rend les trois pages depuis les templates blog/template.html ;
   4. met à jour les blocs dérivés de tous les articles (temps de lecture,
      partage, « À lire aussi », précédent/suivant) ;
@@ -19,12 +20,14 @@ Le script est idempotent : republier un slug déjà publié est refusé sauf
 avec --force (qui réécrit les pages sans dupliquer les cartes).
 
 Usage :
-    python3 .automation/publish.py article.json [--base RACINE] [--image FICHIER] [--force]
+    python3 .automation/publish.py article.json [--base RACINE] [--image FICHIER]
+                                   [--cover-fallback] [--force]
 
 Format du JSON attendu :
     {
       "slug": "mon-article",            # kebab-case, sans accents
       "date": "2026-06-12",             # date de publication (ISO)
+      "theme_family": "manual-work-cost", # facultatif : pictogramme de --cover-fallback
       "fr": {"title": "...", "description": "...", "content_html": "..."},
       "en": {...}, "ar": {...}
     }
@@ -103,6 +106,9 @@ def load_and_validate(path: Path) -> dict:
     except ValueError:
         raise PublicationError(f'date invalide "{data.get("date")}" (attendu : AAAA-MM-JJ)')
 
+    if 'theme_family' in data and not isinstance(data['theme_family'], str):
+        raise PublicationError('theme_family doit être une chaîne (famille de zamania_topic_guard)')
+
     for lang in LANGS:
         block = data.get(lang)
         if not isinstance(block, dict):
@@ -172,6 +178,9 @@ def main() -> int:
                         help='racine du site (défaut : dossier parent de .automation/)')
     parser.add_argument('--image', type=Path, default=None,
                         help="illustration à copier vers images/blog/img-<slug>.jpg")
+    parser.add_argument('--cover-fallback', action='store_true',
+                        help='si images/blog/img-<slug>.jpg manque, génère une couverture '
+                             'de secours locale dans la charte (cover.py)')
     parser.add_argument('--force', action='store_true',
                         help='réécrit un article déjà publié')
     args = parser.parse_args()
@@ -187,10 +196,22 @@ def main() -> int:
             raise PublicationError(f'illustration introuvable : {args.image}')
         image_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(args.image, image_path)
+    if not image_path.is_file() and args.cover_fallback:
+        from cover import THEMES, CoverError, generate_cover, pick_theme
+        theme = data.get('theme_family')
+        if theme not in THEMES:
+            theme = pick_theme(slug, data['fr']['title'])
+        try:
+            generate_cover(slug, theme, image_path)
+        except (CoverError, FileNotFoundError) as exc:
+            reason = str(exc).removeprefix('ERREUR : ')
+            raise PublicationError(f'couverture de secours impossible : {reason}')
+        print(f'--- couverture de secours ({theme})')
     if not image_path.is_file():
         raise PublicationError(
             f"l'illustration {image_path.relative_to(base)} n'existe pas. "
-            f"Générer l'image d'abord (1600x900 JPEG), ou la passer via --image.")
+            f"Générer l'image d'abord (1600x900 JPEG), la passer via --image, "
+            f"ou ajouter --cover-fallback pour une couverture de secours locale.")
     variants = generate_image_variants(image_path)
     print('--- variantes WebP\n' + '\n'.join(str(v.relative_to(base)) for v in variants))
 

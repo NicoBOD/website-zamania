@@ -51,6 +51,8 @@ Le blog est alimenté **automatiquement le 1er de chaque mois** par un agent IA 
 ├── CNAME, robots.txt, manifest.json, browserconfig.xml
 ├── .automation/                # Outillage du pipeline (non publié)
 │   ├── publish.py                   # ⭐ Point d'entrée : publie un article (3 langues)
+│   ├── cover.py                     # Couverture de secours locale (Pillow, sans API)
+│   ├── cover-assets/                # Pictogrammes Phosphor Light (MIT) de cover.py
 │   ├── article_index.py             # Bibliothèque : inventaire des articles publiés
 │   ├── update_article_blocks.py     # Blocs dérivés des articles (lecture, partage,
 │   │                                #   « à lire aussi », précédent/suivant)
@@ -80,7 +82,7 @@ Un agent IA publie un article de blog **le 1er de chaque mois**, selon ce cycle 
 1. **Proposition** — L'agent génère 3 sujets d'articles (`zamania-proposals-latest.json`) orientés B2B/ROI pour les décideurs de PME.
 2. **Garde-fou** — `zamania_topic_guard.py` compare les propositions à la mémoire des sujets déjà traités (`zamania-topic-memory.json`) : similarité lexicale, thèmes récurrents, fenêtres récentes. Objectif : ne jamais republier deux fois le même angle.
 3. **Validation humaine** — Les 3 sujets sont envoyés sur Telegram (message « 🗂️ Propositions ZamanIA du jour ») ; la réponse `1`, `2` ou `3` est consignée dans `zamania-selection.json`.
-4. **Rédaction** — L'agent rédige l'article en FR/EN/AR dans **un fichier JSON** (format : [`examples/article.example.json`](.automation/examples/article.example.json)) et génère l'illustration `images/blog/img-<slug>.jpg` (1600×900).
+4. **Rédaction** — L'agent rédige l'article en FR/EN/AR dans **un fichier JSON** (format : [`examples/article.example.json`](.automation/examples/article.example.json)) et génère l'illustration `images/blog/img-<slug>.jpg` (1600×900). Après 3 échecs de l'API d'image, il publie avec `--cover-fallback` (étape 5).
 5. **Publication** — Une seule commande fait tout le reste :
 
    ```bash
@@ -90,6 +92,8 @@ Un agent IA publie un article de blog **le 1er de chaque mois**, selon ce cycle 
    Elle valide le contenu, génère les variantes WebP de l'illustration, rend les 3 pages depuis les templates, recalcule les blocs dérivés de **tous** les articles (temps de lecture, partage, « à lire aussi », précédent/suivant), reconstruit les index paginés, resynchronise le carrousel d'accueil, régénère `sitemap.xml` et les flux RSS, puis exécute les contrôles d'intégrité. Si quelque chose ne va pas, elle échoue **avant** tout commit.
 
    > Seule dépendance : **Pillow** (`pip install Pillow`), utilisé à la publication pour produire les WebP. La CI, elle, reste sans dépendance.
+
+   **Secours sans API d'image** : `python3 .automation/publish.py article.json --cover-fallback`. Si `images/blog/img-<slug>.jpg` manque, `cover.py` dessine en local une couverture dans la charte (1600×900, sans texte : fond bleu nuit, arcs or fins tirés du slug, pictogramme du thème). Le thème vient de `theme_family`, sinon il est déduit du slug et du titre FR (`zamania_topic_guard.py`), sinon c'est le sablier (`default`). Une image existante n'est jamais réécrite. Aperçu seul : `python3 .automation/cover.py <slug> [--theme T] [--out chemin.jpg]`.
 6. **Déploiement** — Commit + push sur `main` → GitHub Pages met le site en ligne, et l'agent enregistre la publication dans la mémoire des sujets (`zamania_topic_guard.py record-publication`).
 
 ### Contrat de l'article (`article.json`)
@@ -98,6 +102,7 @@ Un agent IA publie un article de blog **le 1er de chaque mois**, selon ce cycle 
 {
   "slug": "mon-article",            // kebab-case ascii, sans accents
   "date": "2026-06-12",             // date de publication (ISO)
+  "theme_family": "manual-work-cost", // facultatif : pictogramme de --cover-fallback
   "fr": {
     "title": "...",                 // sans guillemets doubles
     "description": "...",           // 150-160 caractères idéalement, sans guillemets doubles
@@ -110,7 +115,8 @@ Un agent IA publie un article de blog **le 1er de chaque mois**, selon ce cycle 
 Règles appliquées par `publish.py` :
 
 - chaque `<h2>` du contenu doit porter un `id` : le **sommaire est dérivé automatiquement** des `<h2 id="...">` (minimum 2 sections) ;
-- l'illustration `images/blog/img-<slug>.jpg` doit exister avant la publication (ou être passée via `--image chemin.jpg`) ;
+- l'illustration `images/blog/img-<slug>.jpg` doit exister avant la publication (ou être passée via `--image chemin.jpg`, ou dessinée en secours avec `--cover-fallback`) ;
+- `theme_family` est facultatif : une chaîne parmi les familles de `zamania_topic_guard.THEME_PATTERNS` (valeur inconnue → sablier `default`) ;
 - republier un slug existant est refusé sans `--force` ;
 - titres et descriptions sans guillemets doubles (ils alimentent des attributs HTML et le JSON-LD).
 
