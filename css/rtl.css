@@ -14,8 +14,14 @@ html[dir="rtl"] .nav-links {
     /* Inversion des marges si nécessaire */
 }
 
+/* Schémas des services orientés (début → fin) : miroir en RTL.
+   Audit et agent sont symétriques, pas de miroir. */
+html[dir="rtl"] .service-diagram--flux .service-diagram__art,
+html[dir="rtl"] .service-diagram--formation .service-diagram__art {
+    transform: scaleX(-1);
+}
+
 /* Correction des listes et icônes */
-html[dir="rtl"] .service-icon,
 html[dir="rtl"] .use-case-icon {
     margin-left: 0;
     /* margin-right géré par le flux naturel */

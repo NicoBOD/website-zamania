@@ -62,16 +62,6 @@
     box-shadow: 0 20px 60px rgba(201, 160, 95, 0.4);
 }
 
-/* Cartes de service - ombre plus forte au survol */
-[data-theme="dark"] .service-card:hover {
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-}
-
-/* Effet de dégradé plus visible sur les cartes */
-[data-theme="dark"] .service-card:hover::before {
-    opacity: 0.08;
-}
-
 /* Étapes - ombre au survol */
 [data-theme="dark"] .step:hover {
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);

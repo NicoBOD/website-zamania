@@ -729,81 +729,104 @@ section {
     margin: 0 auto;
 }
 
-/* Carte de service */
+/* Carte de service : à plat, bordure or et légère montée au survol */
 .service-card {
     background: var(--surface);
     padding: 2.5rem;
-    border-radius: 4px;
+    border-radius: 14px;
     border: 1px solid var(--border);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
+    transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Effet de dégradé au survol */
-.service-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: 0;
-}
-
-.service-card:hover::before {
-    opacity: 0.05;
-}
-
-/* Effet au survol de la carte */
 .service-card:hover {
-    transform: translateY(-12px) scale(1.02);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
     border-color: var(--accent);
+    transform: translateY(-4px);
 }
 
-/* Contenu de la carte au-dessus du ::before */
-.service-card > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* Icône du service */
-.service-icon {
-    font-size: 3rem;
-    margin-bottom: 1.5rem;
-    display: block;
-    transition: transform 0.4s ease;
-}
-
-.service-card:hover .service-icon {
-    transform: scale(1.15) rotate(5deg);
+@media (prefers-reduced-motion: reduce) {
+    .service-card:hover {
+        transform: none;
+    }
 }
 
 /* Titre de la carte */
 .service-card h3 {
     color: var(--text-primary);
     margin-bottom: 1rem;
-    transition: color 0.3s ease;
-}
-
-.service-card:hover h3 {
-    color: var(--accent);
 }
 
 /* Texte de la carte */
 .service-card p {
     color: var(--text-secondary);
     line-height: 1.7;
-    transition: color 0.3s ease;
 }
 
-.service-card:hover p {
+/* Schéma du service (sprite /images/services.svg) et libellés HTML traduits */
+.service-diagram {
+    --diagram-accent: var(--accent);
+    margin: 0 0 1.5rem;
+    max-width: 320px;
+    color: var(--text-secondary);
+}
+
+.service-diagram__art {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+}
+
+.service-diagram__labels {
+    display: grid;
+    gap: 0.25rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.service-diagram__label--key {
     color: var(--text-primary);
+}
+
+.service-diagram--flux .service-diagram__labels {
+    grid-template-columns: 1fr 1fr;
+}
+
+.service-diagram--flux .service-diagram__label:last-child {
+    justify-self: end;
+    text-align: end;
+}
+
+.service-diagram--formation .service-diagram__labels {
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+}
+
+.service-diagram--audit .service-diagram__labels,
+.service-diagram--agent .service-diagram__labels {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.service-diagram--audit .service-diagram__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.service-diagram__swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.service-diagram__swatch--accent {
+    background: var(--diagram-accent);
+    border-color: var(--diagram-accent);
 }
 
 
@@ -2021,32 +2044,6 @@ footer {
    Fond coloré -> Particules Blanches */
 .cta-section {
     --particle-rgb: 255, 255, 255;
-}
-
-/* ==========================================
-   IMAGES SERVICES (REMPLACEMENT EMOJIS)
-   ========================================== */
-
-/* Style de la nouvelle image */
-.service-img {
-    max-height: 200px;      /* On garde la hauteur max souhaitée pour le design desktop */
-    height: auto;           /* La hauteur s'adapte si l'image doit rétrécir en largeur */
-    
-    /* Gestion de la largeur */
-    max-width: 100%;        /* L'image ne dépassera jamais la largeur de son conteneur (la carte) */
-    width: auto;            /* Conserve les proportions (ratio) de l'image */
-    
-    object-fit: contain;    /* L'image reste nette */
-    display: inline-block;
-    transition: inherit;    /* Hérite des transitions du parent */
-}
- 
-
-/* Icône de secours si l'image du service ne charge pas */
-.service-fallback {
-    display: none;         /* Caché par défaut (si l'image charge bien) */
-    width: 3rem;
-    height: 3rem;
 }
 
 /* Utilitaire pour colorer les suffixes IA */
