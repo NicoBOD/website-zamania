@@ -316,6 +316,9 @@ NON_ARTICLE_RE = re.compile(r'^(index|page-\d+|template|index-template)\.html$')
 REDIRECT_RE = re.compile(
     r'<meta\s+http-equiv=["\']refresh["\']\s+content=["\']\s*\d+\s*;\s*url=([^"\']+)["\']',
     re.IGNORECASE)
+# Une cible absolue (URL avec schéma ou protocole-relatif //) n'est pas un
+# simple nom de fichier du même dossier.
+URLS_IN_REFRESH_RE = re.compile(r'^(?:[a-z][a-z0-9+.-]*:|//)', re.IGNORECASE)
 
 
 def is_redirect_page(text: str) -> bool:
@@ -603,9 +606,24 @@ def check_redirect_pages(base: Path) -> list[str]:
                 continue
             rel = page.relative_to(base)
             target = match.group(1).strip()
+            # La cible du refresh doit être un simple nom de fichier relatif au
+            # même dossier (pas d'URL, pas de chemin absolu, pas de « .. »).
+            if (target.startswith('/') or URLS_IN_REFRESH_RE.match(target)
+                    or '\\' in target or '/' in target
+                    or target in ('.', '..') or target.startswith('../')):
+                errors.append(f'{rel} : cible de redirection non relative au même '
+                              f'dossier ({target})')
+                continue
             target_path = (page.parent / target).resolve()
+            if target_path.parent != page.parent.resolve():
+                errors.append(f'{rel} : cible de redirection hors du dossier '
+                              f'{blog_dir} ({target})')
+                continue
             if not target_path.is_file():
                 errors.append(f'{rel} : cible de redirection inexistante ({target})')
+                continue
+            if NON_ARTICLE_RE.match(target_path.name):
+                errors.append(f'{rel} : la cible {target} n\'est pas un article')
                 continue
             target_text = read(target_path)
             if is_redirect_page(target_text):
