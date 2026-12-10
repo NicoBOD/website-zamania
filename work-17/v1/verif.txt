@@ -1,0 +1,17 @@
+OK / 390 light errs=0 broken=0 overflow=false figs=audit:269x135 fs=14  1er>gauche | flux:269x135 fs=14  1er>gauche | agent:269x135 fs=14  1er>gauche | formation:269x135 fs=14  1er>gauche
+OK / 390 dark errs=0 broken=0 overflow=false figs=audit:269x135 fs=14  1er>gauche | flux:269x135 fs=14  1er>gauche | agent:269x135 fs=14  1er>gauche | formation:269x135 fs=14  1er>gauche
+OK / 1440 light errs=0 broken=0 overflow=false figs=audit:320x160 fs=14  1er>gauche | flux:320x160 fs=14  1er>gauche | agent:320x160 fs=14  1er>gauche | formation:320x160 fs=14  1er>gauche
+   labels FR: [["Tâche ponctuelle","Tâche répétitive"],["5 étapes manuelles","1 flux automatique"],["Agent IA","CRM","ERP","Messagerie","Documents"],["Découvrir","Pratiquer","En autonomie"]]
+OK / 1440 dark errs=0 broken=0 overflow=false figs=audit:320x160 fs=14  1er>gauche | flux:320x160 fs=14  1er>gauche | agent:320x160 fs=14  1er>gauche | formation:320x160 fs=14  1er>gauche
+OK /en/ 390 light errs=0 broken=0 overflow=false figs=audit:269x135 fs=14  1er>gauche | flux:269x135 fs=14  1er>gauche | agent:269x135 fs=14  1er>gauche | formation:269x135 fs=14  1er>gauche
+OK /en/ 390 dark errs=0 broken=0 overflow=false figs=audit:269x135 fs=14  1er>gauche | flux:269x135 fs=14  1er>gauche | agent:269x135 fs=14  1er>gauche | formation:269x135 fs=14  1er>gauche
+OK /en/ 1440 light errs=0 broken=0 overflow=false figs=audit:320x160 fs=14  1er>gauche | flux:320x160 fs=14  1er>gauche | agent:320x160 fs=14  1er>gauche | formation:320x160 fs=14  1er>gauche
+   labels /en/: [["One-off task","Repetitive task"],["5 manual steps","1 automated flow"],["AI agent","CRM","ERP","Email","Documents"],["Discover","Practise","On your own"]]
+OK /en/ 1440 dark errs=0 broken=0 overflow=false figs=audit:320x160 fs=14  1er>gauche | flux:320x160 fs=14  1er>gauche | agent:320x160 fs=14  1er>gauche | formation:320x160 fs=14  1er>gauche
+OK /ar/ 390 light errs=0 broken=0 overflow=false figs=audit:269x135 fs=14  1er>droite | flux:269x135 fs=14 mirror 1er>droite | agent:269x135 fs=14  1er>droite | formation:269x135 fs=14 mirror 1er>droite
+OK /ar/ 390 dark errs=0 broken=0 overflow=false figs=audit:269x135 fs=14  1er>droite | flux:269x135 fs=14 mirror 1er>droite | agent:269x135 fs=14  1er>droite | formation:269x135 fs=14 mirror 1er>droite
+OK /ar/ 1440 light errs=0 broken=0 overflow=false figs=audit:320x160 fs=14  1er>droite | flux:320x160 fs=14 mirror 1er>droite | agent:320x160 fs=14  1er>droite | formation:320x160 fs=14 mirror 1er>droite
+   labels /ar/: [["مهمة عرضية","مهمة متكررة"],["5 خطوات يدوية","مسار آلي واحد"],["وكيل ذكي","CRM","ERP","البريد","المستندات"],["الاكتشاف","الممارسة","الاستقلالية"]]
+OK /ar/ 1440 dark errs=0 broken=0 overflow=false figs=audit:320x160 fs=14  1er>droite | flux:320x160 fs=14 mirror 1er>droite | agent:320x160 fs=14  1er>droite | formation:320x160 fs=14 mirror 1er>droite
+TOUT OK
+code retour : 0
