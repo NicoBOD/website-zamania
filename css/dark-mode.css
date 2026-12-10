@@ -104,9 +104,10 @@
     background: #1a1f2e;
 }
 
-/* Section CTA - dégradé ajusté */
+/* Section CTA - bande sombre à plat, séparée par un filet */
 [data-theme="dark"] .cta-section {
-    background: linear-gradient(135deg, #2d3748, #1a2332);
+    background: #151b26;
+    border-top: 1px solid #2d3748;
 }
 
 /* Footer - fond très sombre */
@@ -255,20 +256,4 @@
 /* Icône en mode sombre */
 [data-theme="dark"] .faq-icon {
     color: var(--accent);
-}
-
-
-/* ==========================================
-   COULEURS PARTICULES (MODE SOMBRE)
-   ========================================== */
-
-/* En mode sombre, le Hero devient foncé, 
-   donc on repasse les particules en BLANC */
-[data-theme="dark"] .hero {
-    --particle-rgb: 255, 255, 255;
-}
-
-/* Le CTA reste sur fond coloré, on garde le blanc */
-[data-theme="dark"] .cta-section {
-    --particle-rgb: 255, 255, 255;
 }
