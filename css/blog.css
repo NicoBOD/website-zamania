@@ -337,11 +337,15 @@
     margin-bottom: 40px;
 }
 
-.post-sommaire h3 {
+/* Titre « Sommaire » (h2) : spécificité supérieure à .post-content h2
+   pour garder son rendu de petit titre, y compris sur mobile */
+.post-content .post-sommaire h2 {
     margin-top: 0;
     color: var(--accent);
     font-size: 1.3rem;
+    line-height: inherit;
     margin-bottom: 15px;
+    scroll-margin-top: 0;
 }
 
 .post-sommaire ul {
