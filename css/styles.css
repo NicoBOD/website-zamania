@@ -1056,20 +1056,18 @@ html[dir="rtl"] .proof-unit {
 
 /* Carte de cas d'usage */
 .use-case {
-    background: rgba(255, 255, 255, 0.05);  /* Fond légèrement transparent */
-    backdrop-filter: blur(10px);             /* Effet de flou */
+    background: rgba(255, 255, 255, 0.05);  /* Fond légèrement teinté, sans verre dépoli */
     padding: 2rem;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
     cursor: default;
 }
 
+/* Survol : seuls le fond et la bordure changent (ni saut, ni ombre) */
 .use-case:hover {
     background: rgba(255, 255, 255, 0.1);
     border-color: var(--accent);
-    transform: translateY(-8px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
 /* Pictogramme au trait : or, sans cercle, aligné sur le début du texte (RTL compris) */
@@ -1105,25 +1103,72 @@ html[dir="rtl"] .proof-unit {
     color: var(--accent);
 }
 
-/* Mouvement réduit : la carte, son titre et son pictogramme ne bougent plus au survol */
+/* Mouvement réduit : la carte, son titre et son pictogramme ne s'animent plus au survol */
 @media (prefers-reduced-motion: reduce) {
     .use-case,
     .use-case-icon,
-    .use-case h4 {
+    .use-case h3 {
         transition: none;
     }
 
-    .use-case:hover,
     .use-case:hover .use-case-icon {
         transform: none;
     }
 }
 
-/* Description du cas d'usage */
-.use-case p {
+/* Mini-flux du cas d'usage : déclencheur → actions → résultat.
+   Liste ordonnée verticale, points reliés par un trait or fin.
+   Propriétés logiques uniquement : en arabe, points et trait passent à droite. */
+.use-case-flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.use-case-flow li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
     color: rgba(255, 255, 255, 0.8);
-    line-height: 1.7;
-    font-size: 0.95rem;
+}
+
+/* Point d'étape : cercle de 9 px centré sur la première ligne du texte */
+.use-case-flow li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.75em - 4.5px);
+    width: 9px;
+    height: 9px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    background: transparent;
+}
+
+/* Trait de liaison : du bas du point jusqu'au point de l'étape suivante (gap compris) */
+.use-case-flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 4px;
+    top: calc(0.75em + 4.5px);
+    bottom: calc(4.5px - 0.75em - 0.75rem);
+    width: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+}
+
+/* Étape résultat : texte or clair, point plein */
+.use-case-flow .use-case-flow__result {
+    color: var(--color-gold-light, #e8d4b0);
+    font-weight: 500;
+}
+
+.use-case-flow .use-case-flow__result::before {
+    background: var(--accent);
 }
 
 
