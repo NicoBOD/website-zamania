@@ -312,6 +312,18 @@ def check_html_basics(base: Path) -> list[str]:
 
 
 NON_ARTICLE_RE = re.compile(r'^(index|page-\d+|template|index-template)\.html$')
+# Pages de redirection : un <meta http-equiv="refresh"> vers une page du même dossier.
+REDIRECT_RE = re.compile(
+    r'<meta\s+http-equiv=["\']refresh["\']\s+content=["\']\s*\d+\s*;\s*url=([^"\']+)["\']',
+    re.IGNORECASE)
+# Une cible absolue (URL avec schéma ou protocole-relatif //) n'est pas un
+# simple nom de fichier du même dossier.
+URLS_IN_REFRESH_RE = re.compile(r'^(?:[a-z][a-z0-9+.-]*:|//)', re.IGNORECASE)
+
+
+def is_redirect_page(text: str) -> bool:
+    """Vrai si la page est une redirection (meta refresh), pas un vrai article."""
+    return REDIRECT_RE.search(text) is not None
 
 
 def check_blog_indexes(base: Path) -> list[str]:
@@ -325,7 +337,8 @@ def check_blog_indexes(base: Path) -> list[str]:
         index_pages = [base / blog_dir / 'index.html']
         index_pages += sorted((base / blog_dir).glob('page-*.html'))
         articles = {p.name for p in (base / blog_dir).glob('*.html')
-                    if not NON_ARTICLE_RE.match(p.name)}
+                    if not NON_ARTICLE_RE.match(p.name)
+                    and not is_redirect_page(read(p))}
         linked: list[str] = []
         for index in index_pages:
             rel = index.relative_to(base)
@@ -376,6 +389,8 @@ def check_article_seo(base: Path) -> list[str]:
             continue
         rel = page.relative_to(base)
         text = read(page)
+        if is_redirect_page(text):
+            continue
         for snippet in required_snippets:
             if snippet not in text:
                 errors.append(f'{rel} : balise SEO manquante ({snippet})')
@@ -573,6 +588,71 @@ def check_utf8(base: Path) -> list[str]:
     return errors
 
 
+def check_redirect_pages(base: Path) -> list[str]:
+    """Les pages de redirection du blog pointent vers un vrai article du même
+    dossier, portent noindex, une canonique absolue cohérente, et n'apparaissent
+    ni dans le sitemap ni dans le flux de leur langue."""
+    errors = []
+    feed_by_dir = {'blog': 'feed.xml', 'en/blog': 'en/feed.xml', 'ar/blog': 'ar/feed.xml'}
+    sitemap = read(base / 'sitemap.xml')
+    feeds = {rel: read(base / rel) for rel in set(feed_by_dir.values())}
+    for blog_dir in BLOG_DIRS:
+        for page in sorted((base / blog_dir).glob('*.html')):
+            if NON_ARTICLE_RE.match(page.name):
+                continue
+            text = read(page)
+            match = REDIRECT_RE.search(text)
+            if not match:
+                continue
+            rel = page.relative_to(base)
+            target = match.group(1).strip()
+            # La cible du refresh doit être un simple nom de fichier relatif au
+            # même dossier (pas d'URL, pas de chemin absolu, pas de « .. »).
+            if (target.startswith('/') or URLS_IN_REFRESH_RE.match(target)
+                    or '\\' in target or '/' in target
+                    or target in ('.', '..') or target.startswith('../')):
+                errors.append(f'{rel} : cible de redirection non relative au même '
+                              f'dossier ({target})')
+                continue
+            target_path = (page.parent / target).resolve()
+            if target_path.parent != page.parent.resolve():
+                errors.append(f'{rel} : cible de redirection hors du dossier '
+                              f'{blog_dir} ({target})')
+                continue
+            if not target_path.is_file():
+                errors.append(f'{rel} : cible de redirection inexistante ({target})')
+                continue
+            if NON_ARTICLE_RE.match(target_path.name):
+                errors.append(f'{rel} : la cible {target} n\'est pas un article')
+                continue
+            target_text = read(target_path)
+            if is_redirect_page(target_text):
+                errors.append(f'{rel} : la cible {target} est elle-même une redirection')
+                continue
+            if not NOINDEX_RE.search(text):
+                errors.append(f'{rel} : page de redirection sans noindex')
+            canonical = re.search(
+                r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)["\']',
+                text, re.IGNORECASE)
+            expected_url = f'https://{SITE_DOMAIN}/{blog_dir}/{target_path.name}'
+            if not canonical:
+                errors.append(f'{rel} : page de redirection sans rel="canonical"')
+            else:
+                local = site_url_to_local(base, canonical.group(1))
+                if local is None or local.resolve() != target_path:
+                    errors.append(
+                        f'{rel} : canonical {canonical.group(1)} ne pointe pas vers '
+                        f'{expected_url}')
+            public_url = f'https://{SITE_DOMAIN}/{blog_dir}/{page.name}'
+            if public_url in sitemap:
+                errors.append(f'{rel} : page de redirection présente dans sitemap.xml')
+            feed = feeds[feed_by_dir[blog_dir]]
+            if public_url in feed:
+                errors.append(
+                    f'{rel} : page de redirection présente dans {feed_by_dir[blog_dir]}')
+    return errors
+
+
 CHECKS = [
     ('Fichiers requis', check_required_files),
     ('Encodage UTF-8', check_utf8),
@@ -586,6 +666,7 @@ CHECKS = [
     ('Feuilles de style du blog et RTL', check_blog_styles),
     ('Polices auto-hébergées', check_fonts),
     ('Cartes des index de blog (pagination)', check_blog_indexes),
+    ('Pages de redirection du blog', check_redirect_pages),
     ('Artefacts générés (blocs, index, carrousel, sitemap, flux RSS)',
      check_generated_artifacts),
     ('Attributs HTML essentiels', check_html_basics),
