@@ -1,0 +1,33 @@
+$ python3 -m py_compile .automation/cover.py .automation/publish.py
+code 0
+$ python3 .automation/cover.py reduire-saisie-manuelle-factures --out .automation/screenshots/out/covers/reduire-saisie-manuelle-factures.jpg
+thème : manual-work-cost
+fichier : .automation/screenshots/out/covers/reduire-saisie-manuelle-factures.jpg
+poids : 73.5 Ko
+$ python3 .automation/cover.py qualification-leads-entrants-ia --out .automation/screenshots/out/covers/qualification-leads-entrants-ia.jpg
+thème : default
+fichier : .automation/screenshots/out/covers/qualification-leads-entrants-ia.jpg
+poids : 82.5 Ko
+$ python3 .automation/cover.py article-sans-mot-cle --out .automation/screenshots/out/covers/article-sans-mot-cle.jpg
+thème : default
+fichier : .automation/screenshots/out/covers/article-sans-mot-cle.jpg
+poids : 75.3 Ko
+OK
+code 0
+total 600
+-rw-r--r-- 1 multica-runner multica-runner 95965 10 déc.  15:00 a.jpg
+-rw-r--r-- 1 multica-runner multica-runner 75339 10 déc.  15:00 article-sans-mot-cle.jpg
+-rw-r--r-- 1 multica-runner multica-runner 95965 10 déc.  15:00 b.jpg
+-rw-r--r-- 1 multica-runner multica-runner 81847 10 déc.  15:00 c.jpg
+-rw-r--r-- 1 multica-runner multica-runner 96869 10 déc.  15:00 d.jpg
+-rw-r--r-- 1 multica-runner multica-runner 82471 10 déc.  15:00 qualification-leads-entrants-ia.jpg
+-rw-r--r-- 1 multica-runner multica-runner 73498 10 déc.  15:00 reduire-saisie-manuelle-factures.jpg
+publish --cover-fallback code 0
+--- couverture de secours (manual-work-cost)
+Tous les contrôles sont passés.
+2e appel code 0
+sha256 8ff7dcf0176b2b16 -> 8ff7dcf0176b2b16
+ERREUR : l'illustration images/blog/img-exemple-automatisation-relances-clients.jpg n'existe pas. Générer l'image d'abord (1600x900 JPEG), la passer via --image, ou ajouter --cover-fallback pour une couverture de secours locale.
+sans option code 1
+check_site code 0
+Tous les contrôles sont passés.

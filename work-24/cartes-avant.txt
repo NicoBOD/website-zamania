@@ -1,0 +1,8 @@
+carte-fr-390-light.png : naturalWidth=366, erreurs console=0
+carte-fr-390-dark.png : naturalWidth=366, erreurs console=0
+carte-fr-1440-light.png : naturalWidth=370, erreurs console=0
+carte-fr-1440-dark.png : naturalWidth=370, erreurs console=0
+carte-ar-390-light.png : naturalWidth=366, erreurs console=0
+carte-ar-390-dark.png : naturalWidth=366, erreurs console=0
+carte-ar-1440-light.png : naturalWidth=370, erreurs console=0
+carte-ar-1440-dark.png : naturalWidth=370, erreurs console=0

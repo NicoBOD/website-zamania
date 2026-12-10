@@ -1,0 +1,36 @@
+$ publish.py article.example.json --base $TMP/site --cover-fallback
+code 0
+--- couverture de secours (manual-work-cost)
+--- variantes WebP
+--- pages écrites
+--- blocs d'articles (lecture, partage, à lire aussi, précédent/suivant)
+--- génération des index du blog (pagination)
+--- synchronisation du carrousel
+--- génération du sitemap
+--- génération des flux RSS
+--- contrôles d'intégrité
+Tous les contrôles sont passés.
+../tmp.x34E7yRGcc/site/images/blog/img-exemple-automatisation-relances-clients-1200.webp
+../tmp.x34E7yRGcc/site/images/blog/img-exemple-automatisation-relances-clients-480.webp
+../tmp.x34E7yRGcc/site/images/blog/img-exemple-automatisation-relances-clients-800.webp
+../tmp.x34E7yRGcc/site/images/blog/img-exemple-automatisation-relances-clients.jpg
+ls code 0
+$ second appel --force --cover-fallback (image existante conservée)
+code 0
+0
+sha256 avant f61cd419f66ef174 / après f61cd419f66ef174
+$ sans --cover-fallback, image absente
+ERREUR : l'illustration images/blog/img-exemple-automatisation-relances-clients.jpg n'existe pas. Générer l'image d'abord (1600x900 JPEG), la passer via --image, ou ajouter --cover-fallback pour une couverture de secours locale.
+code 1
+$ theme_family non chaîne
+ERREUR : theme_family doit être une chaîne (famille de zamania_topic_guard)
+code 1
+$ Pillow absent (python3 système)
+ERREUR : couverture de secours impossible : Pillow est requis pour générer la couverture de secours : pip install Pillow
+code 1
+$ cover.py vers un fichier existant sans --force
+ERREUR : .automation/screenshots/out/covers/reduire-saisie-manuelle-factures.jpg existe déjà : utiliser --force pour le réécrire
+code 1
+$ cover.py slug invalide
+ERREUR : slug invalide "../x" (attendu : kebab-case ascii)
+code 1

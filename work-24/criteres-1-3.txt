@@ -1,0 +1,54 @@
+$ python3 -m py_compile .automation/cover.py .automation/publish.py
+code 0
+$ python3 .automation/publish.py --help | grep -- --cover-fallback
+usage: publish.py [-h] [--base BASE] [--image IMAGE] [--cover-fallback]
+     --cover-fallback, dessine une couverture de secours locale via cover.py)
+                                   [--cover-fallback] [--force]
+      "theme_family": "manual-work-cost", # facultatif : pictogramme de --cover-fallback
+  --cover-fallback  si images/blog/img-<slug>.jpg manque, génère une
+code 0
+$ python3 .automation/cover.py --help
+usage: cover.py [-h] [--theme THEME] [--text TEXT] [--out OUT] [--force] slug
+
+Couverture de blog de secours, dessinée en local dans la charte (DESIGN.md).
+
+Utilisée par publish.py --cover-fallback quand images/blog/img-<slug>.jpg
+manque (par exemple après l'échec de l'API d'image). L'image fait
+1 600 x 900 px et ne contient aucun texte : fond bleu nuit à plat, arcs
+concentriques or fins tirés du slug, pictogramme Phosphor du thème en or
+clair, centré (entier dans un recadrage 4:3 ou 1,91:1).
+
+Le rendu est déterministe : même slug et même thème, mêmes pixels.
+
+Usage :
+    python3 .automation/cover.py <slug> [--theme T] [--text "titre"] [--out chemin.jpg] [--force]
+
+positional arguments:
+  slug           slug de l'article (kebab-case ascii)
+
+options:
+  -h, --help     affiche cette aide et quitte
+  --theme THEME  thème imposé (manual-work-cost, ai-agents-productivity,
+                 automation-priorities, lead-qualification, customer-support,
+                 document-processing, reporting-analytics, crm-data-sync,
+                 default) ; défaut : déduit du slug et de --text
+  --text TEXT    texte complémentaire pour déduire le thème (titre)
+  --out OUT      fichier JPEG de sortie (défaut : images/blog/img-<slug>.jpg
+                 du site)
+  --force        réécrit le fichier de sortie s'il existe
+code 0
+$ python3 .automation/cover.py reduire-saisie-manuelle-factures --out .automation/screenshots/out/covers/reduire-saisie-manuelle-factures.jpg
+thème : manual-work-cost
+fichier : .automation/screenshots/out/covers/reduire-saisie-manuelle-factures.jpg
+poids : 75.1 Ko
+$ python3 .automation/cover.py qualification-leads-entrants-ia --out .automation/screenshots/out/covers/qualification-leads-entrants-ia.jpg
+thème : default
+fichier : .automation/screenshots/out/covers/qualification-leads-entrants-ia.jpg
+poids : 84.2 Ko
+$ python3 .automation/cover.py article-sans-mot-cle --out .automation/screenshots/out/covers/article-sans-mot-cle.jpg
+thème : default
+fichier : .automation/screenshots/out/covers/article-sans-mot-cle.jpg
+poids : 77.0 Ko
+$ python3 - <<EOF (contrôle critère 3)
+OK
+code 0

@@ -1,0 +1,2 @@
+300 slugs : alpha max du motif dans la zone pictogramme + 60 px = 0 (0 = aucun trait)
+300 slugs : opacité max du motif = 77/255 = 30.2% (plafond 35 %)
