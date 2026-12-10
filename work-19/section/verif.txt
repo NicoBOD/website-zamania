@@ -1,0 +1,110 @@
+OK   fr-390-light 0 erreur console 
+OK   fr-390-light 0 image cassée 
+OK   fr-390-light pas de débordement (scrollWidth 390 <= 390)
+OK   fr-390-light 6 mini-flux
+OK   fr-390-light points à gauche du texte
+OK   fr-390-light étapes >= 16 px
+OK   fr-390-light trait de point à point (écart <= 1 px)
+OK   fr-390-light trait centré sur les points (écart <= 0,6 px)
+OK   fr-390-light dernière étape = résultat, point plein, sans trait
+OK   en-390-light 0 erreur console 
+OK   en-390-light 0 image cassée 
+OK   en-390-light pas de débordement (scrollWidth 390 <= 390)
+OK   en-390-light 6 mini-flux
+OK   en-390-light points à gauche du texte
+OK   en-390-light étapes >= 16 px
+OK   en-390-light trait de point à point (écart <= 1 px)
+OK   en-390-light trait centré sur les points (écart <= 0,6 px)
+OK   en-390-light dernière étape = résultat, point plein, sans trait
+OK   ar-390-light 0 erreur console 
+OK   ar-390-light 0 image cassée 
+OK   ar-390-light pas de débordement (scrollWidth 390 <= 390)
+OK   ar-390-light 6 mini-flux
+OK   ar-390-light points à droite du texte
+OK   ar-390-light étapes >= 16 px
+OK   ar-390-light trait de point à point (écart <= 1 px)
+OK   ar-390-light trait centré sur les points (écart <= 0,6 px)
+OK   ar-390-light dernière étape = résultat, point plein, sans trait
+OK   fr-1440-light 0 erreur console 
+OK   fr-1440-light 0 image cassée 
+OK   fr-1440-light pas de débordement (scrollWidth 1440 <= 1440)
+OK   fr-1440-light 6 mini-flux
+OK   fr-1440-light points à gauche du texte
+OK   fr-1440-light étapes >= 16 px
+OK   fr-1440-light trait de point à point (écart <= 1 px)
+OK   fr-1440-light trait centré sur les points (écart <= 0,6 px)
+OK   fr-1440-light dernière étape = résultat, point plein, sans trait
+OK   en-1440-light 0 erreur console 
+OK   en-1440-light 0 image cassée 
+OK   en-1440-light pas de débordement (scrollWidth 1440 <= 1440)
+OK   en-1440-light 6 mini-flux
+OK   en-1440-light points à gauche du texte
+OK   en-1440-light étapes >= 16 px
+OK   en-1440-light trait de point à point (écart <= 1 px)
+OK   en-1440-light trait centré sur les points (écart <= 0,6 px)
+OK   en-1440-light dernière étape = résultat, point plein, sans trait
+OK   ar-1440-light 0 erreur console 
+OK   ar-1440-light 0 image cassée 
+OK   ar-1440-light pas de débordement (scrollWidth 1440 <= 1440)
+OK   ar-1440-light 6 mini-flux
+OK   ar-1440-light points à droite du texte
+OK   ar-1440-light étapes >= 16 px
+OK   ar-1440-light trait de point à point (écart <= 1 px)
+OK   ar-1440-light trait centré sur les points (écart <= 0,6 px)
+OK   ar-1440-light dernière étape = résultat, point plein, sans trait
+OK   fr-390-dark 0 erreur console 
+OK   fr-390-dark 0 image cassée 
+OK   fr-390-dark pas de débordement (scrollWidth 390 <= 390)
+OK   fr-390-dark 6 mini-flux
+OK   fr-390-dark points à gauche du texte
+OK   fr-390-dark étapes >= 16 px
+OK   fr-390-dark trait de point à point (écart <= 1 px)
+OK   fr-390-dark trait centré sur les points (écart <= 0,6 px)
+OK   fr-390-dark dernière étape = résultat, point plein, sans trait
+     couleurs : étape rgba(255, 255, 255, 0.8), résultat rgb(232, 212, 176)
+OK   en-390-dark 0 erreur console 
+OK   en-390-dark 0 image cassée 
+OK   en-390-dark pas de débordement (scrollWidth 390 <= 390)
+OK   en-390-dark 6 mini-flux
+OK   en-390-dark points à gauche du texte
+OK   en-390-dark étapes >= 16 px
+OK   en-390-dark trait de point à point (écart <= 1 px)
+OK   en-390-dark trait centré sur les points (écart <= 0,6 px)
+OK   en-390-dark dernière étape = résultat, point plein, sans trait
+OK   ar-390-dark 0 erreur console 
+OK   ar-390-dark 0 image cassée 
+OK   ar-390-dark pas de débordement (scrollWidth 390 <= 390)
+OK   ar-390-dark 6 mini-flux
+OK   ar-390-dark points à droite du texte
+OK   ar-390-dark étapes >= 16 px
+OK   ar-390-dark trait de point à point (écart <= 1 px)
+OK   ar-390-dark trait centré sur les points (écart <= 0,6 px)
+OK   ar-390-dark dernière étape = résultat, point plein, sans trait
+OK   fr-1440-dark 0 erreur console 
+OK   fr-1440-dark 0 image cassée 
+OK   fr-1440-dark pas de débordement (scrollWidth 1440 <= 1440)
+OK   fr-1440-dark 6 mini-flux
+OK   fr-1440-dark points à gauche du texte
+OK   fr-1440-dark étapes >= 16 px
+OK   fr-1440-dark trait de point à point (écart <= 1 px)
+OK   fr-1440-dark trait centré sur les points (écart <= 0,6 px)
+OK   fr-1440-dark dernière étape = résultat, point plein, sans trait
+OK   en-1440-dark 0 erreur console 
+OK   en-1440-dark 0 image cassée 
+OK   en-1440-dark pas de débordement (scrollWidth 1440 <= 1440)
+OK   en-1440-dark 6 mini-flux
+OK   en-1440-dark points à gauche du texte
+OK   en-1440-dark étapes >= 16 px
+OK   en-1440-dark trait de point à point (écart <= 1 px)
+OK   en-1440-dark trait centré sur les points (écart <= 0,6 px)
+OK   en-1440-dark dernière étape = résultat, point plein, sans trait
+OK   ar-1440-dark 0 erreur console 
+OK   ar-1440-dark 0 image cassée 
+OK   ar-1440-dark pas de débordement (scrollWidth 1440 <= 1440)
+OK   ar-1440-dark 6 mini-flux
+OK   ar-1440-dark points à droite du texte
+OK   ar-1440-dark étapes >= 16 px
+OK   ar-1440-dark trait de point à point (écart <= 1 px)
+OK   ar-1440-dark trait centré sur les points (écart <= 0,6 px)
+OK   ar-1440-dark dernière étape = résultat, point plein, sans trait
+0 échec(s)
