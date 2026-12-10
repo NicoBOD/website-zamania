@@ -226,6 +226,26 @@ document.addEventListener('click', (e) => {
 });
 
 
+// ==========================================
+// 5. TRANSITION CARTE DU BLOG → ARTICLE
+// ==========================================
+
+// L'image de la carte cliquée prend le nom de .post-image (css/blog.css) :
+// elle glisse vers l'article. Sans View Transitions, ce style est ignoré.
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('.blog-card a[href]');
+    if (!link) return;
+    document.querySelectorAll('.blog-card img').forEach(img => { img.style.viewTransitionName = ''; });
+    const img = link.closest('.blog-card').querySelector('img');
+    if (img) img.style.viewTransitionName = 'blog-hero';
+});
+
+// Retour arrière (cache bfcache) : aucune image ne garde le nom
+window.addEventListener('pageshow', () => {
+    document.querySelectorAll('.blog-card img').forEach(img => { img.style.viewTransitionName = ''; });
+});
+
+
 /**
  * NOTES TECHNIQUES :
  * 

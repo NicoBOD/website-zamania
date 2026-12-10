@@ -45,6 +45,36 @@
     
     /* Largeur maximale du contenu */
     --container-2xl: 1400px;
+
+    /* Mouvement : miroir de css/tokens.css, à retirer quand tokens.css sera lié */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-reveal: 500ms;
+    --reveal-distance: 16px;
+    --reveal-stagger: 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-base: 0ms;
+        --duration-reveal: 0ms;
+        --reveal-distance: 0px;
+        --reveal-stagger: 0ms;
+    }
+}
+
+/* Transitions entre pages (amélioration progressive, ignorée sans support) */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: var(--duration-base);
 }
 
 
@@ -176,7 +206,7 @@ nav {
     padding: clamp(1rem, 3vw, 1.5rem) 5%;
     
     /* AJOUT ICI : On anime le changement de padding */
-    transition: padding 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: padding var(--duration-base) var(--ease-out);
 }
 
 /* Logo de l'entreprise */
@@ -211,8 +241,10 @@ nav {
     /* ← Aligne le texte au centre de l'image */
     vertical-align: -20px;
 
-    /* Animation fluide (transition longue et douce) de TOUTES les propriétés (hauteur et marges) */
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Hauteur et marges animées au défilement (header.scrolled) */
+    transition-property: height, margin-top, margin-bottom;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
 }
 
 /* ==========================================
@@ -300,7 +332,9 @@ header.scrolled {
     font-weight: 700;
     letter-spacing: 0.05em;
     box-shadow: 0 4px 15px rgba(201, 160, 95, 0.3);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-property: transform, box-shadow, background-color;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
 }
 
 .cta-nav::after {
@@ -575,7 +609,9 @@ header.scrolled {
     text-decoration: none;
     border-radius: 2px;
     font-weight: 500;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);  /* Courbe d'animation personnalisée */
+    transition-property: background-color, color, transform, box-shadow;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
     border: 1px solid transparent;
     cursor: pointer;
     font-size: 1rem;
@@ -739,7 +775,9 @@ section {
     padding: 2.5rem;
     border-radius: 4px;
     border: 1px solid var(--border);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-property: transform, box-shadow, border-color;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
     cursor: pointer;
     position: relative;
     overflow: hidden;
@@ -866,7 +904,9 @@ section {
     background: var(--background);
     border-radius: 4px;
     border-left: 3px solid var(--accent);
-    transition: all 0.3s ease;
+    transition-property: transform, box-shadow, border-left-width, border-right-width;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
     position: relative;
     overflow: hidden;
 }
@@ -1051,7 +1091,7 @@ section {
     padding: 2rem;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+    transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
     cursor: default;
 }
 
@@ -1412,53 +1452,19 @@ footer {
     transform: none;
 }
 
-/* État initial avec JavaScript activé */
-.will-animate.animate {
+/* Apparition posée par js/animations.js : 16 px vers le haut, identique en RTL */
+.will-animate:is(.animate, .animate-left, .animate-right, .animate-scale) {
     opacity: 0;
-    transform: translateY(40px);  /* Décalé vers le bas */
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transform: translateY(var(--reveal-distance));
+    transition: opacity var(--duration-reveal) var(--ease-out),
+                transform var(--duration-reveal) var(--ease-out);
+    --reveal-index: 0;  /* rang dans le lot, posé en ligne par js/animations.js */
+    transition-delay: calc(var(--reveal-index) * var(--reveal-stagger));
 }
 
-/* État visible */
-.will-animate.animate.show {
+.will-animate:is(.animate, .animate-left, .animate-right, .animate-scale).show {
     opacity: 1;
-    transform: translateY(0);
-}
-
-/* Animation depuis la gauche */
-.will-animate.animate-left {
-    opacity: 0;
-    transform: translateX(-40px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.will-animate.animate-left.show {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* Animation depuis la droite */
-.will-animate.animate-right {
-    opacity: 0;
-    transform: translateX(40px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.will-animate.animate-right.show {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* Animation de zoom */
-.will-animate.animate-scale {
-    opacity: 0;
-    transform: scale(0.9);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.will-animate.animate-scale.show {
-    opacity: 1;
-    transform: scale(1);
+    transform: none;
 }
 
 
@@ -1772,7 +1778,9 @@ footer {
     text-decoration: none;
     border-radius: 2px;
     font-weight: 500;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-property: background-color, color, transform, box-shadow;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
     border: 1px solid transparent;
     cursor: pointer;
     font-size: 1rem;
@@ -1838,7 +1846,7 @@ footer {
     animation: pulseGlow 2s ease-in-out infinite;
     position: relative;
     transform: translateY(0);
-    transition: all 0.3s ease;
+    transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
     border: 2px solid var(--accent) !important;
 }
 
@@ -1922,7 +1930,7 @@ footer {
     border: 2px solid rgba(201, 160, 95, 0.2);
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.03);
-    transition: all 0.3s ease;
+    transition: border-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
     overflow: hidden;
 }
 
@@ -1944,7 +1952,7 @@ footer {
     color: inherit;
     line-height: 1.4;   /* intitulé de question : plus serré que le texte courant */
     text-align: start;
-    transition: all 0.3s ease;
+    transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .faq-question:hover {
@@ -2256,7 +2264,7 @@ html[dir="rtl"] .cta-punchline .cta-answer {
     text-align: center;
     text-decoration: none;
     font-weight: 500;
-    transition: all 0.3s ease;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
 
 .carousel-card .blog-card-link:hover {
@@ -2281,7 +2289,7 @@ html[dir="rtl"] .cta-punchline .cta-answer {
     justify-content: center;
     z-index: 2;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-    transition: all 0.3s ease;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
 
 .carousel-arrow:hover {
