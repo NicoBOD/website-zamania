@@ -1,0 +1,4 @@
+.services-grid ["service-card idx=0 delay=0s op=0.60","service-card idx=1 delay=0.06s op=0.08","service-card idx=2 delay=0.12s op=0.00","service-card idx=3 delay=0.18s op=0.00"]
+ après 1.2 s, index restants : 0
+.faq-container ["section-header idx=0 delay=0s op=0.60","faq-item idx=1 delay=0.06s op=0.08","faq-item idx=2 delay=0.12s op=0.00","faq-item idx=3 delay=0.18s op=0.00","faq-item idx=4 delay=0.24s op=0.00","faq-item idx=5 delay=0.3s op=0.00","faq-item idx=5 delay=0.3s op=0.00"]
+ après 1.2 s, index restants : 0

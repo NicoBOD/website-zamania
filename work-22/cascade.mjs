@@ -8,7 +8,7 @@ await new Promise(r => setTimeout(r, 800));
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
 await ctx.addInitScript(() => { localStorage.setItem('cookieConsent', 'acknowledged'); localStorage.setItem('zamania-consent', JSON.stringify({ choice: 'denied', at: Date.now() })); });
 const p = await ctx.newPage(); await p.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'networkidle' });
-for (const sel of ['.services-grid', '.benefits-grid, .benefit-item']) {
+for (const sel of ['.services-grid', '.faq-container']) {
   await p.evaluate(s => { const e = document.querySelector(s); window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 100, behavior: 'instant' }); }, sel);
   await p.waitForTimeout(120);
   console.log(sel, JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('.will-animate.show')].filter(e => e.style.getPropertyValue('--reveal-index') !== '').map(e => `${e.className.split(' ')[0]} idx=${e.style.getPropertyValue('--reveal-index')} delay=${getComputedStyle(e).transitionDelay} op=${(+getComputedStyle(e).opacity).toFixed(2)}`))));
