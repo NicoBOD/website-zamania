@@ -1,0 +1,39 @@
+Vérification Playwright (Chromium 1255, serveur http.server 127.0.0.1:18086 éphémère)
+
+largeur thème page | dir data-theme | erreurs console/HTTP>=400 | images cassées | débordement | icône bascule | bouton menu | tracés <use> (bbox)
+390 light / | ltr light | 0 | 0 | 0 | soleil | 44x44 list | ph-sun:13x13 ph-list:18x14
+390 light /en/ | ltr light | 0 | 0 | 0 | soleil | 44x44 list | ph-sun:13x13 ph-list:18x14
+390 light /ar/ | rtl light | 0 | 0 | 0 | soleil | 44x44 list | ph-sun:13x13 ph-list:18x14
+390 light /blog/cout-saisie-manuelle.html | ltr light | 0 | 0 | 0 | soleil | 44x44 list | ph-sun:13x13 ph-list:18x14
+390 dark / | ltr dark | 0 | 0 | 0 | lune | 44x44 list | ph-moon:11x11 ph-list:18x14
+390 dark /en/ | ltr dark | 0 | 0 | 0 | lune | 44x44 list | ph-moon:11x11 ph-list:18x14
+390 dark /ar/ | rtl dark | 0 | 0 | 0 | lune | 44x44 list | ph-moon:11x11 ph-list:18x14
+390 dark /blog/cout-saisie-manuelle.html | ltr dark | 0 | 0 | 0 | lune | 44x44 list | ph-moon:11x11 ph-list:18x14
+1440 light / | ltr light | 0 | 0 | 0 | soleil | masqué - | ph-sun:13x13
+1440 light /en/ | ltr light | 0 | 0 | 0 | soleil | masqué - | ph-sun:13x13
+1440 light /ar/ | rtl light | 0 | 0 | 0 | soleil | masqué - | ph-sun:13x13
+1440 light /blog/cout-saisie-manuelle.html | ltr light | 0 | 0 | 0 | soleil | masqué - | ph-sun:13x13
+1440 dark / | ltr dark | 0 | 0 | 0 | lune | masqué - | ph-moon:11x11
+1440 dark /en/ | ltr dark | 0 | 0 | 0 | lune | masqué - | ph-moon:11x11
+1440 dark /ar/ | rtl dark | 0 | 0 | 0 | lune | masqué - | ph-moon:11x11
+1440 dark /blog/cout-saisie-manuelle.html | ltr dark | 0 | 0 | 0 | lune | masqué - | ph-moon:11x11
+
+Interactions
+390 light / | bascule light(soleil) -> dark(lune) ; après rechargement dark(lune) | menu ouvert: x/true ; 2e clic: list/false ; clic fond: list/false | erreurs pendant interactions 0
+390 light /en/ | bascule light(soleil) -> dark(lune) ; après rechargement dark(lune) | menu ouvert: x/true ; 2e clic: list/false ; clic fond: list/false | erreurs pendant interactions 0
+390 light /ar/ | bascule light(soleil) -> dark(lune) ; après rechargement dark(lune) | menu ouvert: x/true ; 2e clic: list/false ; clic fond: list/false | erreurs pendant interactions 0
+390 light /blog/cout-saisie-manuelle.html | bascule light(soleil) -> dark(lune) ; après rechargement dark(lune) | menu ouvert: x/true ; 2e clic: list/false ; clic fond: list/false | erreurs pendant interactions 0
+390 dark / | bascule dark(lune) -> light(soleil) ; après rechargement light(soleil) | menu ouvert: x/true ; 2e clic: list/false ; clic fond: list/false | erreurs pendant interactions 0
+390 dark /en/ | bascule dark(lune) -> light(soleil) ; après rechargement light(soleil) | menu ouvert: x/true ; 2e clic: list/false ; clic fond: list/false | erreurs pendant interactions 0
+390 dark /ar/ | bascule dark(lune) -> light(soleil) ; après rechargement light(soleil) | menu ouvert: x/true ; 2e clic: list/false ; clic fond: list/false | erreurs pendant interactions 0
+390 dark /blog/cout-saisie-manuelle.html | bascule dark(lune) -> light(soleil) ; après rechargement light(soleil) | menu ouvert: x/true ; 2e clic: list/false ; clic fond: list/false | erreurs pendant interactions 0
+1440 light / | bascule light(soleil) -> dark(lune) ; après rechargement dark(lune) | erreurs pendant interactions 0
+1440 light /en/ | bascule light(soleil) -> dark(lune) ; après rechargement dark(lune) | erreurs pendant interactions 0
+1440 light /ar/ | bascule light(soleil) -> dark(lune) ; après rechargement dark(lune) | erreurs pendant interactions 0
+1440 light /blog/cout-saisie-manuelle.html | bascule light(soleil) -> dark(lune) ; après rechargement dark(lune) | erreurs pendant interactions 0
+1440 dark / | bascule dark(lune) -> light(soleil) ; après rechargement light(soleil) | erreurs pendant interactions 0
+1440 dark /en/ | bascule dark(lune) -> light(soleil) ; après rechargement light(soleil) | erreurs pendant interactions 0
+1440 dark /ar/ | bascule dark(lune) -> light(soleil) ; après rechargement light(soleil) | erreurs pendant interactions 0
+1440 dark /blog/cout-saisie-manuelle.html | bascule dark(lune) -> light(soleil) ; après rechargement light(soleil) | erreurs pendant interactions 0
+
+Résultat : 16 combinaisons, 0 échec
