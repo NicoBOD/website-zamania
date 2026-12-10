@@ -1551,6 +1551,35 @@ footer {
     }
 }
 
+/* Hero mobile (≤ 768px) : titre, texte et bouton principal dans le premier
+   écran, mascotte réduite placée après les boutons. Alignement au début de
+   ligne (propriétés logiques : à droite en arabe sans règle RTL dédiée).
+   Placé après le bloc 640px pour l'emporter dans la cascade. */
+@media (max-width: 768px) {
+    .hero-content {
+        text-align: start;
+    }
+
+    .hero-visual {
+        order: 1;  /* Mascotte après les boutons */
+    }
+
+    .hero p {
+        margin-inline: 0;
+    }
+
+    .hero-buttons {
+        justify-content: flex-start;
+    }
+
+    .visual-circle {
+        width: 160px;
+        height: 160px;
+        padding: 1rem;
+        margin-inline: 0;
+    }
+}
+
 /* ==========================================
    BOUTON CTA PRINCIPAL - STYLE DEMANDÉ
    ==========================================
