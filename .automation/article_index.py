@@ -38,6 +38,15 @@ ARTICLES_END = '<!-- ARTICLES_LIST_END -->'
 
 # Pages du dossier blog/ qui ne sont pas des articles.
 NON_ARTICLE_RE = re.compile(r'^(index|page-\d+|template|index-template)\.html$')
+# Pages de redirection : un <meta http-equiv="refresh"> vers une page du même dossier.
+REDIRECT_RE = re.compile(
+    r'<meta\s+http-equiv=["\']refresh["\']\s+content=["\']\s*\d+\s*;\s*url=([^"\']+)["\']',
+    re.IGNORECASE)
+
+
+def is_redirect_page(html: str) -> bool:
+    """Vrai si la page est une redirection (meta refresh), pas un vrai article."""
+    return REDIRECT_RE.search(html) is not None
 H1_RE = re.compile(r'<h1 class="post-title">\s*(.*?)\s*</h1>', re.DOTALL)
 DATE_SPAN_RE = re.compile(r'<span class="post-date">\s*(.*?)\s*</span>', re.DOTALL)
 DESC_RE = re.compile(r'<meta\s+name="description"\s+content="([^"]*)"', re.IGNORECASE)
@@ -103,7 +112,10 @@ def ordered_slugs(base: Path) -> list[str]:
     for page in (base / 'blog').glob('*.html'):
         if NON_ARTICLE_RE.match(page.name):
             continue
-        date_span = DATE_SPAN_RE.search(page.read_text(encoding='utf-8'))
+        html = page.read_text(encoding='utf-8')
+        if is_redirect_page(html):
+            continue
+        date_span = DATE_SPAN_RE.search(html)
         if not date_span:
             raise ValueError(f'date introuvable dans {page}')
         entries.append((parse_date_label(date_span.group(1)), page.stem))

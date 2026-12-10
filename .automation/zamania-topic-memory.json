@@ -1,7 +1,7 @@
 {
   "project": "zamania-blog",
   "version": 1,
-  "updated_at": "2026-11-08T21:18:42+00:00",
+  "updated_at": "2026-12-10T15:30:00+00:00",
   "rules": {
     "recent_window": 2,
     "history_window": 6,
@@ -456,7 +456,9 @@
         "fr": "https://zamania.fr/blog/ia-triage-priorisation-demandes-clients.html",
         "en": "https://zamania.fr/en/blog/ia-triage-priorisation-demandes-clients.html",
         "ar": "https://zamania.fr/ar/blog/ia-triage-priorisation-demandes-clients.html"
-      }
+      },
+      "duplicate_of": "ia-tri-automatique-priorisation-demandes-clients",
+      "redirected_at": "2026-12-10T15:30:00+00:00"
     },
     {
       "slug": "securisez-tresorerie-automatisez-rapprochement-bancaire-ia",
