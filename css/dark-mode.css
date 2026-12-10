@@ -82,9 +82,9 @@
     opacity: 0.15;
 }
 
-/* Items d'avantages - ombre au survol */
-[data-theme="dark"] .benefit-item:hover {
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+/* Preuves chiffrées : chiffre en or sablier sur fond sombre */
+[data-theme="dark"] .proof-figure {
+    color: var(--accent);
 }
 
 /* Bouton CTA principal - couleur inversée au survol */

@@ -16,7 +16,6 @@ html[dir="rtl"] .nav-links {
 
 /* Correction des listes et icônes */
 html[dir="rtl"] .service-icon,
-html[dir="rtl"] .benefit-icon,
 html[dir="rtl"] .use-case-icon {
     margin-left: 0;
     /* margin-right géré par le flux naturel */
@@ -109,13 +108,4 @@ html[dir="rtl"] .logo-img {
         left: 0;
         right: auto;
     }
-}
-
-/* ==========================================
-   AVANTAGES : ICÔNES CENTRÉES
-   ========================================== */
-
-html[dir="rtl"] .benefit-icon {
-    margin-left: auto;
-    margin-right: auto;
 }
