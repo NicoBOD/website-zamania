@@ -188,6 +188,11 @@ Rayons : 4 px (boutons, champs), 12-14 px (cartes), 999 px (étiquettes). Pas de
 ### Navigation
 - En-tête fixe, logo mascotte + « ZamanIA », sélecteur de langue en bouton unique déroulant, bascule clair/sombre en icône SVG, menu mobile ≥ 44 px.
 
+### Icons
+- Sprite unique `images/icons.svg` : symboles Phosphor Icons Regular (licence MIT, https://github.com/phosphor-icons/core), identifiants `ph-<nom>`, tracés copiés à l'identique, jamais redessinés.
+- Syntaxe : `<svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-…"></use></svg>` ; la classe `.icon` (24 px, `fill: currentColor`) suit la couleur du texte.
+- Icône seule = libellé accessible (`aria-label`) sur le bouton ou le lien qui la porte ; l'icône reste `aria-hidden`.
+
 ### Signature : la carte « À valider »
 Maquette de produit montrant le travail réel d'un agent : une liste de tâches préparées (« Relance de facture : prête »), une action principale « Valider et envoyer », un pied rassurant (« Rien n'est parti sans votre accord »). Libellés en HTML, traduits, jamais une capture d'écran. C'est le motif de démonstration de tout le site.
 

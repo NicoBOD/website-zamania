@@ -13,14 +13,13 @@
    Fonctionnalités :
    - Mode sombre par défaut (sans flash)
    - Restauration du mode clair si sauvegardé
-   - Mise à jour de l'icône du bouton
+   - Icône du bouton pilotée par le CSS (data-theme)
    - Sauvegarde du choix utilisateur
    ========================================== */
 
 
 // Sélection des éléments du DOM nécessaires
 const themeToggle = document.getElementById('themeToggle');  // Bouton de bascule
-const themeIcon = document.querySelector('.theme-toggle-icon');  // Icône (☀️ ou 🌙)
 const html = document.documentElement;  // Élément <html> qui porte l'attribut data-theme
 
 /**
@@ -38,12 +37,10 @@ if (savedTheme === 'light') {
     // L'utilisateur veut explicitement du clair
     // On retire l'attribut mis par défaut dans le HTML
     html.removeAttribute('data-theme');
-    updateThemeIcon('light');
 } else {
     // Par défaut (nouvelle visite) OU si "dark" est sauvegardé
     // On s'assure que l'attribut est présent (sécurité)
     html.setAttribute('data-theme', 'dark');
-    updateThemeIcon('dark');
 }
 
 /**
@@ -63,10 +60,6 @@ themeToggle.addEventListener('click', () => {
         
         // On sauvegarde la préférence "light"
         localStorage.setItem('theme', 'light');
-        
-        // Mise à jour de l'icône
-        updateThemeIcon('light');
-        
     } else {
         // --- PASSAGE AU MODE SOMBRE ---
         
@@ -75,21 +68,8 @@ themeToggle.addEventListener('click', () => {
         
         // On sauvegarde la préférence "dark"
         localStorage.setItem('theme', 'dark');
-        
-        // Mise à jour de l'icône
-        updateThemeIcon('dark');
     }
 });
-
-/**
- * Met à jour l'icône du bouton selon le thème
- * * @param {string} theme - 'light' ou 'dark'
- * * Affiche ☀️ en mode clair et 🌙 en mode sombre
- */
-function updateThemeIcon(theme) {
-    // Opérateur ternaire : condition ? valeur_si_vrai : valeur_si_faux
-    themeIcon.textContent = theme === 'light' ? '☀️' : '🌙';
-}
 
 /**
  * NOTE SUR LA DÉTECTION SYSTÈME :

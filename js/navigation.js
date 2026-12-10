@@ -23,7 +23,7 @@
 /**
  * Sélection des éléments nécessaires au menu mobile
  */
-const mobileBtn = document.querySelector('.mobile-menu-btn');  // Bouton hamburger (☰)
+const mobileBtn = document.querySelector('.mobile-menu-btn');  // Bouton hamburger (icône liste)
 const navLinks = document.querySelector('.nav-links');          // Menu de navigation
 const backdrop = document.querySelector('.nav-backdrop');       // Fond sombre derrière le menu
 
@@ -33,7 +33,7 @@ const backdrop = document.querySelector('.nav-backdrop');       // Fond sombre d
  * Cette fonction :
  * - Ouvre/ferme le menu latéral
  * - Affiche/cache le fond sombre
- * - Change l'icône du bouton (☰ → ✕)
+ * - Met à jour aria-expanded (le CSS bascule l'icône liste / croix)
  * - Empêche le scroll du body quand le menu est ouvert
  */
 function toggleMenu() {
@@ -49,7 +49,6 @@ function toggleMenu() {
     backdrop.classList.toggle('active');
     
     const isOpen = navLinks.classList.contains('active');
-    mobileBtn.textContent = isOpen ? '✕' : '☰';
     mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     
     // Gestion du scroll du body

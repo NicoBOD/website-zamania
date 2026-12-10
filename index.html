@@ -389,7 +389,7 @@
                     <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
                         <span class="theme-toggle-slider">
                             <!-- Icône qui change selon le thème actif -->
-                            <span class="theme-toggle-icon">🌙</span>
+                            <span class="theme-toggle-icon"><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-sun"></use></svg><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-moon"></use></svg></span>
                         </span>
                     </button>
                 </li>
@@ -411,7 +411,7 @@
             </div>
             
             <!-- Bouton du menu mobile (hamburger) visible uniquement sur petits écrans -->
-            <button class="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false">☰</button>
+            <button class="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false"><svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-list"></use></svg><svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-x"></use></svg></button>
         </nav>
     </header>
 
@@ -444,12 +444,12 @@
             <!-- Élément visuel décoratif (cercle animé avec mascotte) -->
             <div class="hero-visual">
                 <div class="visual-circle">
-                    <!-- Image de la mascotte avec gestion d'erreur : si l'image ne charge pas, affiche ⚡ -->
+                    <!-- Image de la mascotte avec gestion d'erreur : si l'image ne charge pas, elle est simplement masquée -->
                     <picture>
                       <source type="image/avif" srcset="images/mascotte-320.avif 320w, images/mascotte-458.avif 458w" sizes="(max-width: 500px) calc(80vw - 6rem), 304px">
                       <source type="image/webp" srcset="images/mascotte-320.webp 320w, images/mascotte-458.webp 458w" sizes="(max-width: 500px) calc(80vw - 6rem), 304px">
                       <img src="images/mascotte.png" alt="Mascotte ZamanIA" width="458" height="474" fetchpriority="high"
-                        onerror="this.style.display='none'; this.parentElement.innerHTML='⚡';">
+                        onerror="this.style.display='none';">
                     </picture>
                 </div>
             </div>
@@ -500,7 +500,7 @@
                 <span class="service-icon" aria-hidden="true">
                   <img src="images/service-1.png" class="service-img" alt="Audit Icon" 
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" loading="lazy" decoding="async" width="1484" height="809">
-                    <span class="service-emoji">🔍</span>
+                    <svg class="icon service-fallback" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-magnifying-glass"></use></svg>
                 </span>
                 <h3 itemprop="name">Audit de processus métier</h3>
                 <p itemprop="description">Identification précise des tâches répétitives et opportunités d'automatisation. Nous analysons vos workflows pour maximiser l'efficacité et réduire les coûts opérationnels.</p>
@@ -511,7 +511,7 @@
                 <span class="service-icon" aria-hidden="true">
                     <img src="images/service-2.png" class="service-img" alt="Automatisation Icon" 
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" loading="lazy" decoding="async" width="1484" height="809">
-                    <span class="service-emoji">⚙️</span>
+                    <svg class="icon service-fallback" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-gear-six"></use></svg>
                 </span>
                <h3 itemprop="name">Automatisation personnalisée</h3>
                 <p itemprop="description">Développement de solutions sur mesure adaptées à votre secteur. De l'automatisation simple aux systèmes complexes, nous créons l'outil parfait pour votre entreprise.</p>
@@ -522,7 +522,7 @@
                 <span class="service-icon" aria-hidden="true">
                     <img src="images/service-3.png" class="service-img" alt="IA Agent Icon" 
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" loading="lazy" decoding="async" width="1484" height="809">
-                    <span class="service-emoji">🤖</span>
+                    <svg class="icon service-fallback" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-plugs-connected"></use></svg>
                </span>
                 <h3 itemprop="name">Intégration d'agent IA</h3>
                 <p itemprop="description">Déploiement de systèmes d'intelligence artificielle générative intégrés à vos outils existants. Support d'intégration complet pour une transition en douceur.</p>
@@ -533,7 +533,7 @@
                 <span class="service-icon" aria-hidden="true">
                     <img src="images/service-4.png" class="service-img" alt="Formation Icon" 
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" loading="lazy" decoding="async" width="1484" height="809">
-                    <span class="service-emoji">📚</span>
+                    <svg class="icon service-fallback" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-book-open"></use></svg>
                 </span>
                 <h3 itemprop="name">Formation IA pour équipes</h3>
                <p itemprop="description">Programmes de formation pratiques pour rendre vos équipes autonomes. Apprenez à exploiter pleinement les outils d'IA et à optimiser leur utilisation quotidienne.</p>
@@ -896,7 +896,7 @@
             </div>
             <div class="cta-buttons">
                 <a href="contact.html"
-                    class="btn btn-light cta-primary">✨ Redonnez du temps à mon entreprise !</a>
+                    class="btn btn-light cta-primary">Redonnez du temps à mon entreprise !</a>
             </div>
         </div>
     </section>

@@ -458,6 +458,15 @@ header.scrolled {
     }
 }
 
+/* Icônes SVG au trait (sprite /images/icons.svg, Phosphor Regular) */
+.icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
 /* Bouton du menu mobile (hamburger) : zone tactile 44 × 44 px,
    icône de 24 px centrée ; la marge négative garde l'icône à sa place */
 .mobile-menu-btn {
@@ -468,8 +477,6 @@ header.scrolled {
     padding: 10px;
     background: none;
     border: none;
-    font-size: 1.5rem;
-    line-height: 1;
     color: var(--text-primary);
     cursor: pointer;
     z-index: 1001;
@@ -480,6 +487,16 @@ header.scrolled {
     outline: 2px solid var(--accent);
     outline-offset: -2px;
     border-radius: 4px;
+}
+
+/* Icône liste par défaut, croix quand le menu est ouvert */
+.mobile-menu-btn .icon-close,
+.mobile-menu-btn[aria-expanded="true"] .icon-menu {
+    display: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .icon-close {
+    display: inline-block;
 }
 
 
@@ -1483,7 +1500,9 @@ footer {
 @media (max-width: 968px) {
     /* Menu mobile */
     .mobile-menu-btn {
-        display: block;  /* Affiche le bouton hamburger */
+        display: inline-flex;  /* Affiche le bouton hamburger */
+        align-items: center;
+        justify-content: center;
     }
 
     .lang-dropdown {
@@ -2023,10 +2042,11 @@ footer {
 }
  
 
-/* Style de l'émoticone de secours (Fallback) */
-.service-emoji {
-    font-size: 3rem;       /* Taille originale */
+/* Icône de secours si l'image du service ne charge pas */
+.service-fallback {
     display: none;         /* Caché par défaut (si l'image charge bien) */
+    width: 3rem;
+    height: 3rem;
 }
 
 /* Utilitaire pour colorer les suffixes IA */
