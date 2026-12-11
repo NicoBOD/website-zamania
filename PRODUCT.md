@@ -14,13 +14,15 @@ ZamanIA installe des agents IA sur mesure qui préparent le travail répétitif 
 | PME dont l'informatique est en désordre | Mots de passe partagés, domaines éparpillés, outils qui ne se parlent pas | Une remise en ordre à prix fixe avant d'automatiser |
 | Artisan du BTP | Les demandes de devis arrivent pendant le chantier | Un assistant qui répond, prépare le devis et relance |
 
+**Accueil : cible dirigeants.** La page d'accueil (FR/EN/AR) s'adresse d'abord aux dirigeants de TPE/PME, sur un ton généraliste. Les cas propres à un métier (artisans du BTP, devis de chantier) vont sur les pages dédiées (`/artisans/`…), pas dans les sections de l'accueil (hors la carte « Pour qui ? » qui renvoie vers eux).
+
 Le visiteur n'est pas technicien. Il décide seul ou à deux, souvent depuis son téléphone, après une publicité ou un article.
 
 ## Promesse et preuves
 
 - **Promesse :** redonner du temps à l'entreprise avec un agent IA qui prépare, pendant que l'humain décide.
 - **Preuves à montrer, pas à affirmer :** le travail réel d'un agent (une demande reçue, une réponse préparée, « À valider »), la méthode en étapes, les garanties (validation humaine, accès limités, données hébergées en Europe, prix annoncé avant de commencer).
-- **Chiffres :** jamais de moyenne client non sourcée. Un chiffre est soit un résultat client publié avec son accord, soit un **exemple explicite et daté** dont les hypothèses sont visibles.
+- **Chiffres (décision de Nicolas, 2026-12-11) :** la section Avantages de l'accueil garde ses chiffres d'origine (productivité, ROI, heures gagnées), dans la section, la FAQ et le JSON-LD. Ne pas les retirer, ne pas les reformuler en « exemples de calcul », ne pas ajouter de précaution défensive (« pas de moyenne promise », « ce ne sont que des exemples »). Seul Nicolas peut les remplacer, par des résultats clients réels.
 
 ## Ton
 
@@ -36,11 +38,15 @@ Français (référence), anglais (`/en/`), arabe (`/ar/`, RTL). Toute section de
 
 1. **La mascotte** (robot argent et or au sablier) est l'identité de marque : logo, hero, image de partage.
 2. **La poignée de main IA/humain** (`images/ia-humain.png`) reste dans la section Approche. Seule une optimisation technique est permise.
-3. **La phrase « La bonne question en 2026 n'est plus : Est-ce possible d'automatiser ça avec une IA ? … Combien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ? »** reste juste avant le CTA final de l'accueil. On peut corriger sa mise en forme, pas son sens.
+3. **La phrase « La bonne question en 2026 n'est plus : Est-ce possible d'automatiser ça avec une IA ? C'est : Combien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ? »** reste juste avant le CTA final de l'accueil, **mot pour mot** (« C'est » compris). On peut corriger sa mise en forme (sans lettres barrées), pas ses mots ni son sens.
+4. **Les petits robots des cartes « Cas d'usage »** (`images/use-case-*.webp`, dorés) font partie de la marque, comme la mascotte.
+5. **Le réseau de particules** (`js/canvas-network.js`) reste, en pleine largeur de page.
+
+Toute modification d'un de ces éléments demande une décision écrite de Nicolas dans le ticket.
 
 ## Ce que le site ne doit pas faire
 
-- Ressembler à un site généré par IA : symboles génériques de « l'IA » (cerveaux, robots clipart, hologrammes), texte incrusté dans des images générées, grilles d'icônes dans des cercles, emoji comme icônes.
+- Ressembler à un site généré par IA : symboles génériques de « l'IA » (cerveaux, hologrammes ; la mascotte et les petits robots de la marque ne sont pas concernés), texte incrusté dans des images générées, grilles d'icônes dans des cercles, emoji comme icônes.
 - Promettre sans preuve, presser le visiteur, cacher le prix ou le refus des cookies.
 
 ## Mode des surfaces (Impeccable)
