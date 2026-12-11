@@ -1,0 +1,1594 @@
+[
+ {
+  "variant": "actuel",
+  "theme": "light",
+  "w": 390,
+  "lg": "fr",
+  "dir": "ltr",
+  "vw": 390,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 390
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 390
+   },
+   "cta": {
+    "left": 0,
+    "width": 390
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 390
+   }
+  },
+  "h2": 1,
+  "texte": "La bonne question en 2026 n'est plus :\nEst-ce possible d'automatiser ça avec une IA ?\nC'est :\nCombien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "24px",
+    "style": "italic",
+    "lh": "30px",
+    "sw": 308,
+    "cw": 308
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "36.96px",
+    "sw": 351,
+    "cw": 351
+   }
+  ],
+  "bouton": "Redonnez du temps à mon entreprise !",
+  "debordementX": false,
+  "particules": [
+   1193,
+   1240
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1.03,
+    "p2": 5.88,
+    "mediane": 6.17
+   },
+   "cta-question": {
+    "min": 10.05,
+    "p2": 10.2,
+    "mediane": 10.65
+   },
+   "cta-transition": {
+    "min": 6.26,
+    "p2": 6.26,
+    "mediane": 6.35
+   },
+   "cta-answer": {
+    "min": 1.33,
+    "p2": 9.04,
+    "mediane": 9.56
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "light",
+  "w": 390,
+  "lg": "ar",
+  "dir": "rtl",
+  "vw": 390,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 390
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 390
+   },
+   "cta": {
+    "left": 0,
+    "width": 390
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 390
+   }
+  },
+  "h2": 1,
+  "texte": "السؤال الصحيح في 2026 لم يعد:\nهل من الممكن أتمتة هذا بالذكاء الاصطناعي؟\nبل هو:\nكم يكلفك كل يوم الاستمرار في الاعتقاد بأنه غير ممكن؟",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Tajawal",
+    "size": "24px",
+    "style": "normal",
+    "lh": "38.4px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Tajawal",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "53.76px",
+    "sw": 351,
+    "cw": 351
+   }
+  ],
+  "bouton": "أعد الوقت لشركتي!",
+  "debordementX": false,
+  "particules": [
+   1160,
+   1228
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 5.9,
+    "p2": 5.91,
+    "mediane": 6.15
+   },
+   "cta-question": {
+    "min": 10.18,
+    "p2": 10.31,
+    "mediane": 10.65
+   },
+   "cta-transition": {
+    "min": 6.26,
+    "p2": 6.32,
+    "mediane": 6.35
+   },
+   "cta-answer": {
+    "min": 1.57,
+    "p2": 9.17,
+    "mediane": 9.67
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "light",
+  "w": 390,
+  "lg": "en",
+  "dir": "ltr",
+  "vw": 390,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 390
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 390
+   },
+   "cta": {
+    "left": 0,
+    "width": 390
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 390
+   }
+  },
+  "h2": 1,
+  "texte": "The right question in 2026 is no longer:\nIs it possible to automate this with AI?\nIt is:\nHow much does it cost you every day to keep believing it's not?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "24px",
+    "style": "italic",
+    "lh": "30px",
+    "sw": 308,
+    "cw": 308
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "36.96px",
+    "sw": 351,
+    "cw": 351
+   }
+  ],
+  "bouton": "Give time back to my business!",
+  "debordementX": false,
+  "particules": [
+   1160,
+   1240
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1.03,
+    "p2": 5.88,
+    "mediane": 6.17
+   },
+   "cta-question": {
+    "min": 10.31,
+    "p2": 10.35,
+    "mediane": 10.65
+   },
+   "cta-transition": {
+    "min": 6.26,
+    "p2": 6.26,
+    "mediane": 6.35
+   },
+   "cta-answer": {
+    "min": 9.04,
+    "p2": 9.17,
+    "mediane": 9.56
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "light",
+  "w": 1440,
+  "lg": "fr",
+  "dir": "ltr",
+  "vw": 1440,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1440
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1440
+   },
+   "cta": {
+    "left": 0,
+    "width": 1440
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1440
+   }
+  },
+  "h2": 1,
+  "texte": "La bonne question en 2026 n'est plus :\nEst-ce possible d'automatiser ça avec une IA ?\nC'est :\nCombien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "italic",
+    "lh": "42px",
+    "sw": 420,
+    "cw": 420
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "56.32px",
+    "sw": 528,
+    "cw": 528
+   }
+  ],
+  "bouton": "Redonnez du temps à mon entreprise !",
+  "debordementX": false,
+  "particules": [
+   23046,
+   15881
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1,
+    "p2": 5.15,
+    "mediane": 6.32
+   },
+   "cta-question": {
+    "min": 1.96,
+    "p2": 10.5,
+    "mediane": 10.8
+   },
+   "cta-transition": {
+    "min": 6.35,
+    "p2": 6.35,
+    "mediane": 6.44
+   },
+   "cta-answer": {
+    "min": 1.39,
+    "p2": 9.26,
+    "mediane": 9.56
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "light",
+  "w": 1440,
+  "lg": "ar",
+  "dir": "rtl",
+  "vw": 1440,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1440
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1440
+   },
+   "cta": {
+    "left": 0,
+    "width": 1440
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1440
+   }
+  },
+  "h2": 1,
+  "texte": "السؤال الصحيح في 2026 لم يعد:\nهل من الممكن أتمتة هذا بالذكاء الاصطناعي؟\nبل هو:\nكم يكلفك كل يوم الاستمرار في الاعتقاد بأنه غير ممكن؟",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Tajawal",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "53.76px",
+    "sw": 532,
+    "cw": 532
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Tajawal",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "81.92px",
+    "sw": 616,
+    "cw": 616
+   }
+  ],
+  "bouton": "أعد الوقت لشركتي!",
+  "debordementX": false,
+  "particules": [
+   23046,
+   16345
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1,
+    "p2": 5.13,
+    "mediane": 6.32
+   },
+   "cta-question": {
+    "min": 1.48,
+    "p2": 10.5,
+    "mediane": 10.8
+   },
+   "cta-transition": {
+    "min": 6.35,
+    "p2": 6.42,
+    "mediane": 6.44
+   },
+   "cta-answer": {
+    "min": 1.4,
+    "p2": 9.17,
+    "mediane": 9.56
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "light",
+  "w": 1440,
+  "lg": "en",
+  "dir": "ltr",
+  "vw": 1440,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1440
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1440
+   },
+   "cta": {
+    "left": 0,
+    "width": 1440
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1440
+   }
+  },
+  "h2": 1,
+  "texte": "The right question in 2026 is no longer:\nIs it possible to automate this with AI?\nIt is:\nHow much does it cost you every day to keep believing it's not?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "italic",
+    "lh": "42px",
+    "sw": 420,
+    "cw": 420
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "56.32px",
+    "sw": 528,
+    "cw": 528
+   }
+  ],
+  "bouton": "Give time back to my business!",
+  "debordementX": false,
+  "particules": [
+   23046,
+   15881
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1,
+    "p2": 5.15,
+    "mediane": 6.32
+   },
+   "cta-question": {
+    "min": 1.48,
+    "p2": 10.65,
+    "mediane": 10.8
+   },
+   "cta-transition": {
+    "min": 6.35,
+    "p2": 6.35,
+    "mediane": 6.44
+   },
+   "cta-answer": {
+    "min": 1.39,
+    "p2": 9.3,
+    "mediane": 9.56
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "dark",
+  "w": 390,
+  "lg": "fr",
+  "dir": "ltr",
+  "vw": 390,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 390
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 390
+   },
+   "cta": {
+    "left": 0,
+    "width": 390
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 390
+   }
+  },
+  "h2": 1,
+  "texte": "La bonne question en 2026 n'est plus :\nEst-ce possible d'automatiser ça avec une IA ?\nC'est :\nCombien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "24px",
+    "style": "italic",
+    "lh": "30px",
+    "sw": 308,
+    "cw": 308
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "36.96px",
+    "sw": 351,
+    "cw": 351
+   }
+  ],
+  "bouton": "Redonnez du temps à mon entreprise !",
+  "debordementX": false,
+  "particules": [
+   1193,
+   1240
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1.03,
+    "p2": 5.88,
+    "mediane": 6.17
+   },
+   "cta-question": {
+    "min": 10.05,
+    "p2": 10.2,
+    "mediane": 10.65
+   },
+   "cta-transition": {
+    "min": 6.26,
+    "p2": 6.26,
+    "mediane": 6.35
+   },
+   "cta-answer": {
+    "min": 1.33,
+    "p2": 9.04,
+    "mediane": 9.54
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "dark",
+  "w": 390,
+  "lg": "ar",
+  "dir": "rtl",
+  "vw": 390,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 390
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 390
+   },
+   "cta": {
+    "left": 0,
+    "width": 390
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 390
+   }
+  },
+  "h2": 1,
+  "texte": "السؤال الصحيح في 2026 لم يعد:\nهل من الممكن أتمتة هذا بالذكاء الاصطناعي؟\nبل هو:\nكم يكلفك كل يوم الاستمرار في الاعتقاد بأنه غير ممكن؟",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Tajawal",
+    "size": "24px",
+    "style": "normal",
+    "lh": "38.4px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Tajawal",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "53.76px",
+    "sw": 351,
+    "cw": 351
+   }
+  ],
+  "bouton": "أعد الوقت لشركتي!",
+  "debordementX": false,
+  "particules": [
+   1160,
+   1228
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 5.9,
+    "p2": 5.91,
+    "mediane": 6.15
+   },
+   "cta-question": {
+    "min": 10.18,
+    "p2": 10.31,
+    "mediane": 10.65
+   },
+   "cta-transition": {
+    "min": 6.26,
+    "p2": 6.32,
+    "mediane": 6.35
+   },
+   "cta-answer": {
+    "min": 1.57,
+    "p2": 9.17,
+    "mediane": 9.67
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "dark",
+  "w": 390,
+  "lg": "en",
+  "dir": "ltr",
+  "vw": 390,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 390
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 390
+   },
+   "cta": {
+    "left": 0,
+    "width": 390
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 390
+   }
+  },
+  "h2": 1,
+  "texte": "The right question in 2026 is no longer:\nIs it possible to automate this with AI?\nIt is:\nHow much does it cost you every day to keep believing it's not?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "24px",
+    "style": "italic",
+    "lh": "30px",
+    "sw": 308,
+    "cw": 308
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 351,
+    "cw": 351
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "36.96px",
+    "sw": 351,
+    "cw": 351
+   }
+  ],
+  "bouton": "Give time back to my business!",
+  "debordementX": false,
+  "particules": [
+   1160,
+   1240
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1.03,
+    "p2": 5.88,
+    "mediane": 6.17
+   },
+   "cta-question": {
+    "min": 10.31,
+    "p2": 10.35,
+    "mediane": 10.65
+   },
+   "cta-transition": {
+    "min": 6.26,
+    "p2": 6.26,
+    "mediane": 6.35
+   },
+   "cta-answer": {
+    "min": 8.81,
+    "p2": 9.13,
+    "mediane": 9.54
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "dark",
+  "w": 1440,
+  "lg": "fr",
+  "dir": "ltr",
+  "vw": 1440,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1440
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1440
+   },
+   "cta": {
+    "left": 0,
+    "width": 1440
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1440
+   }
+  },
+  "h2": 1,
+  "texte": "La bonne question en 2026 n'est plus :\nEst-ce possible d'automatiser ça avec une IA ?\nC'est :\nCombien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "italic",
+    "lh": "42px",
+    "sw": 420,
+    "cw": 420
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "56.32px",
+    "sw": 528,
+    "cw": 528
+   }
+  ],
+  "bouton": "Redonnez du temps à mon entreprise !",
+  "debordementX": false,
+  "particules": [
+   23046,
+   15881
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1,
+    "p2": 5.15,
+    "mediane": 6.32
+   },
+   "cta-question": {
+    "min": 1.96,
+    "p2": 10.5,
+    "mediane": 10.8
+   },
+   "cta-transition": {
+    "min": 6.35,
+    "p2": 6.35,
+    "mediane": 6.44
+   },
+   "cta-answer": {
+    "min": 1.39,
+    "p2": 9.26,
+    "mediane": 9.56
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "dark",
+  "w": 1440,
+  "lg": "ar",
+  "dir": "rtl",
+  "vw": 1440,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1440
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1440
+   },
+   "cta": {
+    "left": 0,
+    "width": 1440
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1440
+   }
+  },
+  "h2": 1,
+  "texte": "السؤال الصحيح في 2026 لم يعد:\nهل من الممكن أتمتة هذا بالذكاء الاصطناعي؟\nبل هو:\nكم يكلفك كل يوم الاستمرار في الاعتقاد بأنه غير ممكن؟",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Tajawal",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "53.76px",
+    "sw": 532,
+    "cw": 532
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Tajawal",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "81.92px",
+    "sw": 616,
+    "cw": 616
+   }
+  ],
+  "bouton": "أعد الوقت لشركتي!",
+  "debordementX": false,
+  "particules": [
+   23046,
+   16345
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1,
+    "p2": 5.13,
+    "mediane": 6.32
+   },
+   "cta-question": {
+    "min": 1.48,
+    "p2": 10.5,
+    "mediane": 10.8
+   },
+   "cta-transition": {
+    "min": 6.35,
+    "p2": 6.42,
+    "mediane": 6.44
+   },
+   "cta-answer": {
+    "min": 1.4,
+    "p2": 9.17,
+    "mediane": 9.56
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "dark",
+  "w": 1440,
+  "lg": "en",
+  "dir": "ltr",
+  "vw": 1440,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1440
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1440
+   },
+   "cta": {
+    "left": 0,
+    "width": 1440
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1440
+   }
+  },
+  "h2": 1,
+  "texte": "The right question in 2026 is no longer:\nIs it possible to automate this with AI?\nIt is:\nHow much does it cost you every day to keep believing it's not?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "italic",
+    "lh": "42px",
+    "sw": 420,
+    "cw": 420
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "56.32px",
+    "sw": 528,
+    "cw": 528
+   }
+  ],
+  "bouton": "Give time back to my business!",
+  "debordementX": false,
+  "particules": [
+   23046,
+   15881
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": [],
+  "contraste": {
+   "cta-intro": {
+    "min": 1,
+    "p2": 5.15,
+    "mediane": 6.32
+   },
+   "cta-question": {
+    "min": 1.48,
+    "p2": 10.65,
+    "mediane": 10.8
+   },
+   "cta-transition": {
+    "min": 6.35,
+    "p2": 6.35,
+    "mediane": 6.44
+   },
+   "cta-answer": {
+    "min": 1.39,
+    "p2": 9.3,
+    "mediane": 9.56
+   }
+  }
+ },
+ {
+  "variant": "actuel",
+  "theme": "light",
+  "w": 1920,
+  "lg": "fr",
+  "dir": "ltr",
+  "vw": 1920,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1920
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1920
+   },
+   "cta": {
+    "left": 0,
+    "width": 1920
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1920
+   }
+  },
+  "h2": 1,
+  "texte": "La bonne question en 2026 n'est plus :\nEst-ce possible d'automatiser ça avec une IA ?\nC'est :\nCombien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "italic",
+    "lh": "42px",
+    "sw": 420,
+    "cw": 420
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "56.32px",
+    "sw": 528,
+    "cw": 528
+   }
+  ],
+  "bouton": "Redonnez du temps à mon entreprise !",
+  "debordementX": false,
+  "particules": [
+   31040,
+   21306
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": []
+ },
+ {
+  "variant": "actuel",
+  "theme": "dark",
+  "w": 1920,
+  "lg": "fr",
+  "dir": "ltr",
+  "vw": 1920,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1920
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1920
+   },
+   "cta": {
+    "left": 0,
+    "width": 1920
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1920
+   }
+  },
+  "h2": 1,
+  "texte": "La bonne question en 2026 n'est plus :\nEst-ce possible d'automatiser ça avec une IA ?\nC'est :\nCombien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ?",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Cormorant Garamond",
+    "size": "33.6px",
+    "style": "italic",
+    "lh": "42px",
+    "sw": 420,
+    "cw": 420
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Work Sans",
+    "size": "15.2px",
+    "style": "normal",
+    "lh": "22.8px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Cormorant Garamond",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "56.32px",
+    "sw": 528,
+    "cw": 528
+   }
+  ],
+  "bouton": "Redonnez du temps à mon entreprise !",
+  "debordementX": false,
+  "particules": [
+   31040,
+   21306
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": []
+ },
+ {
+  "variant": "actuel",
+  "theme": "light",
+  "w": 1920,
+  "lg": "ar",
+  "dir": "rtl",
+  "vw": 1920,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1920
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1920
+   },
+   "cta": {
+    "left": 0,
+    "width": 1920
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1920
+   }
+  },
+  "h2": 1,
+  "texte": "السؤال الصحيح في 2026 لم يعد:\nهل من الممكن أتمتة هذا بالذكاء الاصطناعي؟\nبل هو:\nكم يكلفك كل يوم الاستمرار في الاعتقاد بأنه غير ممكن؟",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Tajawal",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "53.76px",
+    "sw": 532,
+    "cw": 532
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Tajawal",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "81.92px",
+    "sw": 616,
+    "cw": 616
+   }
+  ],
+  "bouton": "أعد الوقت لشركتي!",
+  "debordementX": false,
+  "particules": [
+   31040,
+   21950
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": []
+ },
+ {
+  "variant": "actuel",
+  "theme": "dark",
+  "w": 1920,
+  "lg": "ar",
+  "dir": "rtl",
+  "vw": 1920,
+  "pleineLargeur": {
+   "hero": {
+    "left": 0,
+    "width": 1920
+   },
+   "heroCanvas": {
+    "left": 0,
+    "width": 1920
+   },
+   "cta": {
+    "left": 0,
+    "width": 1920
+   },
+   "ctaCanvas": {
+    "left": 0,
+    "width": 1920
+   }
+  },
+  "h2": 1,
+  "texte": "السؤال الصحيح في 2026 لم يعد:\nهل من الممكن أتمتة هذا بالذكاء الاصطناعي؟\nبل هو:\nكم يكلفك كل يوم الاستمرار في الاعتقاد بأنه غير ممكن؟",
+  "suivant": "cta-buttons",
+  "barre": 0,
+  "segs": [
+   {
+    "cls": "cta-intro",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-question",
+    "color": "rgb(228, 230, 235)",
+    "font": "Tajawal",
+    "size": "33.6px",
+    "style": "normal",
+    "lh": "53.76px",
+    "sw": 532,
+    "cw": 532
+   },
+   {
+    "cls": "cta-transition",
+    "color": "rgb(168, 179, 193)",
+    "font": "Tajawal",
+    "size": "16.8px",
+    "style": "normal",
+    "lh": "30.24px",
+    "sw": 736,
+    "cw": 736
+   },
+   {
+    "cls": "cta-answer",
+    "color": "rgb(232, 212, 176)",
+    "font": "Tajawal",
+    "size": "51.2px",
+    "style": "normal",
+    "lh": "81.92px",
+    "sw": 616,
+    "cw": 616
+   }
+  ],
+  "bouton": "أعد الوقت لشركتي!",
+  "debordementX": false,
+  "particules": [
+   31040,
+   21950
+  ],
+  "imagesCassees": 0,
+  "okLargeur": true,
+  "texteOk": true,
+  "erreurs": [],
+  "http": []
+ }
+]
