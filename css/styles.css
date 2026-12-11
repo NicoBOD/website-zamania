@@ -1056,13 +1056,25 @@ section {
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* Pictogramme au trait : or, sans cercle, aligné sur le début du texte (RTL compris) */
+/* Pictogramme au trait et petit robot, centrés en haut de la carte (RTL compris) */
 .use-case-icon {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
     width: fit-content;
+    margin-inline: auto;
     color: var(--accent);
     margin-bottom: 1rem;
     transition: transform 0.3s ease;
+}
+
+/* Petits robots des cas d'usage, dorés pour rester lisibles sur le fond bleu nuit */
+.use-case-img {
+    display: block;
+    height: 60px;
+    width: auto;
+    object-fit: contain;
 }
 
 .use-case-icon svg {
