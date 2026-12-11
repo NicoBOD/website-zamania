@@ -1,0 +1,44 @@
+[
+  {
+    "index": "/blog/",
+    "href": "unifiez-information-client-synchronisation-crm-outils-metier.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/blog/unifiez-information-client-synchronisation-crm-outils-metier",
+    "vt": {
+      "active": true,
+      "finished": true
+    },
+    "ttfb": 227,
+    "redirect": 37,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/blog/unifiez-information-client-synchronisation-crm-outils-metier.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/unifiez-information-client-synchronisation-crm-outils-metier"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-fr-120ms.png",
+      "vt-fr-260ms.png"
+    ]
+  },
+  {
+    "index": "/ar/blog/",
+    "href": "unifiez-information-client-synchronisation-crm-outils-metier.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/ar/blog/unifiez-information-client-synchronisation-crm-outils-metier",
+    "vt": {
+      "active": true,
+      "finished": true
+    },
+    "ttfb": 241,
+    "redirect": 12,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/ar/blog/unifiez-information-client-synchronisation-crm-outils-metier.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/unifiez-information-client-synchronisation-crm-outils-metier"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-ar-120ms.png",
+      "vt-ar-260ms.png"
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "index": "/blog/",
+    "href": "securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/blog/securisez-tresorerie-automatisez-rapprochement-bancaire-ia",
+    "vt": {
+      "active": true,
+      "sheets": 4,
+      "linkInDom": true,
+      "bodyYet": true,
+      "rs": "interactive",
+      "finished": true
+    },
+    "ttfb": 180,
+    "redirect": 28,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/blog/securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/securisez-tresorerie-automatisez-rapprochement-bancaire-ia"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-fr-120ms.png",
+      "vt-fr-260ms.png"
+    ]
+  },
+  {
+    "index": "/ar/blog/",
+    "href": "securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/ar/blog/securisez-tresorerie-automatisez-rapprochement-bancaire-ia",
+    "vt": {
+      "active": true,
+      "sheets": 5,
+      "linkInDom": true,
+      "bodyYet": true,
+      "rs": "interactive",
+      "finished": true
+    },
+    "ttfb": 210,
+    "redirect": 12,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/ar/blog/securisez-tresorerie-automatisez-rapprochement-bancaire-ia.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/securisez-tresorerie-automatisez-rapprochement-bancaire-ia"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-ar-120ms.png",
+      "vt-ar-260ms.png"
+    ]
+  }
+]

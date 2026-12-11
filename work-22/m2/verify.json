@@ -1,0 +1,530 @@
+{
+  "pages": [
+    {
+      "page": "/",
+      "w": 390,
+      "theme": "dark",
+      "willAnimate": 30,
+      "animate": 30,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": {
+        "duration": "0s",
+        "property": "all",
+        "timing": "ease"
+      },
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/",
+      "w": 390,
+      "theme": "dark",
+      "willAnimate": 27,
+      "animate": 27,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": {
+        "duration": "0s",
+        "property": "all",
+        "timing": "ease"
+      },
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/blog/",
+      "w": 390,
+      "theme": "dark",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/blog/",
+      "w": 390,
+      "theme": "dark",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/blog/agents-ia-levier-productivite.html",
+      "w": 390,
+      "theme": "dark",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/blog/agents-ia-levier-productivite.html",
+      "w": 390,
+      "theme": "dark",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/",
+      "w": 1440,
+      "theme": "dark",
+      "willAnimate": 30,
+      "animate": 30,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": {
+        "duration": "0s",
+        "property": "all",
+        "timing": "ease"
+      },
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/",
+      "w": 1440,
+      "theme": "dark",
+      "willAnimate": 27,
+      "animate": 27,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": {
+        "duration": "0s",
+        "property": "all",
+        "timing": "ease"
+      },
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/blog/",
+      "w": 1440,
+      "theme": "dark",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/blog/",
+      "w": 1440,
+      "theme": "dark",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/blog/agents-ia-levier-productivite.html",
+      "w": 1440,
+      "theme": "dark",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/blog/agents-ia-levier-productivite.html",
+      "w": 1440,
+      "theme": "dark",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/",
+      "w": 390,
+      "theme": "light",
+      "willAnimate": 30,
+      "animate": 30,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": {
+        "duration": "0s",
+        "property": "all",
+        "timing": "ease"
+      },
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/",
+      "w": 390,
+      "theme": "light",
+      "willAnimate": 27,
+      "animate": 27,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": {
+        "duration": "0s",
+        "property": "all",
+        "timing": "ease"
+      },
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/blog/",
+      "w": 390,
+      "theme": "light",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/blog/",
+      "w": 390,
+      "theme": "light",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/blog/agents-ia-levier-productivite.html",
+      "w": 390,
+      "theme": "light",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/blog/agents-ia-levier-productivite.html",
+      "w": 390,
+      "theme": "light",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/",
+      "w": 1440,
+      "theme": "light",
+      "willAnimate": 30,
+      "animate": 30,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": {
+        "duration": "0s",
+        "property": "all",
+        "timing": "ease"
+      },
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/",
+      "w": 1440,
+      "theme": "light",
+      "willAnimate": 27,
+      "animate": 27,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": {
+        "duration": "0s",
+        "property": "all",
+        "timing": "ease"
+      },
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/blog/",
+      "w": 1440,
+      "theme": "light",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/blog/",
+      "w": 1440,
+      "theme": "light",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/blog/agents-ia-levier-productivite.html",
+      "w": 1440,
+      "theme": "light",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "ltr",
+      "consoleErrors": [],
+      "http400": []
+    },
+    {
+      "page": "/ar/blog/agents-ia-levier-productivite.html",
+      "w": 1440,
+      "theme": "light",
+      "willAnimate": 0,
+      "animate": 0,
+      "notShown": [],
+      "brokenImgs": [],
+      "overflowX": false,
+      "reveal": null,
+      "leftIdx": 0,
+      "dir": "rtl",
+      "consoleErrors": [],
+      "http400": []
+    }
+  ],
+  "checks": {
+    "cascade": [
+      {
+        "el": "service-card animate will-animate",
+        "delayVar": "",
+        "delay": "0s",
+        "dur": "0s",
+        "img": "matrix(1.06, 0, 0, 1.06, 0, 0)"
+      },
+      {
+        "el": "service-card animate will-animate",
+        "delayVar": "",
+        "delay": "0s",
+        "dur": "0s",
+        "img": "matrix(1.06, 0, 0, 1.06, 0, 0)"
+      },
+      {
+        "el": "service-card animate will-animate",
+        "delayVar": "",
+        "delay": "0s",
+        "dur": "0s",
+        "img": "matrix(1.06, 0, 0, 1.06, 0, 0)"
+      },
+      {
+        "el": "service-card animate will-animate",
+        "delayVar": "",
+        "delay": "0s",
+        "dur": "0s",
+        "img": "matrix(1.06, 0, 0, 1.06, 0, 0)"
+      }
+    ],
+    "cascadeAfter": [
+      {
+        "idx": "",
+        "delay": "0s",
+        "opacity": "1"
+      },
+      {
+        "idx": "",
+        "delay": "0s",
+        "opacity": "1"
+      },
+      {
+        "idx": "",
+        "delay": "0s",
+        "opacity": "1"
+      },
+      {
+        "idx": "",
+        "delay": "0s",
+        "opacity": "1"
+      }
+    ],
+    "hoverTransitions": {
+      ".btn": "background-color, color, transform, box-shadow | 0.2s | cubic-bezier(0.16, 1, 0.3, 1)",
+      ".cta-nav": "color | 0.3s | ease",
+      ".faq-question": "background-color | 0.15s | cubic-bezier(0.16, 1, 0.3, 1)",
+      ".carousel-arrow": "background-color, color | 0.15s, 0.15s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      "nav": "padding | 0.2s | cubic-bezier(0.16, 1, 0.3, 1)",
+      ".logo-img": "height, margin-top, margin-bottom | 0.2s | cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "reduce": [
+      {
+        "page": "/",
+        "willAnimate": 0,
+        "total": 30,
+        "notVisible": 0,
+        "durFast": "0ms"
+      },
+      {
+        "page": "/ar/",
+        "willAnimate": 0,
+        "total": 27,
+        "notVisible": 0,
+        "durFast": "0ms"
+      }
+    ],
+    "noJs": [
+      {
+        "page": "/",
+        "total": 30,
+        "notOpaque": 0
+      },
+      {
+        "page": "/ar/",
+        "total": 27,
+        "notOpaque": 0
+      }
+    ],
+    "viewTransition": [
+      {
+        "index": "/blog/",
+        "href": "agent-whatsapp-ia-reponse-clients-24-7.html",
+        "url": "/blog/agent-whatsapp-ia-reponse-clients-24-7.html",
+        "vt": {
+          "active": true
+        },
+        "postImageName": "blog-hero",
+        "namedAfterBack": 0,
+        "errorsOrWarnings": [
+          "warning: goatcounter: not counting because of: localhost",
+          "warning: goatcounter: not counting because of: localhost",
+          "warning: goatcounter: not counting because of: localhost"
+        ],
+        "shots": [
+          "vt-fr-1.png",
+          "vt-fr-2.png",
+          "vt-fr-3.png",
+          "vt-fr-4.png"
+        ]
+      },
+      {
+        "index": "/ar/blog/",
+        "href": "agent-whatsapp-ia-reponse-clients-24-7.html",
+        "url": "/ar/blog/agent-whatsapp-ia-reponse-clients-24-7.html",
+        "vt": {
+          "active": true
+        },
+        "postImageName": "blog-hero",
+        "namedAfterBack": 0,
+        "errorsOrWarnings": [
+          "warning: goatcounter: not counting because of: localhost",
+          "warning: goatcounter: not counting because of: localhost",
+          "warning: goatcounter: not counting because of: localhost"
+        ],
+        "shots": [
+          "vt-ar-1.png",
+          "vt-ar-2.png",
+          "vt-ar-3.png",
+          "vt-ar-4.png"
+        ]
+      }
+    ]
+  }
+}

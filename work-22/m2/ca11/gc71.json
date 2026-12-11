@@ -1,0 +1,50 @@
+[
+  {
+    "index": "/blog/",
+    "href": "ia-automatisation-reporting-syntheses-executives.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/blog/ia-automatisation-reporting-syntheses-executives",
+    "vt": {
+      "active": false
+    },
+    "ttfb": 37,
+    "redirect": 16,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/blog/ia-automatisation-reporting-syntheses-executives.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/ia-automatisation-reporting-syntheses-executives"
+    ],
+    "messages": [
+      "error: Failed to load resource: net::ERR_FAILED",
+      "InvalidStateError: Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+      "error: Failed to load resource: net::ERR_FAILED"
+    ],
+    "shots": [
+      "vt-fr-120ms.png",
+      "vt-fr-260ms.png"
+    ]
+  },
+  {
+    "index": "/ar/blog/",
+    "href": "ia-automatisation-reporting-syntheses-executives.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/ar/blog/ia-automatisation-reporting-syntheses-executives",
+    "vt": {
+      "active": true,
+      "finished": true
+    },
+    "ttfb": 41,
+    "redirect": 16,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/ar/blog/ia-automatisation-reporting-syntheses-executives.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/ia-automatisation-reporting-syntheses-executives"
+    ],
+    "messages": [
+      "error: Failed to load resource: net::ERR_FAILED",
+      "error: Failed to load resource: net::ERR_FAILED"
+    ],
+    "shots": [
+      "vt-ar-120ms.png",
+      "vt-ar-260ms.png"
+    ]
+  }
+]

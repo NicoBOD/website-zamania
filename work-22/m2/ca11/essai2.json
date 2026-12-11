@@ -1,0 +1,40 @@
+[
+  {
+    "index": "/blog/",
+    "href": "agent-whatsapp-ia-reponse-clients-24-7.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/blog/agent-whatsapp-ia-reponse-clients-24-7",
+    "vt": {
+      "active": true,
+      "finished": true
+    },
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/blog/agent-whatsapp-ia-reponse-clients-24-7.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/agent-whatsapp-ia-reponse-clients-24-7"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-fr-120ms.png",
+      "vt-fr-260ms.png"
+    ]
+  },
+  {
+    "index": "/ar/blog/",
+    "href": "agent-whatsapp-ia-reponse-clients-24-7.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/ar/blog/agent-whatsapp-ia-reponse-clients-24-7",
+    "vt": {
+      "active": true,
+      "finished": true
+    },
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/ar/blog/agent-whatsapp-ia-reponse-clients-24-7.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/agent-whatsapp-ia-reponse-clients-24-7"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-ar-120ms.png",
+      "vt-ar-260ms.png"
+    ]
+  }
+]

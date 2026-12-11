@@ -1,0 +1,53 @@
+[
+  {
+    "index": "/blog/",
+    "href": "fluidifiez-integration-onboarding-rh-agent-virtuel.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/blog/fluidifiez-integration-onboarding-rh-agent-virtuel",
+    "vt": {
+      "active": false,
+      "sheets": 4,
+      "linkInDom": true,
+      "bodyYet": true,
+      "rs": "interactive"
+    },
+    "ttfb": 226,
+    "redirect": 15,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/blog/fluidifiez-integration-onboarding-rh-agent-virtuel.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/fluidifiez-integration-onboarding-rh-agent-virtuel"
+    ],
+    "messages": [
+      "InvalidStateError: Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+    ],
+    "shots": [
+      "vt-fr-120ms.png",
+      "vt-fr-260ms.png"
+    ]
+  },
+  {
+    "index": "/ar/blog/",
+    "href": "fluidifiez-integration-onboarding-rh-agent-virtuel.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/ar/blog/fluidifiez-integration-onboarding-rh-agent-virtuel",
+    "vt": {
+      "active": true,
+      "sheets": 5,
+      "linkInDom": true,
+      "bodyYet": true,
+      "rs": "interactive",
+      "finished": true
+    },
+    "ttfb": 181,
+    "redirect": 19,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/ar/blog/fluidifiez-integration-onboarding-rh-agent-virtuel.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/fluidifiez-integration-onboarding-rh-agent-virtuel"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-ar-120ms.png",
+      "vt-ar-260ms.png"
+    ]
+  }
+]

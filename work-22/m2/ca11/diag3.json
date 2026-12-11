@@ -1,0 +1,52 @@
+[
+  {
+    "index": "/blog/",
+    "href": "agent-ia-qualification-leads-entrants.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/blog/agent-ia-qualification-leads-entrants",
+    "vt": {
+      "active": true,
+      "sheets": 4,
+      "linkInDom": true,
+      "bodyYet": true,
+      "rs": "interactive",
+      "finished": true
+    },
+    "ttfb": 281,
+    "redirect": 33,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/blog/agent-ia-qualification-leads-entrants.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/agent-ia-qualification-leads-entrants"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-fr-120ms.png",
+      "vt-fr-260ms.png"
+    ]
+  },
+  {
+    "index": "/ar/blog/",
+    "href": "agent-ia-qualification-leads-entrants.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/ar/blog/agent-ia-qualification-leads-entrants",
+    "vt": {
+      "active": true,
+      "sheets": 5,
+      "linkInDom": true,
+      "bodyYet": true,
+      "rs": "interactive",
+      "finished": true
+    },
+    "ttfb": 279,
+    "redirect": 40,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/ar/blog/agent-ia-qualification-leads-entrants.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/agent-ia-qualification-leads-entrants"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-ar-120ms.png",
+      "vt-ar-260ms.png"
+    ]
+  }
+]

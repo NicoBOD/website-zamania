@@ -1,0 +1,45 @@
+[
+  {
+    "index": "/blog/",
+    "href": "accelerer-traitement-appels-offres-ia.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/blog/accelerer-traitement-appels-offres-ia",
+    "vt": {
+      "active": false
+    },
+    "ttfb": 215,
+    "redirect": 18,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/blog/accelerer-traitement-appels-offres-ia.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/blog/accelerer-traitement-appels-offres-ia"
+    ],
+    "messages": [
+      "InvalidStateError: Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+    ],
+    "shots": [
+      "vt-fr-120ms.png",
+      "vt-fr-260ms.png"
+    ]
+  },
+  {
+    "index": "/ar/blog/",
+    "href": "accelerer-traitement-appels-offres-ia.html",
+    "url": "https://pr-63.zamania-apercu.pages.dev/ar/blog/accelerer-traitement-appels-offres-ia",
+    "vt": {
+      "active": true,
+      "finished": true
+    },
+    "ttfb": 203,
+    "redirect": 13,
+    "navigations": [
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/",
+      "308 https://pr-63.zamania-apercu.pages.dev/ar/blog/accelerer-traitement-appels-offres-ia.html",
+      "200 https://pr-63.zamania-apercu.pages.dev/ar/blog/accelerer-traitement-appels-offres-ia"
+    ],
+    "messages": [],
+    "shots": [
+      "vt-ar-120ms.png",
+      "vt-ar-260ms.png"
+    ]
+  }
+]
