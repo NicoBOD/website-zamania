@@ -37,14 +37,17 @@
     background: var(--surface);
     border-radius: 10px;
     overflow: hidden;
-    transition: transform 0.3s, border-color 0.3s;
+    transition-property: transform, box-shadow, border-color;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
     border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
 }
 
 .blog-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
     border-color: var(--accent);
 }
 
@@ -185,7 +188,7 @@
 }
 
 ::view-transition-group(blog-hero) {
-    animation-duration: 400ms;
+    animation-duration: var(--duration-morph);
     animation-timing-function: var(--ease-out);
 }
 

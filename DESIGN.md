@@ -198,7 +198,9 @@ Maquette de produit montrant le travail réel d'un agent : une liste de tâches 
 
 ### Motion
 - Transform et opacity uniquement, 150-600 ms, sortie douce (`cubic-bezier(0.16, 1, 0.3, 1)`), pas de rebond, propriétés listées (jamais `transition: all`).
-- Apparition : 16 px, 500 ms, décalage 60 ms, une seule fois ; le contenu reste visible si le JS échoue.
+- Apparition (« Chorégraphie », M2 de WORK-22) : l'en-tête de section d'abord (étiquette, titre, sous-titre à 60 ms d'intervalle, chacun en entier), puis les cartes une à une ; 24 px, 600 ms, décalage 60 ms plafonné à 300 ms, une seule fois ; mise au point des illustrations 1,06 → 1. Le contenu reste visible si le JS échoue.
+- Survol : cartes +4 px avec l'ombre courte (`--shadow-hover`), illustration +3 %, icônes et numéros +2 px, soulignement des liens tracé (`scaleX`), 150-200 ms. Ni rotation, ni halo, ni grossissement.
+- Entre les pages : en-tête persistant, page quittée effacée en 150 ms, nouvelle page qui monte de 12 px en 300 ms ; l'image de la carte du blog devient l'image de l'article en 450 ms (`--duration-morph`).
 - Tout s'arrête sous `prefers-reduced-motion: reduce`.
 
 ## Do's and Don'ts

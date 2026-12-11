@@ -21,6 +21,7 @@
    ========================================== */
 
 [data-theme="dark"] {
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.45);
     /* Couleurs inversées pour le mode sombre */
     --primary: #e8d4b0;           /* Beige clair pour le texte principal */
     --accent: #c9a05f;            /* Or/beige conservé pour les accents */
@@ -62,29 +63,14 @@
     box-shadow: 0 20px 60px rgba(201, 160, 95, 0.4);
 }
 
-/* Cartes de service - ombre plus forte au survol */
-[data-theme="dark"] .service-card:hover {
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-}
-
 /* Effet de dégradé plus visible sur les cartes */
 [data-theme="dark"] .service-card:hover::before {
     opacity: 0.08;
 }
 
-/* Étapes - ombre au survol */
-[data-theme="dark"] .step:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-}
-
 /* Effet de fond plus visible sur les étapes */
 [data-theme="dark"] .step:hover::before {
     opacity: 0.15;
-}
-
-/* Items d'avantages - ombre au survol */
-[data-theme="dark"] .benefit-item:hover {
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
 }
 
 /* Bouton CTA principal - couleur inversée au survol */
