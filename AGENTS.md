@@ -75,7 +75,9 @@
   * **`Builder` (Build) :** code en worktree isolé, valide `check_site.py` + `playwright-mcp` (max 5 essais sinon `Blocked`), ouvre la PR. Ne fusionne jamais.
   * **`Reviewer-Merger` (Code Review & Merge auto) :** aucun commit de code, vérifie CI verte + parité + Playwright, publie `[Review #N/3]` (`[Blocker]`/`[Nitpick]`). Si `≥ 1 [Blocker]` et `N < 3` → `Build` ; si `N >= 3` → `Blocked` ; si `0 [Blocker]` et CI verte → `gh pr merge --squash --delete-branch` (webhook GitHub → `Done`).
 * **Tickets de design (label `design`) : workflow Multica `Zamania-Design`** (projet `website-zamania (design)`) :
-  * `Lead-Architect-Web` (Spec, avec `impeccable`) → `Builder-Design` (Build, avec `impeccable`) → `Reviewer-Web` (Code Review) → **Validation design** (étape humaine) → **Fusion** → `Done`.
+  * `Lead-Architect-Web` (Spec, avec `impeccable`, section « Ce qui disparaît ou est réécrit » obligatoire) → **Maquettes** (escouade `Atelier-Visuel` : `Illustrateur-A` et `Illustrateur-B` proposent 3 images chacun avec Nano Banana 3 ; `Builder-Design` propose 2 ou 3 maquettes de mise en page ; aucun code du site) → **Choix de Nicolas** (étape humaine) → `Builder-Design` (Build : implémente uniquement la proposition choisie) → `Reviewer-Web` (Code Review : conformité **et** qualité ; un travail conforme mais médiocre est un `[Blocker]`) → **Validation design** (étape humaine) → **Fusion** → `Done`.
+  * **Un seul ticket visuel à la fois par fichier** : un ticket qui modifie les mêmes fichiers qu'un ticket visuel encore ouvert attend (relation « bloqué par »).
+  * **Illustrations :** jamais dessinées à la main en SVG ; toujours produites par les Illustrateurs (skill `illustration-nano-banana`), livrées en WebP responsive.
   * Le `Reviewer-Web` **ne fusionne jamais** une PR `design` en Code Review : si `0 [Blocker]` et CI verte, il passe le ticket en Validation design.
   * **Porte `design-ok` :** seul Nicolas pose le label `design-ok` sur la PR, après avoir regardé les captures. En Fusion, l'agent vérifie la présence de `design-ok` et la CI verte avant `gh pr merge --squash --delete-branch` ; sinon, aucune fusion.
   * Les tickets techniques (sans label `design`) restent dans le workflow `Dev-Autonome` (fusion automatique inchangée).
@@ -84,8 +86,8 @@
 
 ## 6. Pièges connus (*Gotchas*)
 
-* **Charte avant interface :** lire `PRODUCT.md` et `DESIGN.md` avant toute modification d'une page, d'un CSS ou d'un JS, et s'y tenir (un seul accent or, deux modes égaux, pas de lueur, pas d'emoji comme icône, chiffres présentés comme exemples datés).
-* **Choix de marque à ne jamais retirer :** la mascotte (identité de marque), l'image de la poignée de main IA/humain `images/ia-humain.png` (optimisation technique seule permise) et la phrase « La bonne question en 2026 n'est plus : … Combien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ? » juste avant le CTA final de l'accueil (mise en forme modifiable, sens intangible).
+* **Charte avant interface :** lire `PRODUCT.md` et `DESIGN.md` avant toute modification d'une page, d'un CSS ou d'un JS, et s'y tenir (un seul accent or, deux modes égaux, pas de lueur, pas d'emoji comme icône).
+* **Choix de marque à ne jamais retirer ni réécrire sans décision écrite de Nicolas dans le ticket :** la mascotte (identité de marque), les petits robots dorés des cartes « Cas d'usage », le réseau de particules (pleine largeur), l'image de la poignée de main IA/humain `images/ia-humain.png` (optimisation technique seule permise), la phrase « La bonne question en 2026 n'est plus : … C'est : Combien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ? » mot pour mot juste avant le CTA final de l'accueil, les chiffres de la section Avantages, et la cible de l'accueil (dirigeants de TPE/PME, ton généraliste). Détail dans `PRODUCT.md`.
 * **Parité multilingue FR / EN / AR :** toute nouvelle page ou section majeure doit respecter les contrôles de parité de `.automation/checks/check_site.py` (et la direction `dir="rtl"` côté `/ar/`).
 * **Placeholders de gabarits :** ne jamais laisser de `{{SLUG}}` ou balise de gabarit non substituée dans une page publiée.
 * **Chemins relatifs vs absolus :** les liens internes racine (`/mentions-legales.html`, `/css/...`) sont testés avec `--root-dir` par `lychee` et `check_site.py`.
