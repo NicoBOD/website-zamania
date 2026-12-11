@@ -1,0 +1,274 @@
+
+3 files scanned with regex matching only (.css, .js).
+Rules that need a parsed page (tiny-text, low-contrast and other element rules) did not run on them; findings are an undercount, not a clean bill of health.
+For the full check, scan the running dev server (npx impeccable detect http://localhost:PORT) or a static site's built .html.
+
+index.html
+  line 586: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 595: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 604: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 613: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 398: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 963: [dark-glow] Zero-offset box-shadow glow (#c9a05f)
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 554: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  line 686: [cramped-padding] <section> "cas-usage-section": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "Nos Services IA" above h2 "Solutions d'automatisation des processus par IA"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Notre Approche" above h2 "Technologie IA + expertise humaine"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Avantages Clients" above h2 "Transformation digitale mesurable"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Cas d'usage concrets" above h2 "Des exemples d'automatisations IA"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "F.A.Q." above h2 "Questions fréquentes"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [marquee] .cta-primary::before — infinite horizontal loop animation "shimmer"
+    → Continuously auto-scrolling content demands attention it has not earned and hides half its content at any moment. Reserve motion for content that changes; let readers move at their own pace.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+en/index.html
+  line 364: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 372: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 380: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 388: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 238: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 704: [dark-glow] Zero-offset box-shadow glow (#c9a05f)
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 342: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  line 445: [cramped-padding] <section> "cas-usage-section": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "Custom Artificial Intelligence" above h1 "Give time back to your business with an AI agent"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Our AI Services" above h2 "AI Process Automation Solutions"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Our Approach" above h2 "AI Technology + Human Expertise"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Client Benefits" above h2 "Measurable Digital Transformation"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Concrete Use Cases" above h2 "Examples of AI Automation"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "F.A.Q." above h2 "Frequently Asked Questions"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [marquee] .cta-primary::before — infinite horizontal loop animation "shimmer"
+    → Continuously auto-scrolling content demands attention it has not earned and hides half its content at any moment. Reserve motion for content that changes; let readers move at their own pace.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  [marketing-buzzword] 2 buzzword phrases: "We combine cutting-edge artificial"
+    → Generic SaaS phrases (streamline / empower / supercharge / world-class / enterprise-grade / next-generation / cutting-edge / etc) are instant AI tells. Pick a specific verb and noun that says what the product literally does.
+
+ar/index.html
+  line 214: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 664: [dark-glow] Zero-offset box-shadow glow (#c9a05f)
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 322: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  line 425: [cramped-padding] <section> "cas-usage-section": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "ذكاء اصطناعي مُفصّل على المقاس" above h1 "أعد الوقت لشركتك مع وكيل ذكاء اصطناعي ذكي"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "خدمات الذكاء الاصطناعي" above h2 "حلول أتمتة العمليات بالذكاء الاصطناعي"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "منهجيتنا" above h2 "تكنولوجيا متطورة + خبرة بشرية"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "مزايا العملاء" above h2 "تحول رقمي قابل للقياس"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "أمثلة واقعية" above h2 "أمثلة على أتمتة الذكاء الاصطناعي"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "الأسئلة الشائعة" above h2 "أسئلة متكررة"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [marquee] .cta-primary::before — infinite horizontal loop animation "shimmer"
+    → Continuously auto-scrolling content demands attention it has not earned and hides half its content at any moment. Reserve motion for content that changes; let readers move at their own pace.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+css/styles.css
+  line 868: [side-tab] border-left: 3px solid var(--accent)
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 896: [side-tab] border-left-width: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+
+46 anti-patterns found.
+
+── Advisory (not counted as failures) ──
+
+index.html
+  [design-system-radius] border-radius 30px on button is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 50px on a "Contact" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 2px on a "Demander une démo" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 8px on div "Optimisation de productivité Augmentatio" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 5px on a "Lire l'article" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-color] text color rgb(184, 187, 196) on p "L'automatisation par intelligence artifi" is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+
+en/index.html
+  [design-system-radius] border-radius 30px on button is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 50px on a "Contact" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 2px on a "Request a Demo" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 8px on div "Productivity Optimization Average produc" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 5px on a "Read article" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-color] text color rgb(184, 187, 196) on p "AI automation frees your teams from repe" is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+
+ar/index.html
+  [design-system-radius] border-radius 30px on button is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 50px on a "تواصل معنا" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 2px on a "طلب تجربة (Demo)" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 8px on div "تحسين الإنتاجية زيادة متوسطة بنسبة 40% ف" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 5px on a "اقرأ المقال" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-color] text color rgb(184, 187, 196) on p "تسمح الأتمتة بتحرير فرقك من المهام المتك" is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+
+css/styles.css
+  line 114: [design-system-font-size] font-size: clamp(2rem, 4.5vw, 3.5rem) has fluid endpoints 2rem and 3.5rem off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 121: [design-system-font-size] font-size: clamp(2rem, 4vw, 3.5rem) has fluid endpoints 2rem and 3.5rem off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 128: [design-system-font-size] font-size: clamp(1.5rem, 3vw, 2rem) has fluid endpoints 1.5rem and 2rem off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 134: [design-system-font-size] font-size: clamp(1.1rem, 2vw, 1.4rem) has fluid endpoints 1.1rem and 1.4rem off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 163: [design-system-color] Undocumented color rgba(0, 0, 0, 0.1) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 185: [design-system-font-size] font-size: clamp(1.5rem, 3vw, 1.8rem) has fluid endpoint 1.5rem off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 237: [design-system-color] Undocumented color rgba(0, 0, 0, 0.08) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 266: [design-system-font-size] font-size: 0.95rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 296: [design-system-color] Undocumented color #d4a962 is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 299: [design-system-radius] border-radius: 50px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 313: [design-system-color] Undocumented color #d4a962 is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 360: [design-system-font-size] font-size: 0.92rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 419: [design-system-radius] border-radius: 8px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 422: [design-system-font-size] font-size: 0.925rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 429: [design-system-font-size] font-size: 0.98rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 541: [design-system-font-size] font-size: 1rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 551: [design-system-font-size] font-size: clamp(1.05rem, 2.5vw, 1.2rem) has fluid endpoint 1.2rem off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 576: [design-system-radius] border-radius: 2px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 581: [design-system-font-size] font-size: 1rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 616: [design-system-color] Undocumented color rgba(0, 0, 0, 0.2) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 630: [design-system-color] Undocumented color rgba(0, 0, 0, 0.15) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 713: [design-system-font-size] font-size: 0.9rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 769: [design-system-color] Undocumented color rgba(0, 0, 0, 0.12) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 846: [design-system-font-size] font-size: 1.1rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 895: [design-system-color] Undocumented color rgba(0, 0, 0, 0.08) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 908: [design-system-font-size] font-size: 2.5rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 921: [design-system-font-size] font-size: 1.3rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 934: [design-system-font-size] font-size: 0.95rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 955: [design-system-radius] border-radius: 8px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 963: [design-system-color] Undocumented color rgba(0, 0, 0, 0.1) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 976: [design-system-font-size] font-size: 2rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 1052: [design-system-radius] border-radius: 8px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 1071: [design-system-font-size] font-size: 1.4rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 1110: [design-system-font-size] font-size: 1rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 1280: [design-system-font-size] font-size: 1.2rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 1388: [design-system-font-size] font-size: 0.9rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 1507: [design-system-radius] border-radius: 8px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 1548: [design-system-color] Undocumented color #4caf50 is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 1549: [design-system-color] Undocumented color #e57373 is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 1637: [design-system-color] Undocumented color rgba(0, 0, 0, 0.1) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 1649: [design-system-font-size] font-size: 1.1rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 1666: [design-system-color] Undocumented color rgba(0, 0, 0, 0.5) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 1773: [design-system-radius] border-radius: 2px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 1778: [design-system-font-size] font-size: 1rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 1831: [design-system-font-size] font-size: 1.2rem !important is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 1833: [design-system-color] Undocumented color #d4a962 is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 1994: [design-system-font-size] font-size: 1rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 2004: [design-system-font-size] font-size: 1rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 2008: [design-system-font-size] font-size: 1.5rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 2042: [design-system-font-size] font-size: 0.95rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 2057: [design-system-font-size] font-size: clamp(1.5rem, 3.2vw, 2.1rem) has fluid endpoint 1.5rem off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 2192: [design-system-color] Undocumented color #000 is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 2241: [design-system-font-size] font-size: 1.35rem is off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 2255: [design-system-radius] border-radius: 5px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 2283: [design-system-color] Undocumented color rgba(0, 0, 0, 0.12) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+  line 2332: [design-system-radius] border-radius: 5px is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  line 2433: [design-system-font-size] font-size: clamp(1.5rem, 2.4vw, 1.85rem) has fluid endpoints 1.5rem and 1.85rem off the DESIGN.md type ramp
+    → A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.
+  line 2474: [design-system-color] Undocumented color rgba(0, 0, 0, 0.4) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+
+css/rtl.css
+  line 98: [design-system-color] Undocumented color rgba(0, 0, 0, 0.1) is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+
+77 advisory notes. Suppress with --no-advisory.

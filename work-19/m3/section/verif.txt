@@ -1,0 +1,135 @@
+OK    fr-390-dark 0 erreur console 
+OK    fr-390-dark 0 réponse >= 400 
+OK    fr-390-dark 0 image cassée (6 illustration(s) affichée(s), naturalWidth > 0)
+OK    fr-390-dark 0 débordement horizontal (scrollWidth 390)
+OK    fr-390-dark ni pictogramme ni petit robot dans les cartes
+OK    fr-390-dark AVIF chargé (480 px)
+OK    fr-390-dark points du flux à gauche du texte
+OK    fr-390-dark étapes >= 16 px (16)
+OK    fr-390-dark liste empilée : 6 cas visibles, onglets masqués, pas de rôle tabpanel
+      largeur de l'illustration Qualification à 390 px : 285 px
+OK    en-390-dark 0 erreur console 
+OK    en-390-dark 0 réponse >= 400 
+OK    en-390-dark 0 image cassée (6 illustration(s) affichée(s), naturalWidth > 0)
+OK    en-390-dark 0 débordement horizontal (scrollWidth 390)
+OK    en-390-dark ni pictogramme ni petit robot dans les cartes
+OK    en-390-dark AVIF chargé (480 px)
+OK    en-390-dark points du flux à gauche du texte
+OK    en-390-dark étapes >= 16 px (16)
+OK    en-390-dark liste empilée : 6 cas visibles, onglets masqués, pas de rôle tabpanel
+      largeur de l'illustration Qualification à 390 px : 285 px
+OK    ar-390-dark 0 erreur console 
+OK    ar-390-dark 0 réponse >= 400 
+OK    ar-390-dark 0 image cassée (6 illustration(s) affichée(s), naturalWidth > 0)
+OK    ar-390-dark 0 débordement horizontal (scrollWidth 390)
+OK    ar-390-dark ni pictogramme ni petit robot dans les cartes
+OK    ar-390-dark AVIF chargé (480 px)
+OK    ar-390-dark points du flux à droite du texte
+OK    ar-390-dark étapes >= 16 px (16)
+OK    ar-390-dark liste empilée : 6 cas visibles, onglets masqués, pas de rôle tabpanel
+      largeur de l'illustration Qualification à 390 px : 285 px
+OK    fr-1440-dark 0 erreur console 
+OK    fr-1440-dark 0 réponse >= 400 
+OK    fr-1440-dark 0 image cassée (1 illustration(s) affichée(s), naturalWidth > 0)
+OK    fr-1440-dark 0 débordement horizontal (scrollWidth 1440)
+OK    fr-1440-dark ni pictogramme ni petit robot dans les cartes
+OK    fr-1440-dark AVIF chargé (480 px)
+OK    fr-1440-dark points du flux à gauche du texte
+OK    fr-1440-dark étapes >= 16 px (16)
+OK    fr-1440-dark vitrine : onglets visibles, 1 panneau, liste à gauche, rôles tablist/tab×6/tabpanel×6
+OK    fr-1440-dark clavier : onglet 4 puis flèche bas → onglet 5 sélectionné, focus visible, seul le panneau 5 affiché
+OK    fr-1440-dark Fin → 6, Début → 1, flèche haut → 6 (boucle), Tab → panneau 6 avec focus visible
+OK    fr-1440-dark onglet 3 : illustration chargée à l'affichage (lazy)
+OK    fr-1440-dark onglet 6 : illustration chargée à l'affichage (lazy)
+OK    fr-1440-dark redimensionnement : 6 cas à 800 px, retour à 1440 px sur l'onglet 6
+OK    en-1440-dark 0 erreur console 
+OK    en-1440-dark 0 réponse >= 400 
+OK    en-1440-dark 0 image cassée (1 illustration(s) affichée(s), naturalWidth > 0)
+OK    en-1440-dark 0 débordement horizontal (scrollWidth 1440)
+OK    en-1440-dark ni pictogramme ni petit robot dans les cartes
+OK    en-1440-dark AVIF chargé (480 px)
+OK    en-1440-dark points du flux à gauche du texte
+OK    en-1440-dark étapes >= 16 px (16)
+OK    en-1440-dark vitrine : onglets visibles, 1 panneau, liste à gauche, rôles tablist/tab×6/tabpanel×6
+OK    en-1440-dark clavier : onglet 4 puis flèche bas → onglet 5 sélectionné, focus visible, seul le panneau 5 affiché
+OK    en-1440-dark Fin → 6, Début → 1, flèche haut → 6 (boucle), Tab → panneau 6 avec focus visible
+OK    en-1440-dark onglet 3 : illustration chargée à l'affichage (lazy)
+OK    en-1440-dark onglet 6 : illustration chargée à l'affichage (lazy)
+OK    en-1440-dark redimensionnement : 6 cas à 800 px, retour à 1440 px sur l'onglet 6
+OK    ar-1440-dark 0 erreur console 
+OK    ar-1440-dark 0 réponse >= 400 
+OK    ar-1440-dark 0 image cassée (1 illustration(s) affichée(s), naturalWidth > 0)
+OK    ar-1440-dark 0 débordement horizontal (scrollWidth 1440)
+OK    ar-1440-dark ni pictogramme ni petit robot dans les cartes
+OK    ar-1440-dark AVIF chargé (480 px)
+OK    ar-1440-dark points du flux à droite du texte
+OK    ar-1440-dark étapes >= 16 px (16)
+OK    ar-1440-dark vitrine : onglets visibles, 1 panneau, liste à droite, rôles tablist/tab×6/tabpanel×6
+OK    ar-1440-dark clavier : onglet 4 puis flèche bas → onglet 5 sélectionné, focus visible, seul le panneau 5 affiché
+OK    ar-1440-dark Fin → 6, Début → 1, flèche haut → 6 (boucle), Tab → panneau 6 avec focus visible
+OK    ar-1440-dark onglet 3 : illustration chargée à l'affichage (lazy)
+OK    ar-1440-dark onglet 6 : illustration chargée à l'affichage (lazy)
+OK    ar-1440-dark redimensionnement : 6 cas à 800 px, retour à 1440 px sur l'onglet 6
+OK    fr-390-light 0 erreur console 
+OK    fr-390-light 0 réponse >= 400 
+OK    fr-390-light 0 image cassée (6 illustration(s) affichée(s), naturalWidth > 0)
+OK    fr-390-light 0 débordement horizontal (scrollWidth 390)
+OK    fr-390-light ni pictogramme ni petit robot dans les cartes
+OK    fr-390-light AVIF chargé (480 px)
+OK    fr-390-light points du flux à gauche du texte
+OK    fr-390-light étapes >= 16 px (16)
+OK    fr-390-light liste empilée : 6 cas visibles, onglets masqués, pas de rôle tabpanel
+OK    en-390-light 0 erreur console 
+OK    en-390-light 0 réponse >= 400 
+OK    en-390-light 0 image cassée (6 illustration(s) affichée(s), naturalWidth > 0)
+OK    en-390-light 0 débordement horizontal (scrollWidth 390)
+OK    en-390-light ni pictogramme ni petit robot dans les cartes
+OK    en-390-light AVIF chargé (480 px)
+OK    en-390-light points du flux à gauche du texte
+OK    en-390-light étapes >= 16 px (16)
+OK    en-390-light liste empilée : 6 cas visibles, onglets masqués, pas de rôle tabpanel
+OK    ar-390-light 0 erreur console 
+OK    ar-390-light 0 réponse >= 400 
+OK    ar-390-light 0 image cassée (6 illustration(s) affichée(s), naturalWidth > 0)
+OK    ar-390-light 0 débordement horizontal (scrollWidth 390)
+OK    ar-390-light ni pictogramme ni petit robot dans les cartes
+OK    ar-390-light AVIF chargé (480 px)
+OK    ar-390-light points du flux à droite du texte
+OK    ar-390-light étapes >= 16 px (16)
+OK    ar-390-light liste empilée : 6 cas visibles, onglets masqués, pas de rôle tabpanel
+OK    fr-1440-light 0 erreur console 
+OK    fr-1440-light 0 réponse >= 400 
+OK    fr-1440-light 0 image cassée (1 illustration(s) affichée(s), naturalWidth > 0)
+OK    fr-1440-light 0 débordement horizontal (scrollWidth 1440)
+OK    fr-1440-light ni pictogramme ni petit robot dans les cartes
+OK    fr-1440-light AVIF chargé (480 px)
+OK    fr-1440-light points du flux à gauche du texte
+OK    fr-1440-light étapes >= 16 px (16)
+OK    fr-1440-light vitrine : onglets visibles, 1 panneau, liste à gauche, rôles tablist/tab×6/tabpanel×6
+OK    en-1440-light 0 erreur console 
+OK    en-1440-light 0 réponse >= 400 
+OK    en-1440-light 0 image cassée (1 illustration(s) affichée(s), naturalWidth > 0)
+OK    en-1440-light 0 débordement horizontal (scrollWidth 1440)
+OK    en-1440-light ni pictogramme ni petit robot dans les cartes
+OK    en-1440-light AVIF chargé (480 px)
+OK    en-1440-light points du flux à gauche du texte
+OK    en-1440-light étapes >= 16 px (16)
+OK    en-1440-light vitrine : onglets visibles, 1 panneau, liste à gauche, rôles tablist/tab×6/tabpanel×6
+OK    ar-1440-light 0 erreur console 
+OK    ar-1440-light 0 réponse >= 400 
+OK    ar-1440-light 0 image cassée (1 illustration(s) affichée(s), naturalWidth > 0)
+OK    ar-1440-light 0 débordement horizontal (scrollWidth 1440)
+OK    ar-1440-light ni pictogramme ni petit robot dans les cartes
+OK    ar-1440-light AVIF chargé (480 px)
+OK    ar-1440-light points du flux à droite du texte
+OK    ar-1440-light étapes >= 16 px (16)
+OK    ar-1440-light vitrine : onglets visibles, 1 panneau, liste à droite, rôles tablist/tab×6/tabpanel×6
+OK    fr-390 mouvement réduit : aucune animation ni transition dans la section
+OK    fr-390 sans JS : 6 cas lisibles à la suite (30 étapes), onglets masqués
+OK    fr-1440 mouvement réduit : aucune animation ni transition dans la section
+OK    fr-1440 sans JS : 6 cas lisibles à la suite (30 étapes), onglets masqués
+OK    ar-390 mouvement réduit : aucune animation ni transition dans la section
+OK    ar-390 sans JS : 6 cas lisibles à la suite (30 étapes), onglets masqués
+OK    ar-1440 mouvement réduit : aucune animation ni transition dans la section
+OK    ar-1440 sans JS : 6 cas lisibles à la suite (30 étapes), onglets masqués
+0 échec(s) sur 131 contrôles
