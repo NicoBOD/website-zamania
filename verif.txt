@@ -1,0 +1,16 @@
+OK M1-fr-390-light erreurs=0 débordement=false cassées=0 image=269×179 carte=351 retrait=41px transform=none currentSrc=480.avif
+OK M1-fr-390-dark erreurs=0 débordement=false cassées=0 image=269×179 carte=351 retrait=41px transform=none currentSrc=480.avif
+OK M1-fr-1440-light erreurs=0 débordement=false cassées=0 image=398×265 carte=480 retrait=41px transform=none currentSrc=480.avif
+OK M1-fr-1440-dark erreurs=0 débordement=false cassées=0 image=398×265 carte=480 retrait=41px transform=none currentSrc=480.avif
+OK M2-fr-390-light erreurs=0 débordement=false cassées=0 image=349×233 carte=351 retrait=1px transform=none currentSrc=480.avif
+OK M2-fr-390-dark erreurs=0 débordement=false cassées=0 image=349×233 carte=351 retrait=1px transform=none currentSrc=480.avif
+OK M2-fr-1440-light erreurs=0 débordement=false cassées=0 image=478×319 carte=480 retrait=1px transform=none currentSrc=800.avif
+OK M2-fr-1440-dark erreurs=0 débordement=false cassées=0 image=478×319 carte=480 retrait=1px transform=none currentSrc=800.avif
+OK M1-ar-390-light erreurs=0 débordement=false cassées=0 image=269×179 carte=351 retrait=41px transform=none currentSrc=480.avif
+OK M1-ar-390-dark erreurs=0 débordement=false cassées=0 image=269×179 carte=351 retrait=41px transform=none currentSrc=480.avif
+OK M1-ar-1440-light erreurs=0 débordement=false cassées=0 image=398×265 carte=480 retrait=41px transform=none currentSrc=480.avif
+OK M1-ar-1440-dark erreurs=0 débordement=false cassées=0 image=398×265 carte=480 retrait=41px transform=none currentSrc=480.avif
+OK M2-ar-390-light erreurs=0 débordement=false cassées=0 image=349×233 carte=351 retrait=1px transform=none currentSrc=480.avif
+OK M2-ar-390-dark erreurs=0 débordement=false cassées=0 image=349×233 carte=351 retrait=1px transform=none currentSrc=480.avif
+OK M2-ar-1440-light erreurs=0 débordement=false cassées=0 image=478×319 carte=480 retrait=1px transform=none currentSrc=800.avif
+OK M2-ar-1440-dark erreurs=0 débordement=false cassées=0 image=478×319 carte=480 retrait=1px transform=none currentSrc=800.avif
