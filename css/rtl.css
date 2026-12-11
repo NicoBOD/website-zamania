@@ -16,10 +16,13 @@ html[dir="rtl"] .nav-links {
 
 /* Correction des listes et icônes */
 html[dir="rtl"] .service-icon,
-html[dir="rtl"] .benefit-icon,
-html[dir="rtl"] .use-case-icon {
+html[dir="rtl"] .benefit-icon {
     margin-left: 0;
     /* margin-right géré par le flux naturel */
+}
+
+html[dir="rtl"] .use-case-icon {
+    margin-inline: auto; /* pictogramme et robot centrés, comme en FR */
 }
 
 /* Le Hero background (forme flottante) doit passer à gauche */
