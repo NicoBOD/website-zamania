@@ -1035,7 +1035,7 @@ section {
     margin: 0 auto var(--space-2xl);
 }
 
-/* Grille des cas d'usage */
+/* Grille des cas d'usage : liste empilée (une colonne à 390 px, sans JS ou sous 969 px) */
 .use-cases-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
@@ -1045,53 +1045,24 @@ section {
     padding: 0 5%;
 }
 
-/* Carte de cas d'usage */
+/* Carte de cas d'usage : à plat ; au survol (liste empilée), seuls le fond, la bordure et le titre changent */
 .use-case {
-    background: rgba(255, 255, 255, 0.05);  /* Fond légèrement transparent */
-    backdrop-filter: blur(10px);             /* Effet de flou */
+    background: rgba(255, 255, 255, 0.05);
     padding: 2rem;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
     cursor: default;
 }
 
-.use-case:hover {
+.use-cases-grid:not(.is-tabs) .use-case:hover {
     background: rgba(255, 255, 255, 0.1);
     border-color: var(--accent);
-    transform: translateY(-8px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* Pictogramme au trait et petit robot, centrés en haut de la carte (RTL compris) */
-.use-case-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    width: fit-content;
-    margin-inline: auto;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    transition: transform 0.3s ease;
-}
-
-/* Petits robots des cas d'usage, dorés pour rester lisibles sur le fond bleu nuit */
-.use-case-img {
-    display: block;
-    height: 60px;
-    width: auto;
-    object-fit: contain;
-}
-
-.use-case-icon svg {
-    display: block;
-    width: 28px;
-    height: 28px;
-}
-
-.use-case:hover .use-case-icon {
-    transform: scale(1.2) rotate(5deg);
+.use-case:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
 /* Titre du cas d'usage */
@@ -1104,29 +1075,161 @@ section {
     transition: color 0.3s ease;
 }
 
-.use-case:hover h3 {
+.use-cases-grid:not(.is-tabs) .use-case:hover h3 {
     color: var(--accent);
 }
 
-/* Mouvement réduit : la carte, son titre et son pictogramme ne bougent plus au survol */
-@media (prefers-reduced-motion: reduce) {
-    .use-case,
-    .use-case-icon,
-    .use-case h4 {
-        transition: none;
+/* Illustration 3:2 arrondie, entre le titre et le flux */
+.use-case-media {
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.use-case-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Flux d'étapes : déclencheur, actions, résultat. Points reliés par un trait or fin.
+   Propriétés logiques uniquement : en arabe, points et trait passent à droite. */
+.use-case-flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.use-case-flow li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Point d'étape : cercle de 9 px centré sur la première ligne du texte */
+.use-case-flow li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.75em - 4.5px);
+    width: 9px;
+    height: 9px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+}
+
+/* Trait de liaison : du bas du point jusqu'au point de l'étape suivante (gap compris) */
+.use-case-flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 4px;
+    top: calc(0.75em + 4.5px);
+    bottom: calc(4.5px - 0.75em - 0.75rem);
+    width: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+}
+
+/* Étape résultat : or clair, point plein */
+.use-case-flow .use-case-flow__result {
+    color: var(--color-gold-light, #e8d4b0);
+    font-weight: 500;
+}
+
+.use-case-flow .use-case-flow__result::before {
+    background: var(--accent);
+}
+
+/* Vitrine à onglets (≥ 969 px, js/use-cases.js) : liste à gauche (à droite en arabe), un panneau à côté.
+   Sans JS, la liste d'onglets garde son attribut hidden. */
+@media (min-width: 969px) {
+    .use-cases-grid.is-tabs {
+        grid-template-columns: minmax(260px, 30%) 1fr;
+        align-items: start;
     }
 
-    .use-case:hover,
-    .use-case:hover .use-case-icon {
-        transform: none;
+    .use-cases-grid.is-tabs .use-cases-tabs {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .use-cases-grid.is-tabs .use-case {
+        grid-column: 2;
+        grid-row: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "title title" "media flow";
+        column-gap: 2rem;
+        align-items: start;
+    }
+
+    .use-cases-grid.is-tabs .use-case[hidden] {
+        display: none;
+    }
+
+    .use-cases-grid.is-tabs .use-case h3 {
+        grid-area: title;
+        font-size: 1.8rem;
+    }
+
+    .use-cases-grid.is-tabs .use-case-media {
+        grid-area: media;
+        margin: 0;
+    }
+
+    .use-cases-grid.is-tabs .use-case-flow {
+        grid-area: flow;
     }
 }
 
-/* Description du cas d'usage */
-.use-case p {
+.use-cases-tab {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    text-align: start;
     color: rgba(255, 255, 255, 0.8);
-    line-height: 1.7;
-    font-size: 0.95rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.use-cases-tab:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.use-cases-tab[aria-selected="true"] {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent);
+    color: white;
+}
+
+.use-cases-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Mouvement réduit : plus aucune transition dans la section */
+@media (prefers-reduced-motion: reduce) {
+    .use-case,
+    .use-case h3,
+    .use-cases-tab {
+        transition: none;
+    }
 }
 
 

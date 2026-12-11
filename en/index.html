@@ -449,53 +449,85 @@
             <p class="subtitle">Discover how AI can transform your business processes on a daily basis.</p>
         </div>
 
-        <div class="use-cases-grid">
-            <div class="use-case">
-                <div class="use-case-icon">
-                   <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> <img src="../images/use-case-1.webp" alt="" class="use-case-img" width="32" height="60" loading="lazy" decoding="async">
-                </div>
+        <div class="use-cases-grid" data-use-cases-tabs>
+            <div class="use-cases-tabs" role="tablist" aria-label="Use cases" aria-orientation="vertical" hidden>
+                <button type="button" class="use-cases-tab" role="tab" id="use-case-tab-1" aria-controls="use-case-panel-1" aria-selected="true">Automated Prospecting</button>
+                <button type="button" class="use-cases-tab" role="tab" id="use-case-tab-2" aria-controls="use-case-panel-2" aria-selected="false" tabindex="-1">Social Media Publishing</button>
+                <button type="button" class="use-cases-tab" role="tab" id="use-case-tab-3" aria-controls="use-case-panel-3" aria-selected="false" tabindex="-1">Order Management</button>
+                <button type="button" class="use-cases-tab" role="tab" id="use-case-tab-4" aria-controls="use-case-panel-4" aria-selected="false" tabindex="-1">Automated Watch</button>
+                <button type="button" class="use-cases-tab" role="tab" id="use-case-tab-5" aria-controls="use-case-panel-5" aria-selected="false" tabindex="-1">Intelligent Customer Support</button>
+                <button type="button" class="use-cases-tab" role="tab" id="use-case-tab-6" aria-controls="use-case-panel-6" aria-selected="false" tabindex="-1">Lead Qualification</button>
+            </div>
+            <div class="use-case" id="use-case-panel-1">
                 <h3>Automated Prospecting</h3>
-                <p>Find leads → scrape data → deduplicate → enrich (website, post, LinkedIn) → add to CRM → score → send personalized email → track opens/replies</p>
+                <picture class="use-case-media">
+                    <source type="image/avif" srcset="../images/use-case-prospection-480.avif 480w, ../images/use-case-prospection-800.avif 800w, ../images/use-case-prospection-1200.avif 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px">
+                    <img src="../images/use-case-prospection-800.webp" srcset="../images/use-case-prospection-480.webp 480w, ../images/use-case-prospection-800.webp 800w, ../images/use-case-prospection-1200.webp 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+                </picture>
+                <ol class="use-case-flow">
+                    <li>Find prospects</li><li>Deduplicate and enrich profiles (website, LinkedIn)</li><li>Add and score in the CRM</li><li>Send a personalized email</li>
+                    <li class="use-case-flow__result">Opens and replies tracked</li>
+                </ol>
             </div>
 
-            <div class="use-case">
-                <div class="use-case-icon">
-                   <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span> <img src="../images/use-case-2.webp" alt="" class="use-case-img" width="38" height="60" loading="lazy" decoding="async">
-                </div>
+            <div class="use-case" id="use-case-panel-2">
                 <h3>Social Media Publishing</h3>
-                <p>Have a post idea → generate visual with AI → apply branding (logo, colors) → schedule → publish → analyze clicks/engagement → recycle the best ones</p>
+                <picture class="use-case-media">
+                    <source type="image/avif" srcset="../images/use-case-social-480.avif 480w, ../images/use-case-social-800.avif 800w, ../images/use-case-social-1200.avif 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px">
+                    <img src="../images/use-case-social-800.webp" srcset="../images/use-case-social-480.webp 480w, ../images/use-case-social-800.webp 800w, ../images/use-case-social-1200.webp 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+                </picture>
+                <ol class="use-case-flow">
+                    <li>A post idea</li><li>Visual generated, branding applied (logo, colors)</li><li>Scheduled and published</li><li>Clicks and engagement analyzed</li>
+                    <li class="use-case-flow__result">Best posts recycled</li>
+                </ol>
             </div>
 
-            <div class="use-case">
-                <div class="use-case-icon">
-                   <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span> <img src="../images/use-case-3.webp" alt="" class="use-case-img" width="35" height="60" loading="lazy" decoding="async">
-                </div>
+            <div class="use-case" id="use-case-panel-3">
                 <h3>Order Management</h3>
-                <p>New order → check stock → create shipping label → send tracking info → request review → tag score (NPS) in CRM</p>
+                <picture class="use-case-media">
+                    <source type="image/avif" srcset="../images/use-case-commandes-480.avif 480w, ../images/use-case-commandes-800.avif 800w, ../images/use-case-commandes-1200.avif 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px">
+                    <img src="../images/use-case-commandes-800.webp" srcset="../images/use-case-commandes-480.webp 480w, ../images/use-case-commandes-800.webp 800w, ../images/use-case-commandes-1200.webp 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+                </picture>
+                <ol class="use-case-flow">
+                    <li>New order</li><li>Stock checked</li><li>Shipping label created, tracking sent</li><li>Customer review requested</li>
+                    <li class="use-case-flow__result">Score (NPS) logged in the CRM</li>
+                </ol>
             </div>
 
-            <div class="use-case">
-                <div class="use-case-icon">
-                   <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span> <img src="../images/use-case-4.webp" alt="" class="use-case-img" width="34" height="60" loading="lazy" decoding="async">
-                </div>
+            <div class="use-case" id="use-case-panel-4">
                 <h3>Automated Watch</h3>
-                <p>Monitor 100 sites → scrape new articles → extract key points → summarize → generate clean PDF → upload to Drive → send digest via email</p>
+                <picture class="use-case-media">
+                    <source type="image/avif" srcset="../images/use-case-veille-480.avif 480w, ../images/use-case-veille-800.avif 800w, ../images/use-case-veille-1200.avif 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px">
+                    <img src="../images/use-case-veille-800.webp" srcset="../images/use-case-veille-480.webp 480w, ../images/use-case-veille-800.webp 800w, ../images/use-case-veille-1200.webp 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+                </picture>
+                <ol class="use-case-flow">
+                    <li>100 sites monitored</li><li>New articles extracted and summarized</li><li>Clean PDF generated</li><li>Saved to Drive</li>
+                    <li class="use-case-flow__result">Digest received by email</li>
+                </ol>
             </div>
 
-            <div class="use-case">
-                <div class="use-case-icon">
-                   <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg></span> <img src="../images/use-case-5.webp" alt="" class="use-case-img" width="31" height="60" loading="lazy" decoding="async">
-                </div>
+            <div class="use-case" id="use-case-panel-5">
                 <h3>Intelligent Customer Support</h3>
-                <p>Receive client email → detect intent (support, quote, info) → generate draft response → validate if sensitive → send → create ticket → request satisfaction survey</p>
+                <picture class="use-case-media">
+                    <source type="image/avif" srcset="../images/use-case-support-480.avif 480w, ../images/use-case-support-800.avif 800w, ../images/use-case-support-1200.avif 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px">
+                    <img src="../images/use-case-support-800.webp" srcset="../images/use-case-support-480.webp 480w, ../images/use-case-support-800.webp 800w, ../images/use-case-support-1200.webp 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+                </picture>
+                <ol class="use-case-flow">
+                    <li>Customer email received</li><li>Intent detected (support, quote, info)</li><li>Reply drafted</li><li>You approve if sensitive, then it is sent</li>
+                    <li class="use-case-flow__result">Ticket created, satisfaction requested</li>
+                </ol>
             </div>
 
-            <div class="use-case">
-                <div class="use-case-icon">
-                   <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span> <img src="../images/use-case-6.webp" alt="" class="use-case-img" width="29" height="60" loading="lazy" decoding="async">
-                </div>
+            <div class="use-case" id="use-case-panel-6">
                 <h3>Lead Qualification</h3>
-                <p>Receive form submission → enrich company profile → assign to the right sales rep → propose auto-slot → create video call link → push summary to CRM</p>
+                <picture class="use-case-media">
+                    <source type="image/avif" srcset="../images/use-case-qualification-480.avif 480w, ../images/use-case-qualification-800.avif 800w, ../images/use-case-qualification-1200.avif 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px">
+                    <img src="../images/use-case-qualification-800.webp" srcset="../images/use-case-qualification-480.webp 480w, ../images/use-case-qualification-800.webp 800w, ../images/use-case-qualification-1200.webp 1200w" sizes="(max-width: 968px) calc(90vw - 4rem), 420px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+                </picture>
+                <ol class="use-case-flow">
+                    <li>Form received</li><li>Company profile enriched</li><li>Assigned to the right sales rep</li><li>Slot and video call proposed</li>
+                    <li class="use-case-flow__result">Summary pushed to the CRM</li>
+                </ol>
             </div>
         </div>
     </section>
@@ -726,6 +758,7 @@
     <script src="../js/scrolled-effect.js" defer></script>
     <script src="../js/faq.js" defer></script>
     <script src="../js/canvas-network.js" defer></script>
+    <script src="../js/use-cases.js" defer></script>
     <script src="../js/home-articles.js" defer></script>
     <script src="../js/analytics.js" defer></script>
 </body>

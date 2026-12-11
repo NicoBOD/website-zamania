@@ -39,14 +39,14 @@ Français (référence), anglais (`/en/`), arabe (`/ar/`, RTL). Toute section de
 1. **La mascotte** (robot argent et or au sablier) est l'identité de marque : logo, hero, image de partage.
 2. **La poignée de main IA/humain** (`images/ia-humain.png`) reste dans la section Approche. Seule une optimisation technique est permise.
 3. **La phrase « La bonne question en 2026 n'est plus : Est-ce possible d'automatiser ça avec une IA ? C'est : Combien ça vous coûte chaque jour de continuer à croire que ça ne l'est pas ? »** reste juste avant le CTA final de l'accueil, **mot pour mot** (« C'est » compris). On peut corriger sa mise en forme (sans lettres barrées), pas ses mots ni son sens.
-4. **Les petits robots des cartes « Cas d'usage »** (`images/use-case-*.webp`, dorés) font partie de la marque, comme la mascotte.
+4. **Les cas d'usage de l'accueil** montrent chacun leur illustration (nature morte studio 3D, sans mascotte) et leur flux d'étapes. Les petits robots et les pictogrammes des cartes ont été retirés à la demande de Nicolas (WORK-19, 11/12/2026).
 5. **Le réseau de particules** (`js/canvas-network.js`) reste, en pleine largeur de page.
 
 Toute modification d'un de ces éléments demande une décision écrite de Nicolas dans le ticket.
 
 ## Ce que le site ne doit pas faire
 
-- Ressembler à un site généré par IA : symboles génériques de « l'IA » (cerveaux, hologrammes ; la mascotte et les petits robots de la marque ne sont pas concernés), texte incrusté dans des images générées, grilles d'icônes dans des cercles, emoji comme icônes.
+- Ressembler à un site généré par IA : symboles génériques de « l'IA » (cerveaux, hologrammes ; la mascotte de la marque n'est pas concernée), texte incrusté dans des images générées, grilles d'icônes dans des cercles, emoji comme icônes.
 - Promettre sans preuve, presser le visiteur, cacher le prix ou le refus des cookies.
 
 ## Mode des surfaces (Impeccable)
