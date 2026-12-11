@@ -772,16 +772,19 @@ section {
     z-index: 1;
 }
 
-/* Icône du service */
+/* Illustration du service (3:2, AVIF/WebP responsive), arrondie dans la marge intérieure */
 .service-icon {
-    font-size: 3rem;
-    margin-bottom: 1.5rem;
     display: block;
-    transition: transform 0.4s ease;
+    margin-bottom: 1.5rem;
 }
 
-.service-card:hover .service-icon {
-    transform: scale(1.15) rotate(5deg);
+.service-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 12px;
 }
 
 /* Titre de la carte */
@@ -2020,32 +2023,6 @@ footer {
    Fond coloré -> Particules Blanches */
 .cta-section {
     --particle-rgb: 255, 255, 255;
-}
-
-/* ==========================================
-   IMAGES SERVICES (REMPLACEMENT EMOJIS)
-   ========================================== */
-
-/* Style de la nouvelle image */
-.service-img {
-    max-height: 200px;      /* On garde la hauteur max souhaitée pour le design desktop */
-    height: auto;           /* La hauteur s'adapte si l'image doit rétrécir en largeur */
-    
-    /* Gestion de la largeur */
-    max-width: 100%;        /* L'image ne dépassera jamais la largeur de son conteneur (la carte) */
-    width: auto;            /* Conserve les proportions (ratio) de l'image */
-    
-    object-fit: contain;    /* L'image reste nette */
-    display: inline-block;
-    transition: inherit;    /* Hérite des transitions du parent */
-}
- 
-
-/* Icône de secours si l'image du service ne charge pas */
-.service-fallback {
-    display: none;         /* Caché par défaut (si l'image charge bien) */
-    width: 3rem;
-    height: 3rem;
 }
 
 /* Utilitaire pour colorer les suffixes IA */
