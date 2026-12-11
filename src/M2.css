@@ -1,0 +1,54 @@
+/* ===== M2 — Carrousel natif (scroll-snap) =====
+   Bande horizontale défilable au doigt, à la molette ou au clavier, même sans JS.
+   Boutons et indicateur : affichés par le JS seulement (attribut hidden sinon).
+   Sens RTL natif : dir="rtl" inverse la bande, aucune règle dans rtl.css. */
+.uc-carousel { max-width: var(--container-2xl); margin: 0 auto; padding: 0 5%; }
+.uc-carousel .use-cases-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: 1rem;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 1rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201, 160, 95, 0.5) transparent;
+}
+.uc-carousel .use-cases-grid:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.uc-carousel .use-case { scroll-snap-align: start; }
+@media (min-width: 641px) { .uc-carousel .use-cases-grid { grid-auto-columns: calc((100% - 1.5rem) / 2); gap: 1.5rem; } }
+@media (min-width: 969px) { .uc-carousel .use-cases-grid { grid-auto-columns: calc((100% - 4rem) / 3); gap: 2rem; } }
+
+.uc-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+.uc-controls[hidden] { display: none; }
+.uc-status { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.8); font-variant-numeric: tabular-nums; }
+.uc-buttons { display: flex; gap: 0.75rem; }
+.uc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font: inherit;
+    color: var(--color-gold-light, #e8d4b0);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+.uc-btn svg { width: 24px; height: 24px; fill: currentColor; }
+.uc-btn--prev svg { transform: scaleX(-1); }
+.uc-btn:hover { border-color: var(--accent); }
+.uc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.uc-btn[aria-disabled="true"] { opacity: 0.35; cursor: default; border-color: rgba(255, 255, 255, 0.25); }
+/* Chevrons : « Suivant » pointe vers la gauche en arabe */
+[dir="rtl"] .uc-btn--next svg { transform: scaleX(-1); }
+[dir="rtl"] .uc-btn--prev svg { transform: none; }
+
+@media (prefers-reduced-motion: reduce) { .uc-btn { transition: none; } }
