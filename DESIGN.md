@@ -111,7 +111,7 @@ components:
 
 Ambiance : éditoriale, sobre, chaleureuse. Beaucoup de vide, alignement à gauche, une serif fine pour les titres, une sans-serif lisible pour le texte. Un seul accent (l'or) par écran.
 
-Anti-références : sites d'agences IA génériques (dégradés violets, cerveaux lumineux, hologrammes cyan, emoji). Le réseau de particules de ZamanIA, la mascotte et ses petits robots font partie de la marque (voir `PRODUCT.md`).
+Anti-références : sites d'agences IA génériques (dégradés violets, cerveaux lumineux, hologrammes cyan, emoji). Le réseau de particules de ZamanIA et la mascotte font partie de la marque (voir `PRODUCT.md`).
 
 ## Colors
 
@@ -208,7 +208,7 @@ Maquette de produit montrant le travail réel d'un agent : une liste de tâches 
 | Montrer une demande, une réponse préparée, une validation | Cerveaux, hologrammes, néons cyan |
 | Illustrations Nano Banana 3 dans le style validé par Nicolas (agents Illustrateurs), WebP responsive avec `srcset`, libellés en HTML à côté de l'image | Illustrations dessinées à la main en SVG par une IA ; texte incrusté dans une image générée |
 | Chiffres d'origine de la section Avantages, affirmés avec assurance | Phrases défensives qui font douter (« pas de moyenne promise », « ce ne sont que des exemples ») |
-| Icônes SVG au trait, `currentColor` ; pictogramme et robot centrés dans les cartes « Cas d'usage » | Emoji comme icônes |
+| Icônes SVG au trait, `currentColor` ; cartes « Cas d'usage » sans pictogramme ni robot : une illustration et un flux d'étapes | Emoji comme icônes |
 | Varier les en-têtes de section | Surtitre en capitales + titre centré partout |
 | Couvertures de blog dans la charte (à plat, or et bleu nuit, sans texte) | Styles d'illustration mélangés, verre translucide, cyan |
-| Garder la mascotte, les petits robots, le réseau de particules (pleine largeur), la poignée de main et la phrase « La bonne question en 2026… C'est : … » mot pour mot | Les retirer, en changer un mot ou le sens, barrer des lettres |
+| Garder la mascotte, le réseau de particules (pleine largeur), la poignée de main et la phrase « La bonne question en 2026… C'est : … » mot pour mot | Les retirer, en changer un mot ou le sens, barrer des lettres |

@@ -21,10 +21,6 @@ html[dir="rtl"] .benefit-icon {
     /* margin-right géré par le flux naturel */
 }
 
-html[dir="rtl"] .use-case-icon {
-    margin-inline: auto; /* pictogramme et robot centrés, comme en FR */
-}
-
 /* Le Hero background (forme flottante) doit passer à gauche */
 html[dir="rtl"] .hero::before {
     right: auto;
