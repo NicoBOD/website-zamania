@@ -1,0 +1,38 @@
+OK service-audit-480.avif 480×320 7.6 Ko (plafond 40)
+OK service-audit-480.webp 480×320 10 Ko (plafond 40)
+OK service-audit-800.avif 800×533 15.1 Ko (plafond 90)
+OK service-audit-800.webp 800×533 20.5 Ko (plafond 90)
+OK service-audit-1200.avif 1200×800 26.9 Ko (plafond 160)
+OK service-audit-1200.webp 1200×800 36.7 Ko (plafond 160)
+OK service-automatisation-480.avif 480×320 9 Ko (plafond 40)
+OK service-automatisation-480.webp 480×320 12.2 Ko (plafond 40)
+OK service-automatisation-800.avif 800×533 18.2 Ko (plafond 90)
+OK service-automatisation-800.webp 800×533 25.4 Ko (plafond 90)
+OK service-automatisation-1200.avif 1200×800 31.3 Ko (plafond 160)
+OK service-automatisation-1200.webp 1200×800 44.4 Ko (plafond 160)
+OK service-agent-480.avif 480×320 8.1 Ko (plafond 40)
+OK service-agent-480.webp 480×320 10.5 Ko (plafond 40)
+OK service-agent-800.avif 800×533 15.7 Ko (plafond 90)
+OK service-agent-800.webp 800×533 21.3 Ko (plafond 90)
+OK service-agent-1200.avif 1200×800 26.8 Ko (plafond 160)
+OK service-agent-1200.webp 1200×800 37.2 Ko (plafond 160)
+OK service-formation-480.avif 480×320 8.8 Ko (plafond 40)
+OK service-formation-480.webp 480×320 11.7 Ko (plafond 40)
+OK service-formation-800.avif 800×533 17.5 Ko (plafond 90)
+OK service-formation-800.webp 800×533 23.9 Ko (plafond 90)
+OK service-formation-1200.avif 1200×800 31 Ko (plafond 160)
+OK service-formation-1200.webp 1200×800 41.8 Ko (plafond 160)
+OK / 390 light err=0 cassées=0/0 débord=false img=269×179 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=ltr src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK / 390 dark err=0 cassées=0/0 débord=false img=269×179 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=ltr src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK / 1440 light err=0 cassées=0/0 débord=false img=398×265 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=ltr src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK / 1440 dark err=0 cassées=0/0 débord=false img=398×265 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=ltr src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK /en/ 390 light err=0 cassées=0/0 débord=false img=269×179 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=ltr src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK /en/ 390 dark err=0 cassées=0/0 débord=false img=269×179 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=ltr src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK /en/ 1440 light err=0 cassées=0/0 débord=false img=398×265 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=ltr src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK /en/ 1440 dark err=0 cassées=0/0 débord=false img=398×265 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=ltr src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK /ar/ 390 light err=0 cassées=0/0 débord=false img=269×179 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=rtl src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK /ar/ 390 dark err=0 cassées=0/0 débord=false img=269×179 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=rtl src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK /ar/ 1440 light err=0 cassées=0/0 débord=false img=398×265 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=rtl src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+OK /ar/ 1440 dark err=0 cassées=0/0 débord=false img=398×265 retraits=41,41 rayon=12px survol.icon=none img.transform=none dir=rtl src=service-audit-480.avif,service-automatisation-480.avif,service-agent-480.avif,service-formation-480.avif
+TOUT OK
+rc=0
