@@ -1,0 +1,146 @@
+/* ==========================================
+   M3 « Profondeur »
+   Apparition : en-tête d'abord, puis les cartes une à une (60 ms, 300 ms au plus),
+   32 px, 600 ms. Dans chaque carte, l'image, le titre puis le texte arrivent
+   à 60 ms d'intervalle (+12 px chacun). Mise au point de l'illustration : 1,08 → 1.
+   Transitions de page : en-tête persistant, image de la carte → image de l'article,
+   puis titre de l'article qui monte.
+   ========================================== */
+
+html {
+    --m-dist: 32px;
+    --m-dur: 600ms;
+    --m-zoom: 1.08;
+    --m-ombre: 0 6px 16px rgba(15, 20, 25, 0.18);
+}
+
+[data-theme="dark"] {
+    --m-ombre: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Apparition : contenu interne des cartes en cascade ---------- */
+
+:is(.service-card, .step, .benefit-item).m-attente:not(.m-vu) > * {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: none;
+}
+
+:is(.service-card, .step, .benefit-item).m-anim > * {
+    transition: opacity var(--m-dur) var(--ease-out),
+                transform var(--m-dur) var(--ease-out);
+    transition-delay: calc(var(--m-delai) + var(--m-rang, 0) * 60ms);
+}
+
+:is(.service-card, .step, .benefit-item) > :nth-child(2) { --m-rang: 1; }
+:is(.service-card, .step, .benefit-item) > :nth-child(3) { --m-rang: 2; }
+
+/* ---------- Survol (200 ms, transform + ombre courte, plus de halo) ---------- */
+
+.service-card.service-card:hover,
+.step.step:hover,
+.benefit-item.benefit-item:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--m-ombre);
+}
+
+.step.step:hover { border-left-width: 3px; }
+html[dir="rtl"] .step.step:hover { border-right-width: 3px; }
+
+.service-img {
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.service-card:hover .service-img {
+    transform: scale(1.05);
+}
+
+.benefit-item.benefit-item:hover .benefit-icon {
+    transform: translateY(-3px);
+    box-shadow: none;
+}
+
+.step.step:hover .step-number {
+    transform: translateY(-3px);
+}
+
+.nav-links .cta-nav {
+    transition: transform var(--duration-base) var(--ease-out),
+                box-shadow var(--duration-base) var(--ease-out),
+                background-color var(--duration-base) var(--ease-out);
+}
+
+.nav-links .cta-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--m-ombre);
+}
+
+.nav-links a::after {
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+html[dir="rtl"] .nav-links a::after {
+    transform-origin: right;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+    transform: scaleX(1);
+}
+
+.blog-card {
+    transition: transform var(--duration-base) var(--ease-out),
+                box-shadow var(--duration-base) var(--ease-out),
+                border-color var(--duration-base) var(--ease-out);
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--m-ombre);
+}
+
+/* ---------- Transitions entre pages ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    header {
+        view-transition-name: site-entete;
+    }
+
+    .post-header {
+        view-transition-name: article-entete;
+    }
+}
+
+/* La page quittée remonte légèrement en s'effaçant */
+::view-transition-old(root) {
+    animation: m3-sortie 200ms var(--ease-out) both;
+}
+
+/* La nouvelle page monte après l'image */
+::view-transition-new(root) {
+    animation: m3-entree 400ms var(--ease-out) 150ms both;
+}
+
+::view-transition-group(blog-hero) {
+    animation-duration: 500ms;
+}
+
+/* Date, durée de lecture et titre de l'article : arrivent juste après l'image */
+::view-transition-new(article-entete) {
+    animation: m3-entree 400ms var(--ease-out) 150ms both;
+}
+
+::view-transition-old(article-entete) {
+    animation: m3-sortie 200ms var(--ease-out) both;
+}
+
+@keyframes m3-sortie {
+    to { opacity: 0; transform: translateY(-16px); }
+}
+
+@keyframes m3-entree {
+    from { opacity: 0; transform: translateY(24px); }
+}

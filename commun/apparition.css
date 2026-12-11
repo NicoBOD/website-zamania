@@ -1,0 +1,57 @@
+/* ==========================================
+   Mécanique d'apparition commune à M2 et M3 (posée par commun/apparition.js)
+   - .m-attente : élément pris en charge (ajouté seulement si le JS tourne)
+   - .m-vu      : élément apparu (une seule fois)
+   - .m-anim    : pendant l'apparition seulement, puis retirée
+   Paramètres : --m-dist, --m-dur, --m-zoom (illustrations), --m-interne
+   Transform et opacity uniquement.
+   ========================================== */
+
+/* Avant l'apparition : masqué, décalé vers le bas, sans transition (masquage instantané) */
+.m-attente:not(.m-vu) {
+    opacity: 0;
+    transform: translateY(var(--m-dist));
+    transition: none;
+}
+
+html .m-anim {
+    transition: opacity var(--m-dur) var(--ease-out) var(--m-delai),
+                transform var(--m-dur) var(--ease-out) var(--m-delai);
+}
+
+/* En-tête de section : le bloc reste en place, l'étiquette, le titre puis le
+   sous-titre arrivent l'un après l'autre (chacun en entier, jamais mot à mot) */
+.section-header.m-attente:not(.m-vu) {
+    opacity: 1;
+    transform: none;
+}
+
+.section-header.m-attente:not(.m-vu) > * {
+    opacity: 0;
+    transform: translateY(var(--m-dist));
+    transition: none;
+}
+
+.section-header.m-anim > * {
+    transition: opacity var(--m-dur) var(--ease-out),
+                transform var(--m-dur) var(--ease-out);
+    transition-delay: calc(var(--m-delai) + var(--m-rang, 0) * 60ms);
+}
+
+.section-header > :nth-child(2) { --m-rang: 1; }
+.section-header > :nth-child(3) { --m-rang: 2; }
+
+/* Illustration des services : mise au point dans son cadre */
+.service-icon {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.service-card.m-attente:not(.m-vu) .service-img {
+    transform: scale(var(--m-zoom));
+    transition: none;
+}
+
+.service-card.m-anim .service-img {
+    transition: transform var(--m-dur) var(--ease-out) var(--m-delai);
+}

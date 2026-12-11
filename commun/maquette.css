@@ -1,0 +1,140 @@
+/* ==========================================
+   Habillage des maquettes WORK-22 (ne fait pas partie du site)
+   Bandeau de présentation + barre d'outils. Aucune couleur du site
+   n'est modifiée : la barre est neutre, sans accent or.
+   ========================================== */
+
+/* Mouvement réduit simulé par l'interrupteur de la barre : mêmes jetons à 0
+   que sous prefers-reduced-motion: reduce */
+html.mr {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-reveal: 0ms;
+    --reveal-distance: 0px;
+    --reveal-stagger: 0ms;
+    scroll-behavior: auto;
+}
+
+body {
+    padding-bottom: 140px;
+}
+
+/* Bandeau de présentation de la maquette (toujours en français, de gauche à droite) */
+.maq-intro {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 150px 5% 2.5rem;
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+.maq-intro h1 {
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.maq-intro dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1rem;
+}
+
+.maq-intro dt {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.maq-intro p {
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .maq-intro {
+        padding-top: 120px;
+    }
+    .maq-intro dl {
+        grid-template-columns: 1fr;
+    }
+    .maq-intro dd {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Barre d'outils fixe en bas */
+.maq-barre {
+    position: fixed;
+    z-index: 3000;
+    inset-inline: 12px;
+    bottom: 12px;
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 10px;
+    padding: 8px 10px;
+    background: #0f1419;
+    color: #e4e6eb;
+    border: 1px solid #2d3748;
+    border-radius: 10px;
+    font: 500 13px/1.2 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    direction: ltr;
+    text-align: left;
+}
+
+.maq-groupe {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.maq-b {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid #2d3748;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.maq-b:hover {
+    border-color: #8a93a3;
+}
+
+.maq-b:focus-visible {
+    outline: 2px solid #e4e6eb;
+    outline-offset: 2px;
+}
+
+.maq-b[aria-current="page"],
+.maq-b[aria-pressed="true"] {
+    background: #e4e6eb;
+    color: #0f1419;
+    border-color: #e4e6eb;
+}
+
+/* Captures d'aperçu : la barre et le bandeau peuvent être masqués */
+html.maq-capture .maq-barre {
+    display: none;
+}
+
+html.maq-capture .maq-intro {
+    min-height: 100vh;
+}
+
+html.maq-capture {
+    scroll-behavior: auto;
+}

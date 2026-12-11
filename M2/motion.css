@@ -1,0 +1,118 @@
+/* ==========================================
+   M2 « Chorégraphie »
+   Apparition : en-tête d'abord (étiquette, titre, sous-titre à 0 / 60 / 120 ms),
+   puis les cartes une à une (60 ms, 300 ms au plus). 24 px, 600 ms.
+   Mise au point de l'illustration des services : 1,06 → 1.
+   ========================================== */
+
+html {
+    --m-dist: 24px;
+    --m-dur: 600ms;
+    --m-zoom: 1.06;
+    --m-ombre: 0 6px 16px rgba(15, 20, 25, 0.18);
+}
+
+[data-theme="dark"] {
+    --m-ombre: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Survol (200 ms, transform + ombre courte, plus de halo) ---------- */
+
+.service-card.service-card:hover,
+.step.step:hover,
+.benefit-item.benefit-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--m-ombre);
+}
+
+/* Étapes : la bordure ne s'épaissit plus (mouvement en transform seulement) */
+.step.step:hover { border-left-width: 3px; }
+html[dir="rtl"] .step.step:hover { border-right-width: 3px; }
+
+.service-img {
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.service-card:hover .service-img {
+    transform: scale(1.03);
+}
+
+/* Icône des avantages : monte de 2 px, sans rotation ni halo */
+.benefit-item.benefit-item:hover .benefit-icon {
+    transform: translateY(-2px);
+    box-shadow: none;
+}
+
+.step.step:hover .step-number {
+    transform: translateY(-2px);
+}
+
+/* Bouton Contact : monte de 2 px, sans grossir ni halo */
+.nav-links .cta-nav {
+    transition: transform var(--duration-base) var(--ease-out),
+                box-shadow var(--duration-base) var(--ease-out),
+                background-color var(--duration-base) var(--ease-out);
+}
+
+.nav-links .cta-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--m-ombre);
+}
+
+/* Liens : le soulignement se trace (scaleX) depuis le début de la ligne */
+.nav-links a::after {
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+html[dir="rtl"] .nav-links a::after {
+    transform-origin: right;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+    transform: scaleX(1);
+}
+
+/* Cartes du blog : soulevées de 4 px avec la même ombre courte */
+.blog-card {
+    transition: transform var(--duration-base) var(--ease-out),
+                box-shadow var(--duration-base) var(--ease-out),
+                border-color var(--duration-base) var(--ease-out);
+}
+
+.blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--m-ombre);
+}
+
+/* ---------- Transitions entre pages ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* L'en-tête du site reste en place d'une page à l'autre */
+    header {
+        view-transition-name: site-entete;
+    }
+}
+
+::view-transition-old(root) {
+    animation: m2-sortie 150ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+    animation: m2-entree 300ms var(--ease-out) 50ms both;
+}
+
+::view-transition-group(blog-hero) {
+    animation-duration: 450ms;
+}
+
+@keyframes m2-sortie {
+    to { opacity: 0; }
+}
+
+@keyframes m2-entree {
+    from { opacity: 0; transform: translateY(12px); }
+}

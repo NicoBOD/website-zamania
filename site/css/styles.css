@@ -1,0 +1,2499 @@
+/* ==========================================
+   FEUILLE DE STYLE PRINCIPALE - ZAMANIA
+   ==========================================
+   
+   Cette feuille de style définit l'apparence visuelle
+   du site web ZamanIA en mode clair.
+   
+   Organisation :
+   1. Variables CSS (couleurs, espacements)
+   2. Reset et styles de base
+   3. Typographie
+   4. En-tête et navigation
+   5. Section Hero
+   6. Sections de contenu
+   7. Composants réutilisables
+   8. Pied de page
+   9. Responsive (media queries)
+   ========================================== */
+
+
+/* ==========================================
+   1. VARIABLES CSS GLOBALES
+   ==========================================
+   Les variables CSS permettent de centraliser
+   les valeurs réutilisées (couleurs, espacements)
+   pour faciliter la maintenance du code.
+   ========================================== */
+
+:root {
+    /* Couleurs principales */
+    --primary: #1a2332;           /* Bleu foncé pour les éléments principaux */
+    --accent: #c9a05f;            /* Or/beige pour les accents et boutons */
+    --accent-light: #e8d4b0;      /* Version plus claire de l'accent */
+    --background: #fafbfc;        /* Fond général du site (gris très clair) */
+    --surface: #ffffff;           /* Fond des cartes et surfaces blanches */
+    --text-primary: #1a2332;      /* Couleur du texte principal (bleu foncé) */
+    --text-secondary: #5a6c7d;    /* Couleur du texte secondaire (gris-bleu) */
+    --border: #e1e8ed;            /* Couleur des bordures (gris clair) */
+    
+    /* Espacements responsifs utilisant clamp() */
+    /* clamp(min, préféré, max) permet d'avoir des tailles fluides */
+    --space-lg: clamp(1.5rem, 4vw, 2.5rem);   /* Grand espacement */
+    --space-xl: clamp(2rem, 5vw, 4rem);       /* Très grand espacement */
+    --space-2xl: clamp(3rem, 7vw, 6rem);      /* Espacement maximum */
+    
+    /* Largeur maximale du contenu */
+    --container-2xl: 1400px;
+
+    /* Mouvement : miroir de css/tokens.css, à retirer quand tokens.css sera lié */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-reveal: 500ms;
+    --reveal-distance: 16px;
+    --reveal-stagger: 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-base: 0ms;
+        --duration-reveal: 0ms;
+        --reveal-distance: 0px;
+        --reveal-stagger: 0ms;
+    }
+}
+
+/* Transitions entre pages (amélioration progressive, ignorée sans support) */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: var(--duration-base);
+}
+
+
+/* ==========================================
+   2. RESET ET STYLES DE BASE
+   ==========================================
+   Ces règles normalisent l'affichage entre
+   les différents navigateurs.
+   ========================================== */
+
+/* Suppression des marges et paddings par défaut du navigateur */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  /* Le padding et border sont inclus dans la largeur totale */
+}
+
+/* Activation du scroll fluide lors des clics sur les ancres */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Styles de base du body (corps de la page) */
+body {
+    /* Police par défaut : Work Sans, avec fallback sur les polices système */
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.7;                    /* Hauteur de ligne pour une bonne lisibilité */
+    color: var(--text-primary);          /* Couleur du texte */
+    background: var(--background);        /* Couleur de fond */
+    overflow-x: hidden;                   /* Empêche le scroll horizontal */
+    -webkit-font-smoothing: antialiased;  /* Lissage des polices sur Mac/iOS */
+    transition: background-color 0.3s ease, color 0.3s ease;  /* Transition douce lors du changement de thème */
+}
+
+/* Les contrôles héritent de la police du texte (sinon Arial 13 px du navigateur) */
+button,
+input,
+select,
+textarea,
+summary {
+    font: inherit;
+}
+
+/* La bascule de thème ne contient qu'une icône : même police dans les
+   trois langues, sinon Tajawal décale l'icône d'1 px en arabe */
+.theme-toggle {
+    font-family: 'Work Sans', sans-serif;
+}
+
+
+/* ==========================================
+   3. TYPOGRAPHIE
+   ==========================================
+   Styles pour les titres et textes.
+   ========================================== */
+
+/* Styles communs à tous les titres */
+h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;  /* Police élégante pour les titres */
+    font-weight: 300;                          /* Poids léger pour un aspect raffiné */
+    letter-spacing: -0.02em;                   /* Léger rapprochement des lettres */
+}
+
+/* Titre principal (h1) */
+h1 {
+    /* Taille responsive : minimum 2rem, préféré 4.5vw, maximum 3.5rem */
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.2;           /* Hauteur de ligne pour une meilleure lisibilité */
+    margin-bottom: 1.5rem;
+}
+
+/* Titre de section (h2) */
+h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+/* Sous-titre (h3) */
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+/* Sous-titres de section */
+.subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 700px;
+    margin: 0 auto 3rem;  /* Centré avec espacement en bas */
+}
+
+
+/* ==========================================
+   4. EN-TÊTE ET NAVIGATION
+   ==========================================
+   Header fixe en haut de la page avec menu.
+   ========================================== */
+
+/* En-tête fixe */
+header {
+    position: fixed;              /* Reste en haut lors du scroll */
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);  /* Fond blanc semi-transparent */
+    backdrop-filter: blur(10px);             /* Effet de flou sur l'arrière-plan */
+    z-index: 1000;                          /* Au-dessus du contenu */
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Effet lors du scroll */
+header.scrolled {
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);  /* Ombre portée */
+}
+
+/* Container de la navigation */
+nav {
+    display: flex;
+    justify-content: space-between;  /* Logo à gauche, menu à droite */
+    align-items: center;
+    padding: clamp(1rem, 3vw, 1.5rem) 5%;  /* Padding responsive */
+    max-width: var(--container-2xl);
+    margin: 0 auto;
+    
+    /* ... tes propriétés existantes ... */
+    padding: clamp(1rem, 3vw, 1.5rem) 5%;
+    
+    /* AJOUT ICI : On anime le changement de padding */
+    transition: padding var(--duration-base) var(--ease-out);
+}
+
+/* Logo de l'entreprise */
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 1.8rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    z-index: 1001;
+    gap: 0.8rem;  /* Espacement entre l'image et le texte */
+    margin-inline-end: auto;
+    transition: color 0.3s ease;
+}
+
+/* ==========================================
+   MISE À JOUR DU LOGO
+   ========================================== */
+
+/* État initial (Grand logo qui dépasse) */
+.logo-img {
+    height: 85px;
+    width: auto;
+    object-fit: contain;
+    
+    /* Les marges négatives pour qu'il dépasse sans agrandir le header */
+    margin-top: -15px;
+    margin-bottom: -15px;
+
+    /* ← Aligne le texte au centre de l'image */
+    vertical-align: -20px;
+
+    /* Hauteur et marges animées au défilement (header.scrolled) */
+    transition-property: height, margin-top, margin-bottom;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+}
+
+/* ==========================================
+   ÉTAT SCROLLÉ (Quand on descend)
+   ========================================== */
+
+/* Quand on scrolle, on réduit le padding du container NAV */
+header.scrolled nav {
+    padding-top: 0.8rem;    /* Plus petit qu'au départ */
+    padding-bottom: 0.8rem;
+}
+
+/* Quand on scrolle, le logo reprend sa place et diminue */
+header.scrolled .logo-img {
+    height: 60px;           /* Taille réduite */
+    margin-top: 0px;        /* Marges remises à zéro */
+    margin-bottom: 0px;
+}
+
+/* Optionnel : Ajustement de l'ombre pour qu'elle arrive doucement */
+header.scrolled {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08); /* Ombre plus diffuse */
+}
+
+/* ========================================== */
+
+/* Coloration de "IA" dans le logo */
+.logo span {
+    color: var(--accent);
+}
+
+/* Enveloppe <picture> transparente : le style reste porté par l'<img> */
+.logo picture,
+.visual-circle picture,
+.handshake-container picture {
+    display: contents;
+}
+
+/* Liste des liens de navigation */
+.nav-links {
+    display: flex;
+    gap: clamp(0.95rem, 1.9vw, 2.25rem);  /* Espacement fluide sans retour à la ligne */
+    list-style: none;                     /* Supprime les puces */
+    align-items: center;
+}
+
+/* Liens de navigation */
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: color 0.3s;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+/* Ligne animée sous les liens */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;                      /* Commence à 0 */
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;        /* Animation de la largeur */
+}
+
+/* Au survol, change la couleur et affiche la ligne */
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-links a:hover::after {
+    width: 100%;  /* La ligne s'étend sur toute la largeur */
+}
+
+/* Bouton d'appel à l'action dans la navigation */
+.cta-nav {
+    background: linear-gradient(135deg, var(--accent) 0%, #d4a962 100%);
+    color: #1a2332 !important; /* Texte foncé pour un contraste premium */
+    padding: 0.75rem 2.5rem !important;
+    border-radius: 50px; /* Forme de pilule */
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 15px rgba(201, 160, 95, 0.3);
+    transition-property: transform, box-shadow, background-color;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+}
+
+.cta-nav::after {
+    display: none;
+}
+
+.cta-nav:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(201, 160, 95, 0.6); /* Le halo s'agrandit */
+    background: linear-gradient(135deg, #d4a962 0%, var(--accent) 100%);
+}
+
+/* Sélecteur de langue (bouton unique + menu déroulant) */
+.lang-dropdown {
+    position: relative;
+    margin-inline-start: clamp(0.75rem, 1.5vw, 1.35rem);
+    flex-shrink: 0;
+}
+
+.lang-dropdown.open {
+    z-index: 1002;
+}
+
+.lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 38px;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn:hover,
+.lang-btn[aria-expanded="true"] {
+    border-color: var(--accent);
+    background: rgba(201, 160, 95, 0.12);
+}
+
+.lang-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.lang-code[lang="ar"] {
+    font-family: 'Tajawal', 'Work Sans', sans-serif;
+    font-size: 0.92rem;
+    letter-spacing: 0;
+}
+
+.lang-globe {
+    color: #87611f;  /* Or foncé : contraste ≥ 5.2:1 sur fond clair */
+    flex-shrink: 0;
+}
+
+.lang-chevron {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lang-btn[aria-expanded="true"] .lang-chevron {
+    transform: rotate(180deg);
+}
+
+.lang-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    min-width: 172px;
+    padding: 0.375rem;
+    margin: 0;
+    list-style: none;
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(26, 35, 50, 0.14), 0 2px 6px rgba(26, 35, 50, 0.06);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.18s;
+}
+
+.lang-dropdown.open .lang-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.lang-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.lang-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.925rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-option span[lang="ar"] {
+    font-family: 'Tajawal', 'Work Sans', sans-serif;
+    font-size: 0.98rem;
+}
+
+.lang-option:hover {
+    background: rgba(201, 160, 95, 0.1);
+    color: var(--text-primary);
+}
+
+.lang-option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.lang-option.active {
+    background: rgba(201, 160, 95, 0.16);
+    font-weight: 600;
+}
+
+.lang-check {
+    color: #87611f;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lang-btn,
+    .lang-chevron,
+    .lang-menu,
+    .lang-option {
+        transition: none;
+    }
+}
+
+/* Icônes SVG au trait (sprite /images/icons.svg, Phosphor Regular) */
+.icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+/* Bouton du menu mobile (hamburger) : zone tactile 44 × 44 px,
+   icône de 24 px centrée ; la marge négative garde l'icône à sa place */
+.mobile-menu-btn {
+    display: none;  /* Caché par défaut, visible sur mobile */
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline-end: -10px;
+    padding: 10px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    z-index: 1001;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: 4px;
+}
+
+/* Icône liste par défaut, croix quand le menu est ouvert */
+.mobile-menu-btn .icon-close,
+.mobile-menu-btn[aria-expanded="true"] .icon-menu {
+    display: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .icon-close {
+    display: inline-block;
+}
+
+
+/* ==========================================
+   5. SECTION HERO (BANNIÈRE PRINCIPALE)
+   ==========================================
+   Première section visible avec titre et CTA.
+   ========================================== */
+
+.hero {
+    /* Pleine largeur, comme .cta-section : le fond et le réseau de particules vont d'un bord à l'autre */
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    min-height: 100vh;  /* Prend au minimum toute la hauteur de l'écran */
+    display: flex;
+    align-items: center;
+    padding: max(8rem, 15vh) 5% var(--space-2xl);  /* Padding adaptatif */
+    background: linear-gradient(135deg, var(--background) 0%, #f0f4f8 100%);  /* Dégradé de fond */
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+}
+
+
+/* Contenu du hero (grille responsive) */
+.hero-content {
+    max-width: var(--container-2xl);
+    margin: 0 auto;
+    display: grid;
+    /* Grille adaptative : colonnes de minimum 400px, maximum 1 fraction */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    position: relative;
+    z-index: 1;  /* Au-dessus de l'élément ::before */
+    width: 100%;
+}
+
+/* Phrase d'accroche courte */
+.hero-tagline {
+    font-size: 1rem;
+    color: var(--accent);
+    text-transform: uppercase;  /* Texte en majuscules */
+    letter-spacing: 0.15em;     /* Espacement des lettres */
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+/* Paragraphe dans le hero */
+.hero p {
+    font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+/* Container des boutons dans le hero */
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;  /* Les boutons passent à la ligne si nécessaire */
+}
+
+
+/* ==========================================
+   6. BOUTONS
+   ==========================================
+   Styles des boutons d'action.
+   ========================================== */
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 2px;
+    font-weight: 500;
+    transition-property: background-color, color, transform, box-shadow;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de cercle au survol */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Bouton principal (accent) */
+.btn-primary {
+    background: var(--accent);
+    color: #1a2332;   /* texte foncé sur l'or : lisible (contraste ≥ 7:1) */
+}
+
+.btn-primary:hover {
+    background: var(--primary);
+    color: #ffffff;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Bouton secondaire (transparent avec bordure) */
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--accent);
+}
+
+.btn-secondary:hover {
+    background: var(--text-primary);
+    color: var(--background);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================
+   7. ÉLÉMENT VISUEL DU HERO (CERCLE ANIMÉ)
+   ==========================================
+   Cercle décoratif avec image ou emoji.
+   ========================================== */
+
+.visual-circle {
+    width: min(400px, 80vw);   /* Largeur responsive */
+    height: min(400px, 80vw);  /* Hauteur responsive */
+    border-radius: 50%;        /* Cercle parfait */
+    background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 20px 60px rgba(201, 160, 95, 0.3);
+    animation: pulse 4s ease-in-out infinite;  /* Animation de pulsation */
+    margin: 0 auto;
+    padding: 3rem;
+    overflow: hidden;
+    position: relative;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Élément décoratif rotatif à l'intérieur du cercle */
+.visual-circle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+/* Animation de rotation */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Image à l'intérieur du cercle */
+.visual-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+/* Animation de pulsation */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+
+/* ==========================================
+   8. SECTIONS DE CONTENU
+   ==========================================
+   Styles communs à toutes les sections.
+   ========================================== */
+
+section {
+    padding: var(--space-2xl) 5%;
+    max-width: var(--container-2xl);
+    margin: 0 auto;
+}
+
+/* En-tête des sections */
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+}
+
+/* Label des sections (petit texte au-dessus du titre) */
+.section-label {
+    font-size: 0.9rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   9. GRILLE DES SERVICES
+   ==========================================
+   Cartes présentant les services.
+   ========================================== */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);  /* 2 colonnes égales */
+    gap: 2.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Carte de service */
+.service-card {
+    background: var(--surface);
+    padding: 2.5rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    transition-property: transform, box-shadow, border-color;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de dégradé au survol */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.service-card:hover::before {
+    opacity: 0.05;
+}
+
+/* Effet au survol de la carte */
+.service-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    border-color: var(--accent);
+}
+
+/* Contenu de la carte au-dessus du ::before */
+.service-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Illustration du service (3:2, AVIF/WebP responsive), arrondie dans la marge intérieure */
+.service-icon {
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.service-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Titre de la carte */
+.service-card h3 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover h3 {
+    color: var(--accent);
+}
+
+/* Texte de la carte */
+.service-card p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover p {
+    color: var(--text-primary);
+}
+
+
+/* ==========================================
+   10. SECTION APPROCHE
+   ==========================================
+   Section avec fond coloré et étapes numérotées.
+   ========================================== */
+
+.approach {
+    background: var(--surface);
+    border-radius: 4px;
+    padding: var(--space-2xl) 5%;
+    transition: background-color 0.3s ease;
+}
+
+.approach-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Texte descriptif de l'approche */
+.approach-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.approach-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* Grille des étapes */
+.approach-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Carte d'étape */
+.step {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--background);
+    border-radius: 4px;
+    border-left: 3px solid var(--accent);
+    transition-property: transform, box-shadow, border-left-width, border-right-width;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de fond au survol */
+.step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--accent-light) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.step:hover::before {
+    opacity: 0.1;
+}
+
+/* Effet au survol de l'étape */
+.step:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    border-left-width: 4px;
+}
+
+/* Contenu au-dessus du ::before */
+.step > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Numéro de l'étape */
+.step-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.step:hover .step-number {
+    transform: scale(1.1);
+}
+
+/* Contenu de l'étape */
+.step-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.step:hover .step-content h3 {
+    color: var(--accent);
+}
+
+.step-content p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+
+
+/* ==========================================
+   11. GRILLE DES AVANTAGES
+   ==========================================
+   Présentation des bénéfices clients.
+   ========================================== */
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+}
+
+/* Élément d'avantage */
+.benefit-item {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 8px;
+    transition-property: transform, background-color, box-shadow;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+    cursor: pointer;
+}
+
+.benefit-item:hover {
+    transform: translateY(-10px);
+    background: var(--surface);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* Icône de l'avantage (cercle coloré) */
+.benefit-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+.benefit-item:hover .benefit-icon {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 10px 30px rgba(201, 160, 95, 0.4);
+}
+
+/* Titre de l'avantage */
+.benefit-item h3 {
+    margin-bottom: 1rem;
+    transition: color 0.3s ease;
+}
+
+.benefit-item:hover h3 {
+    color: var(--accent);
+}
+
+/* Description de l'avantage */
+.benefit-item p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   12. SECTION CAS D'USAGE
+   ==========================================
+   Section avec fond sombre et cas d'usage.
+   ========================================== */
+
+.cas-usage-section {
+    background: var(--primary);
+    color: white;
+    padding: var(--space-2xl) 0;
+    margin: var(--space-2xl) 0;
+    width: 100%;
+    max-width: none;
+    transition: background-color 0.3s ease;
+}
+
+/* Couleurs spécifiques pour cette section */
+.cas-usage-section h2 {
+    color: white; /* Le grand titre reste blanc pour la lisibilité sur fond sombre */
+}
+
+.cas-usage-section .section-label {
+    color: var(--accent); /* Le petit label "Cas d'usage concrets" devient OR */
+}
+
+.cas-usage-section .subtitle {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.cas-usage-section .section-header {
+    padding: 0 5%;
+    max-width: var(--container-2xl);
+    margin: 0 auto var(--space-2xl);
+}
+
+/* Grille des cas d'usage : liste empilée (une colonne à 390 px, sans JS ou sous 969 px) */
+.use-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 2rem;
+    max-width: var(--container-2xl);
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* Carte de cas d'usage : à plat ; au survol (liste empilée), seuls le fond, la bordure et le titre changent */
+.use-case {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+    cursor: default;
+}
+
+.use-cases-grid:not(.is-tabs) .use-case:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent);
+}
+
+.use-case:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Titre du cas d'usage */
+.use-case h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: white;
+    margin-bottom: 1rem;
+    transition: color 0.3s ease;
+}
+
+.use-cases-grid:not(.is-tabs) .use-case:hover h3 {
+    color: var(--accent);
+}
+
+/* Illustration 3:2 arrondie, entre le titre et le flux */
+.use-case-media {
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.use-case-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Flux d'étapes : déclencheur, actions, résultat. Points reliés par un trait or fin.
+   Propriétés logiques uniquement : en arabe, points et trait passent à droite. */
+.use-case-flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.use-case-flow li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Point d'étape : cercle de 9 px centré sur la première ligne du texte */
+.use-case-flow li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.75em - 4.5px);
+    width: 9px;
+    height: 9px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+}
+
+/* Trait de liaison : du bas du point jusqu'au point de l'étape suivante (gap compris) */
+.use-case-flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 4px;
+    top: calc(0.75em + 4.5px);
+    bottom: calc(4.5px - 0.75em - 0.75rem);
+    width: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+}
+
+/* Étape résultat : or clair, point plein */
+.use-case-flow .use-case-flow__result {
+    color: var(--color-gold-light, #e8d4b0);
+    font-weight: 500;
+}
+
+.use-case-flow .use-case-flow__result::before {
+    background: var(--accent);
+}
+
+/* Vitrine à onglets (≥ 969 px, js/use-cases.js) : liste à gauche (à droite en arabe), un panneau à côté.
+   Sans JS, la liste d'onglets garde son attribut hidden. */
+@media (min-width: 969px) {
+    .use-cases-grid.is-tabs {
+        grid-template-columns: minmax(260px, 30%) 1fr;
+        align-items: start;
+    }
+
+    .use-cases-grid.is-tabs .use-cases-tabs {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .use-cases-grid.is-tabs .use-case {
+        grid-column: 2;
+        grid-row: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "title title" "media flow";
+        column-gap: 2rem;
+        align-items: start;
+    }
+
+    .use-cases-grid.is-tabs .use-case[hidden] {
+        display: none;
+    }
+
+    .use-cases-grid.is-tabs .use-case h3 {
+        grid-area: title;
+        font-size: 1.8rem;
+    }
+
+    .use-cases-grid.is-tabs .use-case-media {
+        grid-area: media;
+        margin: 0;
+    }
+
+    .use-cases-grid.is-tabs .use-case-flow {
+        grid-area: flow;
+    }
+}
+
+.use-cases-tab {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    text-align: start;
+    color: rgba(255, 255, 255, 0.8);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.use-cases-tab:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.use-cases-tab[aria-selected="true"] {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent);
+    color: white;
+}
+
+.use-cases-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Mouvement réduit : plus aucune transition dans la section */
+@media (prefers-reduced-motion: reduce) {
+    .use-case,
+    .use-case h3,
+    .use-cases-tab {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   13. SECTION APPEL À L'ACTION (CTA)
+   ==========================================
+   Section colorée avec message final.
+   ========================================== */
+
+.cta-section {
+    position: relative; /* Important pour le positionnement absolu du canvas */
+    /* Ardoise -> bleu nuit dans les deux modes (WORK-21) : le dégradé or rendait la phrase illisible */
+    background: linear-gradient(135deg, #2d3748, #1a2332);
+    padding: 5rem 5%;
+    text-align: center;
+    color: white;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    transition: background 0.3s ease;
+    overflow: hidden; /* Empêche les points de sortir de la zone */
+}
+
+/* Style du Canvas */
+#networkCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Derrière le texte */
+    pointer-events: none; /* Laisse passer les clics vers le fond si besoin */
+    max-width: 100vw; /* Empêche le dépassement */
+    overflow: hidden;
+}
+
+/* Wrapper pour que le texte soit au-dessus */
+.cta-content-wrapper {
+    position: relative;
+    z-index: 2; /* Devant le canvas */
+}
+
+.cta-section h2 {
+    color: white;
+}
+
+.cta-section p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Container des boutons CTA */
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Bouton clair pour la section CTA */
+.btn-light {
+    background: white;
+    color: var(--primary);
+}
+
+.btn-light:hover {
+    background: var(--accent-light);
+}
+
+/* Bouton avec bordure claire */
+.btn-outline-light {
+    background: transparent;
+    color: white;
+    border-color: white;
+}
+
+.btn-outline-light:hover {
+    background: white;
+    color: var(--primary);
+}
+
+
+/* ==========================================
+   14. PIED DE PAGE (FOOTER)
+   ==========================================
+   Informations de contact et liens.
+   ========================================== */
+
+footer {
+    background: var(--primary);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 4rem 5% 2rem;
+    transition: background-color 0.3s ease;
+}
+
+/* Contenu du footer en grille */
+.footer-content {
+    max-width: var(--container-2xl);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Section "À propos" du footer */
+.footer-about h3 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.footer-about p {
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* Titres des sections du footer */
+.footer-section h4 {
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+/* Liste de liens du footer */
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    /* Zone tactile de 40 px de haut ; les marges négatives la rendent
+       neutre pour la mise en page (même rythme vertical qu'avant) */
+    display: inline-block;
+    padding-block: 0.4rem;
+    margin-block: -0.4rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+}
+
+/* Bas du footer (copyright) */
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    font-size: 0.9rem;
+}
+
+.footer-bottom a {
+    /* Lien dans une phrase : le remplissage vertical agrandit la zone
+       tactile (≥ 24 px) sans changer la hauteur des lignes */
+    padding-block: 0.35rem;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   16. ANIMATIONS AU SCROLL
+   ==========================================
+   Classes pour les animations d'apparition.
+   ========================================== */
+
+/* États par défaut (visibles sans JavaScript) */
+.animate,
+.animate-left,
+.animate-right,
+.animate-scale {
+    opacity: 1;
+    transform: none;
+}
+
+/* Apparition posée par js/animations.js : 16 px vers le haut, identique en RTL */
+.will-animate:is(.animate, .animate-left, .animate-right, .animate-scale) {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+    transition: opacity var(--duration-reveal) var(--ease-out),
+                transform var(--duration-reveal) var(--ease-out);
+    --reveal-index: 0;  /* rang dans le lot, posé en ligne par js/animations.js */
+    transition-delay: calc(var(--reveal-index) * var(--reveal-stagger));
+}
+
+.will-animate:is(.animate, .animate-left, .animate-right, .animate-scale).show {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ==========================================
+   16 bis. PAGE CONTACT (formulaire)
+   ==========================================
+   Formulaire statique envoyé via js/contact-form.js : POST vers le
+   service configuré (FORM_ENDPOINT), repli mailto tant qu'aucun
+   service n'est branché.
+   ========================================== */
+
+.contact-header {
+    padding: 150px 20px 30px;
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.contact-wrapper {
+    max-width: 640px;
+    margin: 0 auto 70px;
+    padding: 0 20px;
+}
+
+.contact-form {
+    display: grid;
+    gap: 18px;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.contact-form input,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 16px;        /* champs confortables au doigt */
+    font: inherit;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.contact-form button[type="submit"] {
+    justify-self: start;
+    border: none;
+}
+
+.contact-form button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Honeypot anti-spam : invisible pour les humains, rempli par les robots */
+.contact-form .hp-field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.form-status {
+    min-height: 1.4em;
+    margin: 0;
+    font-weight: 500;
+}
+
+.form-status.success { color: #4caf50; }
+.form-status.error { color: #e57373; }
+
+/* Après l'envoi : bouton « Choisir mon créneau » (js/booking.js) */
+.form-booking { margin: 0; }
+.form-booking a { display: inline-block; }
+
+.contact-direct {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.contact-direct a {
+    color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    .contact-header {
+        padding-top: 120px;
+    }
+
+    .contact-form button[type="submit"] {
+        justify-self: stretch;
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   17. MEDIA QUERIES (RESPONSIVE)
+   ==========================================
+   Adaptations pour différentes tailles d'écran.
+   ========================================== */
+
+/* Tablettes et petits ordinateurs (largeur max 968px) */
+/* Tablettes paysage / petits écrans bureau : garde toute la barre sur 1 ligne */
+@media (min-width: 969px) and (max-width: 1200px) {
+    nav {
+        padding-inline: 3%;
+    }
+
+    .nav-links {
+        gap: clamp(0.7rem, 1.2vw, 1.25rem);
+    }
+
+    .nav-links a {
+        font-size: 0.88rem;
+    }
+
+    .cta-nav {
+        padding: 0.65rem 1.35rem !important;
+    }
+
+    .lang-dropdown {
+        margin-inline-start: 0.65rem;
+    }
+}
+
+@media (max-width: 968px) {
+    /* Menu mobile */
+    .mobile-menu-btn {
+        display: inline-flex;  /* Affiche le bouton hamburger */
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lang-dropdown {
+        margin-inline-start: 0;
+        /* 0.75rem d'écart visible : les 10 px de marge intérieure
+           du bouton de menu font le reste */
+        margin-inline-end: calc(0.75rem - 10px);
+    }
+
+    .lang-btn {
+        min-height: 44px;
+        padding: 0.45rem 0.8rem;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;  /* Caché hors de l'écran à droite */
+        z-index: 1000;
+        width: min(350px, 80vw);
+        height: 100vh;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 6rem 2rem 2rem;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+        transition: right 0.4s, background-color 0.3s ease;
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    /* Menu ouvert */
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links a {
+        font-size: 1.1rem;
+        width: 100%;
+    }
+
+    .cta-nav {
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    /* Fond sombre derrière le menu */
+    .nav-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        z-index: 999;
+    }
+
+    .nav-backdrop.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    /* Hero en colonne sur mobile */
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-visual {
+        order: -1;  /* Place le visuel en haut */
+    }
+
+    .hero p {
+        margin: 0 auto 2.5rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+/* Smartphones et petites tablettes (largeur max 768px) */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;  /* Une seule colonne */
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .approach-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Petits smartphones (largeur max 640px) */
+@media (max-width: 640px) {
+    .hero {
+        padding: max(7rem, 12vh) 5% var(--space-xl);
+    }
+
+    /* Boutons en colonne sur très petit écran */
+    .cta-buttons,
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Hero mobile (≤ 768px) : titre, texte et bouton principal dans le premier
+   écran, mascotte réduite placée après les boutons. Alignement au début de
+   ligne (propriétés logiques : à droite en arabe sans règle RTL dédiée).
+   Placé après le bloc 640px pour l'emporter dans la cascade. */
+@media (max-width: 768px) {
+    .hero-content {
+        text-align: start;
+    }
+
+    .hero-visual {
+        order: 1;  /* Mascotte après les boutons */
+    }
+
+    .hero p {
+        margin-inline: 0;
+    }
+
+    .hero-buttons {
+        justify-content: flex-start;
+    }
+
+    .visual-circle {
+        width: 160px;
+        height: 160px;
+        padding: 1rem;
+        margin-inline: 0;
+    }
+}
+
+/* ==========================================
+   BOUTON CTA PRINCIPAL - STYLE DEMANDÉ
+   ==========================================
+   Styles de base pour les boutons
+   ========================================== */
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 2px;
+    font-weight: 500;
+    transition-property: background-color, color, transform, box-shadow;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* La 2e définition de .btn (ci-dessus) remettait la bordure à
+   « transparent » : on rend au bouton secondaire son contour or. */
+.btn.btn-secondary {
+    border-color: var(--accent);
+}
+
+/* Style "light" utilisé par le bouton */
+.btn-light {
+    background: white;
+    color: var(--primary);
+}
+
+.btn-light:hover {
+    background: var(--accent-light);
+}
+
+[data-theme="dark"] .btn-light {
+    background: var(--accent);
+    color: #1a2332;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .btn-light:hover {
+    background: var(--accent-light);
+    color: #1a2332;
+}
+
+/* Style spécifique CTA Primary (bouton "Prêt") */
+.cta-primary {
+    font-size: 1.2rem !important;
+    padding: 1.5rem 3.5rem !important;
+    background: linear-gradient(135deg, var(--accent) 0%, #d4a962 100%) !important;
+    color: #1a2332 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 8px 25px rgba(201, 160, 95, 0.4),
+                0 0 40px rgba(201, 160, 95, 0.3);
+    animation: pulseGlow 2s ease-in-out infinite;
+    position: relative;
+    transform: translateY(0);
+    transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+    border: 2px solid var(--accent) !important;
+}
+
+[data-theme="dark"] .cta-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, #e8d4b0 100%) !important;
+    box-shadow: 0 8px 30px rgba(201, 160, 95, 0.5),
+                0 0 50px rgba(201, 160, 95, 0.4);
+    border: 2px solid #e8d4b0 !important;
+}
+
+.cta-primary::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 70%
+    );
+    animation: shimmer 3s infinite;
+}
+
+.cta-primary:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(201, 160, 95, 0.6),
+                0 0 60px rgba(201, 160, 95, 0.5);
+}
+
+[data-theme="dark"] .cta-primary:hover {
+    box-shadow: 0 12px 40px rgba(201, 160, 95, 0.7),
+                0 0 70px rgba(201, 160, 95, 0.6);
+}
+
+/* Animations Keyframes */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 8px 25px rgba(201, 160, 95, 0.4),
+                    0 0 40px rgba(201, 160, 95, 0.3);
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(201, 160, 95, 0.6),
+                    0 0 60px rgba(201, 160, 95, 0.5);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+/* ==========================================
+   SECTION FAQ (Foire Aux Questions)
+   ==========================================
+   Styles pour la section des questions fréquentes
+   avec accordéon interactif
+   ========================================== */
+
+.faq-section {
+    padding: var(--space-2xl) var(--space-lg);
+    background: var(--background);
+    position: relative;
+}
+
+.faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: var(--space-xl);
+}
+
+/* Item de FAQ */
+.faq-item {
+    margin-bottom: 1.5rem;
+    border: 2px solid rgba(201, 160, 95, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+    overflow: hidden;
+}
+
+.faq-item:hover {
+    border-color: rgba(201, 160, 95, 0.4);
+    box-shadow: 0 4px 20px rgba(201, 160, 95, 0.1);
+}
+
+/* Question (bouton) */
+.faq-question {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    background: transparent;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: inherit;
+    line-height: 1.4;   /* intitulé de question : plus serré que le texte courant */
+    text-align: start;
+    transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.faq-question:hover {
+    background: rgba(201, 160, 95, 0.05);
+}
+
+/* Texte des questions */
+.faq-question-text {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    flex: 1;
+    padding-right: 1rem;
+    text-wrap: pretty;   /* évite un « ? » seul en fin de question */
+}
+
+/* Icône + / - */
+.faq-icon {
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--accent);
+    transition: transform 0.3s ease, color 0.3s ease;
+    min-width: 30px;
+    text-align: center;
+}
+
+.faq-question[aria-expanded="true"] .faq-icon {
+    transform: rotate(45deg);
+    color: var(--primary);
+}
+
+/* Réponse */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.faq-answer.active {
+    max-height: 2000px;
+    padding: 0 2rem 1.5rem 2rem;
+}
+
+.faq-answer p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .faq-question {
+        padding: 1.2rem 1.5rem;
+    }
+    
+    .faq-question-text {
+        font-size: 1rem;
+    }
+    
+    .faq-icon {
+        font-size: 1.5rem;
+    }
+    
+    .faq-answer.active {
+        padding: 0 1.5rem 1.2rem 1.5rem;
+    }
+}
+
+/* ==========================================
+   CTA PUNCHLINE - « FILET » (WORK-21, maquette M3)
+   ==========================================
+   Un seul <h2>, quatre lignes : intro, question,
+   « C'est : » posé entre deux filets, réponse en or clair.
+   Le fond du CTA est sombre dans les deux modes :
+   les couleurs ci-dessous valent donc pour clair et sombre.
+   ========================================== */
+
+.cta-section .cta-punchline {
+    max-width: 46rem;
+    margin: 0 auto var(--space-xl);
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 0;
+    line-height: 1.15;
+    color: #fafbfc;
+}
+
+.cta-punchline > span {
+    display: block;
+}
+
+.cta-punchline .cta-intro,
+.cta-punchline .cta-transition {
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: #a8b3c1;
+}
+
+.cta-punchline .cta-intro {
+    margin-bottom: 0.5rem;
+}
+
+.cta-punchline .cta-question {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    line-height: 1.25;
+    color: #e4e6eb;
+    max-width: 28ch;
+    margin-inline: auto;
+    text-wrap: balance;
+}
+
+.cta-punchline .cta-transition {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: clamp(1.25rem, 3vw, 1.75rem) auto;
+}
+
+.cta-punchline .cta-transition::before,
+.cta-punchline .cta-transition::after {
+    content: "";
+    width: clamp(2.5rem, 8vw, 5rem);
+    height: 1px;
+    background: #5a6c7d;
+}
+
+.cta-punchline .cta-answer {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #e8d4b0;
+    max-width: 22ch;
+    margin-inline: auto;
+    text-wrap: balance;
+}
+
+/* Arabe : Tajawal partout, jamais d'italique ni d'approche resserrée */
+html[dir="rtl"] .cta-punchline,
+html[dir="rtl"] .cta-punchline > span {
+    font-family: 'Tajawal', 'Work Sans', sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] .cta-punchline .cta-intro,
+html[dir="rtl"] .cta-punchline .cta-transition {
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+html[dir="rtl"] .cta-punchline .cta-question,
+html[dir="rtl"] .cta-punchline .cta-answer {
+    line-height: 1.6;
+}
+
+/* ==========================================
+   GESTION DES CANVAS (HERO & CONTACT)
+   ========================================== */
+
+/* Style générique pour tous les canvas de particules */
+.particle-network-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Derrière le contenu */
+    pointer-events: none; /* Laisse passer les clics */
+}
+
+/* On s'assure que les sections parentes sont en position relative */
+.hero, .cta-section {
+    position: relative;
+    /* Important : le fond doit laisser voir le canvas si besoin, 
+       mais ici le canvas est PAR-DESSUS le background-color mais DESSOUS le texte */
+}
+
+/* Le contenu doit passer devant le canvas */
+.hero-content, 
+.cta-content-wrapper {
+    position: relative;
+    z-index: 2; /* Devant le canvas */
+}
+
+/* ==========================================
+   VARIABLES COULEURS PARTICULES (MODE CLAIR)
+   ========================================== */
+
+/* 1. Section HERO en mode clair :
+   Fond clair -> Particules Bleu Foncé (Ta couleur primaire) */
+.hero {
+    --particle-rgb: 192, 192, 192; /* C'est le code RGB de #1a2332 */
+}
+
+/* 2. Section CONTACT en mode clair :
+   Fond coloré -> Particules Blanches */
+.cta-section {
+    --particle-rgb: 255, 255, 255;
+}
+
+/* Utilitaire pour colorer les suffixes IA */
+.highlight-ia {
+    color: var(--accent);
+}
+
+
+/* ==========================================
+   CARROUSEL DES DERNIERS ARTICLES (ACCUEIL)
+   ==========================================
+   Bandeau défilant des 5 derniers articles du
+   blog sur la page d'accueil. Le contenu entre
+   les marqueurs HOME_ARTICLES_START/END est
+   régénéré par le pipeline de publication
+   (.automation/update_home_articles.py) et
+   resynchronisé côté client par
+   js/home-articles.js.
+   ========================================== */
+
+.articles-carousel {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 auto 40px;
+}
+
+/* Piste défilante : scroll horizontal natif avec accroche par carte */
+.carousel-track {
+    display: flex;
+    gap: 26px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 12px 6px 26px;
+    scrollbar-width: none;              /* Masque la barre (Firefox) */
+    -webkit-overflow-scrolling: touch;  /* Inertie tactile (iOS) */
+    /* Fondu élégant sur les bords de la piste */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;                      /* Masque la barre (Chrome/Safari) */
+}
+
+/* Carte d'article du carrousel */
+.carousel-card {
+    flex: 0 0 320px;
+    scroll-snap-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carousel-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 35px rgba(201, 160, 95, 0.18);
+}
+
+.carousel-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+}
+
+.carousel-card .blog-card-content {
+    padding: 22px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.carousel-card .blog-card-date {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.carousel-card h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0 0 18px;
+    color: var(--text-primary);
+}
+
+.carousel-card .blog-card-link {
+    display: inline-block;
+    margin-top: auto;
+    padding: 10px 20px;
+    background: rgba(201, 160, 95, 0.1);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.carousel-card .blog-card-link:hover {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+/* Flèches de navigation (cercles dorés) */
+.carousel-arrow {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.carousel-arrow:hover {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+/* Positionnement logique : s'inverse automatiquement en RTL */
+.carousel-prev { inset-inline-start: -16px; }
+.carousel-next { inset-inline-end: -16px; }
+
+/* En arabe (RTL), les chevrons pointent dans l'autre sens */
+[dir="rtl"] .carousel-arrow svg {
+    transform: scaleX(-1);
+}
+
+/* Points de pagination */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    /* Zones tactiles de 24 px : le point visible est inséré de 7,5 px.
+       Marges négatives : le point reste à 4 px du carrousel et la suite
+       de la page ne bouge pas. */
+    margin-top: -3.5px;
+    margin-bottom: -7.5px;
+}
+
+/* Zone tactile de 24 × 24 px ; le point visible (9 px, actif 26 px)
+   est dessiné par ::before. Les zones voisines se recouvrent de 5 px
+   (marges de -2,5 px) pour garder l'écart visible d'origine de 10 px
+   entre les points. */
+.carousel-dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    margin-inline: -2.5px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: width 0.3s ease;
+}
+
+.carousel-dot::before {
+    content: "";
+    position: absolute;
+    inset: 7.5px;
+    border-radius: 5px;
+    background: var(--border);
+    transition: background-color 0.3s ease;
+}
+
+.carousel-dot:hover::before {
+    background: var(--accent-light);
+}
+
+.carousel-dot:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: 4px;
+}
+
+.carousel-dot.active {
+    width: 41px;
+}
+
+.carousel-dot.active::before {
+    background: var(--accent);
+}
+
+/* Lien « Voir tous nos articles » sous le carrousel (bouton secondaire) */
+.blog-preview-more {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Adaptations mobiles : cartes presque pleine largeur, flèches masquées
+   (le défilement tactile + les points suffisent) */
+@media (max-width: 768px) {
+    .carousel-card {
+        flex-basis: min(300px, 82vw);
+    }
+    .carousel-arrow {
+        display: none;
+    }
+}
+
+/* Respect de la préférence de réduction des animations :
+   pas de défilement fluide (l'auto-défilement est aussi
+   désactivé dans js/home-articles.js) */
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+        scroll-behavior: auto;
+    }
+    .carousel-card,
+    .carousel-card:hover {
+        transition: none;
+        transform: none;
+    }
+    .carousel-dot,
+    .carousel-dot::before {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   SECTION « POUR QUI ? » (ACCUEIL FR)
+   ==========================================
+   Deux cartes qui mènent aux pages dédiées :
+   /remise-en-ordre/ (PME) et /artisans/ (BTP).
+   ========================================== */
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.audience-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.audience-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 36px rgba(15, 20, 25, 0.12);
+}
+
+.audience-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.audience-card h3 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.audience-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.audience-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-weight: 600;
+    color: #87611f;      /* or foncé : lisible sur fond clair */
+}
+
+[data-theme="dark"] .audience-link {
+    color: var(--accent);
+}
+
+.audience-link svg {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.audience-card:hover .audience-link svg {
+    transform: translateX(4px);
+}
+
+.audience-note {
+    margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .audience-card:hover {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 968px) {
+    .audience-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 640px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .audience-card,
+    .audience-link svg {
+        transition: none;
+    }
+}
