@@ -1,0 +1,67 @@
+name: Aperçu
+
+# Publie chaque PR sur Cloudflare Pages (https://pr-<numéro>.zamania-apercu.pages.dev)
+# pour que Nicolas valide sur le vrai site, et non sur des captures.
+# Jeton limité à « Pages Write » (secret CLOUDFLARE_PAGES_API_TOKEN).
+# Les PR venant d'un fork ne reçoivent pas les secrets : pas d'aperçu pour elles.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: apercu-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  apercu:
+    name: Aperçu Cloudflare Pages
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Checkout
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        uses: actions/checkout@v4
+
+      - name: Préparer les fichiers publiés
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.automation' \
+            --exclude='.claude' --exclude='*.md' --exclude='CNAME' ./ "$RUNNER_TEMP/site/"
+          # L'aperçu ne doit jamais être indexé par les moteurs de recherche.
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > "$RUNNER_TEMP/site/_headers"
+
+      - name: Déployer sur Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/site" \
+            --project-name=zamania-apercu --branch="pr-$PR" \
+            --commit-hash="${{ github.event.pull_request.head.sha }}" --commit-dirty=true
+
+      - name: Mettre le lien dans la PR
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request.number;
+            const sha = context.payload.pull_request.head.sha.slice(0, 7);
+            const url = `https://pr-${pr}.zamania-apercu.pages.dev`;
+            const marque = '<!-- apercu-cloudflare -->';
+            const body = `${marque}\n**Aperçu du site pour cette PR** (commit \`${sha}\`) :\n\n` +
+              `- Accueil FR : ${url}/\n- Accueil EN : ${url}/en/\n- Accueil AR : ${url}/ar/\n\n` +
+              `_Mis à jour à chaque nouveau commit. Non indexé par les moteurs de recherche._`;
+            const { owner, repo } = context.repo;
+            const commentaires = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr });
+            const ancien = commentaires.find(c => c.body && c.body.startsWith(marque));
+            if (ancien) await github.rest.issues.updateComment({ owner, repo, comment_id: ancien.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: pr, body });
