@@ -1,0 +1,13 @@
+/* ===== M1 « Deux niveaux » : intro et « C'est : » en petit, question et réponse en grand, à égalité ===== */
+#contact .cta-punchline .cta-intro,
+#contact .cta-punchline .cta-transition { font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem; font-weight: 500; letter-spacing: 0.04em; line-height: 1.5; color: #a8b3c1; }
+#contact .cta-punchline .cta-question,
+#contact .cta-punchline .cta-answer { font-family: 'Cormorant Garamond', Georgia, serif; font-style: normal;
+  font-weight: 300; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; letter-spacing: -0.01em;
+  color: #fafbfc; max-width: 24ch; }
+#contact .cta-punchline .cta-intro { margin-bottom: 0.5rem; }
+#contact .cta-punchline .cta-question { margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
+#contact .cta-punchline .cta-transition { margin-bottom: 0.5rem; }
+html[dir="rtl"] #contact .cta-punchline .cta-intro,
+html[dir="rtl"] #contact .cta-punchline .cta-transition { font-size: 1.05rem; }

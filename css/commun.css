@@ -1,0 +1,22 @@
+/* ===== Commun aux 3 maquettes (WORK-21) ===== */
+/* Hero en pleine largeur, comme .cta-section : le fond et le canvas de particules vont d'un bord à l'autre */
+.hero { max-width: none; width: 100%; margin: 0; }
+
+/* Fond du CTA : celui du mode sombre, dans les deux modes (bleu ardoise -> bleu nuit, sans or).
+   Le dégradé or -> bleu nuit actuel du mode clair ne permet aucun contraste de 4,5:1 sur toute la phrase. */
+#contact.cta-section { background: linear-gradient(135deg, #2d3748, #1a2332); }
+
+/* Un seul <h2>, quatre lignes */
+#contact .cta-punchline { display: block; max-width: 46rem; margin: 0 auto var(--space-xl); padding: 0;
+  text-align: center; font-weight: 300; letter-spacing: 0; line-height: 1.15; color: #fafbfc; }
+#contact .cta-punchline > span { display: block; margin: 0; max-width: none; text-transform: none; }
+#contact .cta-punchline .cta-question,
+#contact .cta-punchline .cta-answer { margin-inline: auto; text-wrap: balance; }
+
+/* Arabe : Tajawal partout, jamais d'italique ni d'approche resserrée */
+html[dir="rtl"] #contact .cta-punchline,
+html[dir="rtl"] #contact .cta-punchline > span { font-family: 'Tajawal', 'Work Sans', sans-serif; font-style: normal; letter-spacing: 0; }
+html[dir="rtl"] #contact .cta-punchline .cta-intro,
+html[dir="rtl"] #contact .cta-punchline .cta-transition { line-height: 1.8; }
+html[dir="rtl"] #contact .cta-punchline .cta-question,
+html[dir="rtl"] #contact .cta-punchline .cta-answer { line-height: 1.6; }

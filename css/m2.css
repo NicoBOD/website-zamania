@@ -1,0 +1,13 @@
+/* ===== M2 « Question estompée » : question en italique brume, « C'est : » en petites capitales or, réponse en grand ===== */
+#contact .cta-punchline .cta-intro { font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem; font-weight: 400; line-height: 1.5; color: #a8b3c1; margin-bottom: 0.75rem; }
+#contact .cta-punchline .cta-question { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+  font-weight: 400; font-size: clamp(1.4rem, 3vw, 1.95rem); line-height: 1.3; color: #a8b3c1; max-width: 30ch;
+  margin-bottom: 1.5rem; }
+#contact .cta-punchline .cta-transition { font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.5;
+  color: #c9a05f; margin-bottom: 0.75rem; }
+#contact .cta-punchline .cta-answer { font-family: 'Cormorant Garamond', Georgia, serif; font-style: normal;
+  font-weight: 300; font-size: clamp(2.1rem, 4.4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em;
+  color: #fafbfc; max-width: 22ch; }
+html[dir="rtl"] #contact .cta-punchline .cta-transition { font-size: 1rem; font-weight: 700; }

@@ -1,0 +1,16 @@
+/* ===== M3 « Filet » : la question au-dessus, « C'est : » posé sur un filet, la réponse en grand en or clair ===== */
+#contact .cta-punchline .cta-intro,
+#contact .cta-punchline .cta-transition { font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem; font-weight: 500; letter-spacing: 0.04em; line-height: 1.5; color: #a8b3c1; }
+#contact .cta-punchline .cta-intro { margin-bottom: 0.5rem; }
+#contact .cta-punchline .cta-question { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+  font-weight: 400; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.25; color: #e4e6eb; max-width: 28ch; }
+#contact .cta-punchline .cta-transition { display: flex; align-items: center; justify-content: center; gap: 1rem;
+  margin: clamp(1.25rem, 3vw, 1.75rem) auto; }
+#contact .cta-punchline .cta-transition::before,
+#contact .cta-punchline .cta-transition::after { content: ""; width: clamp(2.5rem, 8vw, 5rem); height: 1px; background: #5a6c7d; }
+#contact .cta-punchline .cta-answer { font-family: 'Cormorant Garamond', Georgia, serif; font-style: normal;
+  font-weight: 300; font-size: clamp(2.1rem, 4.4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em;
+  color: #e8d4b0; max-width: 22ch; }
+html[dir="rtl"] #contact .cta-punchline .cta-intro,
+html[dir="rtl"] #contact .cta-punchline .cta-transition { font-size: 1.05rem; }
