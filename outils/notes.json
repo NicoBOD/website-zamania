@@ -1,0 +1,56 @@
+{
+ "M1": {
+  "nom": "La pièce posée",
+  "notes": [
+   "Placement : entre les 2 paragraphes et les 4 étapes, carte centrée (38 rem). Poignée de main inchangée sous le sous-titre.",
+   "Rendu : la carte « À valider » de /automatisation/ (ombre « Pièce posée »). Le message du client part du côté de début, la réponse préparée du côté de fin.",
+   "États 4 et 5 : une ligne cochée (coche dessinée en CSS, aucune icône ajoutée). Un seul accent or : « Valider et envoyer »."
+  ],
+  "notes390": [
+   "Une colonne, pleine largeur du conteneur. Texte courant 16 px, métas 12,8 px.",
+   "Arabe : miroir par propriétés logiques, police Tajawal sur la démo."
+  ],
+  "animation": [
+   "Chaque état monte de 24 px en apparaissant (500 ms, courbe --ease-out). La hauteur de la carte est réservée : rien ne saute.",
+   "2,5 s par état, 4 s sur l'état final, boucle de 14 s. Au passage 3 → 4, « Valider et envoyer » est pressé (scale 0,97)."
+  ]
+ },
+ "M2": {
+  "nom": "Deux colonnes, le fil",
+  "notes": [
+   "Placement : à partir de 969 px, les 2 paragraphes à gauche (à droite en arabe) et la démo à côté ; les 4 étapes passent dessous sur toute la largeur.",
+   "Les paragraphes s'alignent sur le début de ligne au lieu d'être centrés. Leurs mots ne changent pas.",
+   "Rendu : un fil chronologique avec un repère par état ; l'état « À valider » a un repère creux."
+  ],
+  "notes390": [
+   "Sous 969 px : une colonne, texte puis démo, comme M1.",
+   "Arabe : le fil passe à droite."
+  ],
+  "animation": [
+   "Le filet se trace vers l'état suivant (400 ms, transform scaleY), puis l'état apparaît (+12 px, 500 ms, 250 ms plus tard).",
+   "Même rythme que M1 : 2,5 s par état, 4 s sur l'état final, boucle de 14 s, appui sur « Valider et envoyer » en 3 → 4."
+  ]
+ },
+ "M3": {
+  "nom": "L'établi",
+  "notes": [
+   "Placement : entre les 2 paragraphes et les 4 étapes, bandeau sur toute la largeur du conteneur (1100 px).",
+   "Rendu : 5 colonnes numérotées 01 à 05, lues comme une frise. Les numéros sont gris : l'or reste au bouton « Valider et envoyer ».",
+   "Une barre d'avancement neutre de 2 px sous le titre remplace le filet d'en-tête."
+  ],
+  "notes390": [
+   "Sous 969 px : liste numérotée, un état par ligne.",
+   "Arabe : numéros et barre d'avancement partent de la droite."
+  ],
+  "animation": [
+   "La barre avance d'un cinquième par état (600 ms, transform scaleX, depuis la droite en arabe) ; la colonne de l'état monte de 24 px.",
+   "Même rythme : 2,5 s par état, 4 s sur l'état final, boucle de 14 s."
+  ]
+ },
+ "cohabitation": [
+  "La poignée de main garde sa place et son animation (handshakeAction, 2 s en boucle) dans les 3 maquettes. La démo ne bouge qu'à chaque changement d'état (toutes les 2,5 s) et seulement quand elle est à l'écran.",
+  "M1 et M3 : les 2 paragraphes séparent les deux (398 px d'écart). Quand la démo démarre (30 % visible), la poignée est encore à l'écran mais la démo n'affiche que l'état 1, immobile ; une fois la démo centrée, la poignée est sortie de l'écran (0 %).",
+  "M2 : la démo remonte à côté du texte, à 96 px sous la poignée. Les deux animations partagent l'écran plus longtemps (poignée visible à 14 % démo centrée) : c'est la variante la moins favorable sur ce point.",
+  "390 px (toutes) : 540 px d'écart, poignée visible à 28-35 % au démarrage, 0 % démo centrée."
+ ]
+}

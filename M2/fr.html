@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-maquette="M2">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>WORK-23 · M2 Deux colonnes, le fil · FR</title>
+    <script src="../commun/tete.js"></script>
+    <link rel="stylesheet" href="../site/css/fonts.css">
+    <link rel="stylesheet" href="../site/css/styles.css">
+    <link rel="stylesheet" href="../site/css/dark-mode.css">
+    <style>
+        /* Conteneur pour centrer */
+        .handshake-container {
+            max-width: 300px; /* Taille contenue */
+            margin: 2rem auto 0;
+            display: block;
+        }
+
+        /* L'image animée */
+        .handshake-anim {
+            display: block;
+            width: 100%;
+            height: auto;
+            /* Animation plus rapide (2s) pour un effet plus réaliste */
+            animation: handshakeAction 2s ease-in-out infinite;
+            transform-origin: bottom center; /* On secoue à partir du bas (poignet) */
+        }
+
+        /* Définition du mouvement */
+        @keyframes handshakeAction {
+            0% { transform: translateY(0) rotate(0deg); }
+            
+            /* 1ère secousse (Rapide et visible) */
+            15% { transform: translateY(-15px) rotate(-2deg); }
+            30% { transform: translateY(0) rotate(0deg); }
+            
+            /* 2ème secousse */
+            45% { transform: translateY(-10px) rotate(-1deg); }
+            60% { transform: translateY(0) rotate(0deg); }
+            
+            /* 3ème secousse (Plus petite) */
+            75% { transform: translateY(-5px); }
+            90% { transform: translateY(0); }
+            
+            /* Pause à la fin */
+            100% { transform: translateY(0); }
+        }
+    </style>
+    <!-- Proposé pour le Build : css/demo.css (= ce fichier) -->
+    <link rel="stylesheet" href="demo.css">
+    <link rel="stylesheet" href="../commun/maquette.css">
+</head>
+<body>
+<header itemscope itemtype="https://schema.org/WPHeader">
+        <nav itemscope itemtype="https://schema.org/SiteNavigationElement" aria-label="Navigation principale">
+            <!-- Logo de l'entreprise (lien vers la page d'accueil) -->
+            <a href="#" class="logo" itemprop="url" aria-label="Retour à l'accueil ZamanIA">
+                <!-- Image du logo avec gestion d'erreur : si l'image ne charge pas, elle sera cachée -->
+                <picture>
+                  <source type="image/avif" srcset="../site/images/logo-82.avif 1x, ../site/images/logo-165.avif 2x">
+                  <source type="image/webp" srcset="../site/images/logo-82.webp 1x, ../site/images/logo-165.webp 2x">
+                  <img src="../site/images/logo.png" alt="Logo ZamanIA" class="logo-img" width="349" height="360" onerror="this.style.display='none';">
+                </picture>
+                <!-- Nom de l'entreprise avec mise en valeur de "IA" -->
+                ZAMAN<span class="highlight-ia">IA</span>
+            </a>
+            
+            <!-- Liste des liens de navigation -->
+            <ul class="nav-links">
+                <!-- Chaque lien pointe vers une section de la page via son ID -->
+                <li><a href="#services" itemprop="url"><span itemprop="name">Services</span></a></li>
+                <li><a href="#approche" itemprop="url"><span itemprop="name">Approche</span></a></li>
+                <li><a href="#avantages" itemprop="url"><span itemprop="name">Avantages</span></a></li>
+                <li><a href="#cas-usage" itemprop="url"><span itemprop="name">Cas d'usage</span></a></li>
+                <li><a href="#" itemprop="url"><span itemprop="name">Blog</span></a></li>
+                <li><a href="#faq" itemprop="url"><span itemprop="name">F.A.Q</span></a></li>
+                
+                <!-- Bouton de bascule entre le mode clair et le mode sombre -->
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+                        <span class="theme-toggle-slider">
+                            <!-- Icône qui change selon le thème actif -->
+                            <span class="theme-toggle-icon"><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="#"></use></svg><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="#"></use></svg></span>
+                        </span>
+                    </button>
+                </li>
+                
+                <!-- Bouton d'appel à l'action (CTA) pour contacter l'entreprise -->
+                <li><a href="#contact" class="cta-nav">Contact</a></li>
+            </ul>
+            <div class="lang-dropdown">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-label="Changer de langue (actuellement : Français)">
+                    <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span class="lang-code">FR</span>
+                    <svg class="lang-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <ul class="lang-menu" aria-label="Langues disponibles">
+                    <li><a href="#" hreflang="fr" class="lang-option active" aria-current="page"><span lang="fr" dir="ltr">Français</span><svg class="lang-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></a></li>
+                    <li><a href="#" hreflang="en" class="lang-option"><span lang="en" dir="ltr">English</span></a></li>
+                    <li><a href="#" hreflang="ar" class="lang-option"><span lang="ar" dir="rtl">العربية</span></a></li>
+                </ul>
+            </div>
+            
+            <!-- Bouton du menu mobile (hamburger) visible uniquement sur petits écrans -->
+            <button class="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false"><svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="#"></use></svg><svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="#"></use></svg></button>
+        </nav>
+    </header>
+
+    <main>
+    <section id="approche" class="approach">
+    <div class="section-header animate">
+        <div class="section-label">Notre Approche</div>
+        <h2>Technologie IA + expertise humaine</h2>
+        <p class="subtitle">Nous combinons l'intelligence artificielle de pointe avec une compréhension profonde de
+            vos enjeux métiers pour créer des solutions qui font vraiment la différence.</p>
+            
+        <div class="handshake-container">
+            <picture>
+              <source type="image/avif" srcset="../site/images/ia-humain-300.avif 1x, ../site/images/ia-humain-600.avif 2x">
+              <source type="image/webp" srcset="../site/images/ia-humain-300.webp 1x, ../site/images/ia-humain-600.webp 2x">
+              <img src="../site/images/ia-humain.png" alt="Poignée de main IA et Humain" class="handshake-anim" width="1024" height="763" loading="lazy" decoding="async">
+            </picture>
+        </div>
+        </div>
+
+    <div class="approach-content">
+        </div>
+
+        <div class="approach-content">
+            <!-- Texte descriptif de l'approche -->
+            <div class="approach-text animate">
+                <p>Chez ZamanIA, nous croyons que la meilleure technologie est celle qui s'adapte à l'humain, pas
+                    l'inverse. Notre méthodologie éprouvée garantit une transformation digitale réussie et durable.</p>
+                <p>Chaque entreprise est unique. C'est pourquoi nous développons des solutions d'intelligence
+                    artificielle sur mesure qui respectent votre culture d'entreprise et s'intègrent naturellement dans
+                    vos processus existants.</p>
+            </div>
+
+        <!-- Démonstration : une demande traitée de bout en bout (exemple fictif) -->
+        <figure class="agent-demo" aria-labelledby="agent-demo-titre" data-step="5">
+            <div class="agent-demo__head">
+                <h3 id="agent-demo-titre" class="agent-demo__title">Une demande, de bout en bout</h3>
+                <span class="agent-demo__tag">Exemple</span>
+            </div>
+            <ol class="agent-demo__steps">
+                <li class="agent-demo__step is-in"><span class="agent-demo__meta">Demande reçue · 9 h 02</span><span class="agent-demo__text">« Bonjour, pourriez-vous me renvoyer la facture de mars ? Je ne la retrouve plus. »</span></li>
+                <li class="agent-demo__step is-work"><span class="agent-demo__meta">Classée · demande de document</span><span class="agent-demo__text">L'agent retrouve la facture F-0312 et prépare la réponse avec la pièce jointe.</span></li>
+                <li class="agent-demo__step is-draft"><span class="agent-demo__meta">À valider</span><span class="agent-demo__text">« Bonjour, voici la facture de mars en pièce jointe. Bonne journée. »</span><span class="agent-demo__actions" aria-hidden="true"><span class="is-go">Valider et envoyer</span><span>Modifier</span></span></li>
+                <li class="agent-demo__step is-done"><span class="agent-demo__meta">Validée d'un clic · 9 h 05</span></li>
+                <li class="agent-demo__step is-done"><span class="agent-demo__meta">Envoyée</span></li>
+            </ol>
+            <div class="agent-demo__foot">
+                <span class="agent-demo__ok">Rien n'est parti sans vous</span>
+                <button type="button" class="agent-demo__toggle" aria-pressed="false" aria-label="Mettre la démonstration en pause" data-label-pause="Mettre la démonstration en pause" data-label-play="Relancer la démonstration" hidden>
+                    <svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-pause"></use></svg>
+                    <svg class="icon icon-play" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-play"></use></svg>
+                </button>
+            </div>
+        </figure>
+
+
+            <!-- Étapes du processus (1 à 4) -->
+            <div class="approach-steps">
+                <!-- Étape 1 -->
+                <div class="step animate-scale">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Analyse & audit</h3>
+                        <p>Compréhension approfondie de vos processus et identification des opportunités d'optimisation.</p>
+                    </div>
+                </div>
+
+                <!-- Étape 2 -->
+                <div class="step animate-scale">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Conception sur mesure</h3>
+                        <p>Développement de solutions personnalisées alignées avec vos objectifs stratégiques.</p>
+                    </div>
+                </div>
+
+                <!-- Étape 3 -->
+                <div class="step animate-scale">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Déploiement & formation</h3>
+                        <p>Intégration fluide et accompagnement de vos équipes pour une adoption réussie.</p>
+                    </div>
+                </div>
+
+                <!-- Étape 4 -->
+                <div class="step animate-scale">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Optimisation continue</h3>
+                        <p>Suivi des performances et ajustements pour maximiser votre retour sur investissement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="avantages">
+        <div class="section-header animate">
+            <div class="section-label">Avantages Clients</div>
+            <h2>Transformation digitale mesurable</h2>
+            <p class="subtitle">Nos clients constatent des résultats concrets dès les premières semaines : gain de
+                temps, réduction des erreurs, et équipes plus épanouies.</p>
+        </div>
+
+        <!-- Grille des avantages -->
+        <div class="benefits-grid">
+            <!-- Avantage 1 : Productivité -->
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+                <h3>Optimisation de productivité</h3>
+                <p>Augmentation moyenne de 40% de la productivité grâce à l'automatisation des tâches répétitives et
+                    chronophages.</p>
+            </div>
+
+            <!-- Avantage 2 : Innovation -->
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
+                <h3>Innovation stratégique</h3>
+                <p>Libérez du temps pour l'innovation. Vos équipes se concentrent sur des missions à haute valeur
+                    ajoutée.</p>
+            </div>
+
+            <!-- Avantage 3 : Conseil -->
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                <h3>Conseil stratégique IA</h3>
+                <p>Accompagnement personnalisé pour définir et atteindre vos objectifs de transformation digitale avec
+                    des KPIs mesurables.</p>
+            </div>
+
+            <!-- Avantage 4 : Intégration -->
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.611 1.611a2.404 2.404 0 0 1-1.704.706 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.404 2.404 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.404 2.404 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg></div>
+                <h3>Intégration transparente</h3>
+                <p>Solutions conçues pour s'intégrer parfaitement à votre écosystème technologique existant sans
+                    perturbation.</p>
+            </div>
+
+            <!-- Avantage 5 : Sécurité -->
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <h3>Sécurité & conformité</h3>
+                <p>Respect des normes RGPD et sécurisation totale de vos données sensibles avec les meilleures pratiques
+                    du secteur.</p>
+            </div>
+
+            <!-- Avantage 6 : ROI -->
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+                <h3>ROI rapide</h3>
+                <p>Retour sur investissement constaté en moyenne sous 6 mois grâce à l'optimisation des coûts
+                    opérationnels.</p>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <nav class="mq-barre" aria-label="Maquettes" data-lang="fr" data-autre="ar"></nav>
+    <script src="../site/js/animations.js" defer></script>
+    <!-- Proposé pour le Build : js/demo.js (= ce fichier) -->
+    <script src="../commun/demo.js" defer></script>
+    <script src="../commun/maquette.js" defer></script>
+</body>
+</html>

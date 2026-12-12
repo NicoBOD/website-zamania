@@ -1,0 +1,106 @@
+
+4 files scanned with regex matching only (.css, .js).
+Rules that need a parsed page (tiny-text, low-contrast and other element rules) did not run on them; findings are an undercount, not a clean bill of health.
+For the full check, scan the running dev server (npx impeccable detect http://localhost:PORT) or a static site's built .html.
+
+mq/M1/fr.html
+  line 166: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 175: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 184: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 193: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 90: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 111: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "Notre Approche" above h2 "Technologie IA + expertise humaine"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Avantages Clients" above h2 "Transformation digitale mesurable"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+mq/M1/ar.html
+  line 73: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 93: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "منهجيتنا" above h2 "تكنولوجيا متطورة + خبرة بشرية"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "مزايا العملاء" above h2 "تحول رقمي قابل للقياس"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+mq/M2/fr.html
+  line 166: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 175: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 184: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 193: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 90: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 111: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "Notre Approche" above h2 "Technologie IA + expertise humaine"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Avantages Clients" above h2 "Transformation digitale mesurable"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+mq/M2/ar.html
+  line 73: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 93: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "منهجيتنا" above h2 "تكنولوجيا متطورة + خبرة بشرية"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "مزايا العملاء" above h2 "تحول رقمي قابل للقياس"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+mq/M3/fr.html
+  line 166: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 175: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 184: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 193: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 90: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 111: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  line 147: [cramped-padding] <li> "agent-demo__step": children flush against border-left on left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "Notre Approche" above h2 "Technologie IA + expertise humaine"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Avantages Clients" above h2 "Transformation digitale mesurable"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+mq/M3/ar.html
+  line 73: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 93: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  line 121: [cramped-padding] <li> "agent-demo__step": children flush against border-left on left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "منهجيتنا" above h2 "تكنولوجيا متطورة + خبرة بشرية"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "مزايا العملاء" above h2 "تحول رقمي قابل للقياس"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+44 anti-patterns found.

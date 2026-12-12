@@ -1,0 +1,300 @@
+/* ==========================================
+   M2 · DEUX COLONNES, LE FIL (proposé : css/demo.css)
+   ==========================================
+   >= 969 px : .approach-text à gauche (à droite en arabe), la démo à côté.
+   Les états se lisent sur un fil chronologique ; le filet se trace avant
+   chaque nouvel état. Transform et opacity uniquement, propriétés listées.
+   Un seul accent or : le bouton « Valider et envoyer ».
+   ========================================== */
+
+.agent-demo {
+    --demo-card: #ffffff;
+    --demo-band: #f1f4f7;
+    --demo-gold-text: #87611f;          /* or encre, >= 4.5:1 sur fond clair */
+    --demo-shadow: 0 24px 60px rgba(15, 20, 25, 0.12);
+    max-inline-size: 38rem;
+    inline-size: 100%;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--demo-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--demo-shadow);
+    text-align: start;
+}
+
+[data-theme="dark"] .agent-demo {
+    --demo-card: #0f1419;
+    --demo-band: #1a1f2e;
+    --demo-gold-text: #e8d4b0;          /* or clair */
+    --demo-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+html[lang="ar"] .agent-demo {
+    font-family: 'Tajawal', 'Work Sans', sans-serif;
+    line-height: 1.8;
+}
+
+
+/* En-tête : titre serif + étiquette « Exemple » */
+.agent-demo__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--border);
+}
+
+.agent-demo__title {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.4vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--text-primary);
+}
+
+html[lang="ar"] .agent-demo__title {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+}
+
+.agent-demo__tag {
+    flex: none;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+
+/* Ligne d'action décorative (pas des boutons) */
+.agent-demo__actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-block-start: 0.75rem;
+}
+
+.agent-demo__actions span {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.agent-demo__actions .is-go {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a2332;
+}
+
+
+/* Pied : rassurance + bouton pause */
+.agent-demo__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-start: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--border);
+}
+
+.agent-demo__ok {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.agent-demo__toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.agent-demo__toggle[hidden] { display: none; }
+.agent-demo__toggle .icon { inline-size: 1.25rem; block-size: 1.25rem; }
+.agent-demo__toggle[aria-pressed="false"] .icon-play,
+.agent-demo__toggle[aria-pressed="true"] .icon-pause { display: none; }
+
+.agent-demo__toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* Passage 3 → 4 : « Valider et envoyer » est pressé */
+.agent-demo__actions .is-go {
+    transition-property: transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+}
+
+.agent-demo.is-playing[data-step="4"] .agent-demo__actions .is-go {
+    animation: agent-demo-press 300ms var(--ease-out);
+}
+
+@keyframes agent-demo-press {
+    50% { transform: scale(0.97); }
+}
+
+
+/* ---------- Placement : deux colonnes à côté de .approach-text ---------- */
+@media (min-width: 969px) {
+    .approach-content:has(> .agent-demo) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        column-gap: clamp(2.5rem, 5vw, 4.5rem);
+        align-items: center;
+    }
+    .approach-content:has(> .agent-demo) > .approach-text {
+        margin: 0;
+        text-align: start;               /* mots inchangés ; alignement de lecture */
+    }
+    .approach-content:has(> .agent-demo) > .approach-text p:last-child { margin-block-end: 0; }
+    .approach-content:has(> .agent-demo) > .approach-steps { grid-column: 1 / -1; }
+}
+
+.agent-demo { max-inline-size: 36rem; }
+
+/* ---------- Le fil chronologique ---------- */
+.agent-demo__steps {
+    margin: 0;
+    padding: 1.25rem 0 0;
+    list-style: none;
+}
+
+.agent-demo__step {
+    position: relative;
+    padding-inline-start: 1.9rem;
+    padding-block-end: 1.15rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+}
+
+.agent-demo__step:last-child { padding-block-end: 0; }
+
+/* repère de l'état */
+.agent-demo__step::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.4rem;
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    border-radius: 50%;
+    background: var(--text-primary);
+}
+
+.agent-demo__step.is-draft::before {
+    background: var(--demo-card);
+    box-shadow: inset 0 0 0 1.5px var(--text-primary);
+}
+
+/* filet vers l'état suivant */
+.agent-demo__step::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(0.3rem - 0.5px);
+    inset-block: 1.25rem 0.15rem;
+    inline-size: 1px;
+    background: var(--text-secondary);
+    transform-origin: top;
+    transition-property: transform;
+    transition-duration: 400ms;
+    transition-timing-function: var(--ease-out);
+}
+
+.agent-demo__step:last-child::after { display: none; }
+
+.agent-demo__meta {
+    display: block;
+    margin-block-end: 0.15rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+}
+
+.agent-demo__text { display: block; }
+
+.agent-demo__step.is-in .agent-demo__text {
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    background: var(--demo-band);
+}
+
+.agent-demo__step.is-draft .agent-demo__meta { color: var(--demo-gold-text); }
+
+.agent-demo__step.is-draft .agent-demo__text {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--text-secondary);
+    border-radius: 12px;
+}
+
+.agent-demo__step.is-done .agent-demo__meta {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+/* contenu d'un état (le repère et le filet suivent leur propre rythme) */
+.agent-demo__step > *,
+.agent-demo__step::before {
+    transition-property: opacity, transform;
+    transition-duration: 500ms;
+    transition-timing-function: var(--ease-out);
+    transition-delay: 250ms;             /* le filet se trace d'abord */
+}
+
+/* ---------- Séquence ---------- */
+/* état s : les états > s sont cachés, les filets >= s pas encore tracés */
+.agent-demo.is-playing[data-step="1"] .agent-demo__step:nth-child(n+2) > *,
+.agent-demo.is-playing[data-step="2"] .agent-demo__step:nth-child(n+3) > *,
+.agent-demo.is-playing[data-step="3"] .agent-demo__step:nth-child(n+4) > *,
+.agent-demo.is-playing[data-step="4"] .agent-demo__step:nth-child(n+5) > *,
+.agent-demo.is-playing[data-step="1"] .agent-demo__step:nth-child(n+2)::before,
+.agent-demo.is-playing[data-step="2"] .agent-demo__step:nth-child(n+3)::before,
+.agent-demo.is-playing[data-step="3"] .agent-demo__step:nth-child(n+4)::before,
+.agent-demo.is-playing[data-step="4"] .agent-demo__step:nth-child(n+5)::before {
+    opacity: 0;
+    transform: translateY(12px);
+    transition-duration: 250ms;
+    transition-delay: 0ms;
+}
+
+.agent-demo.is-playing[data-step="1"] .agent-demo__step:nth-child(n+1)::after,
+.agent-demo.is-playing[data-step="2"] .agent-demo__step:nth-child(n+2)::after,
+.agent-demo.is-playing[data-step="3"] .agent-demo__step:nth-child(n+3)::after,
+.agent-demo.is-playing[data-step="4"] .agent-demo__step:nth-child(n+4)::after {
+    transform: scaleY(0);
+    transition-duration: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .agent-demo__step > *,
+    .agent-demo__step::before,
+    .agent-demo__step::after,
+    .agent-demo__actions .is-go { transition: none; animation: none; }
+    .agent-demo__toggle { display: none; }
+}
