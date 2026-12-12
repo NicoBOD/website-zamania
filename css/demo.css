@@ -234,7 +234,8 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
 .ad-skel i:nth-child(3) { inline-size: 58%; }
 
 /* ---------- Brouillon ---------- */
-.ad-draft { padding: 0.9rem 1rem; background: var(--ad-card); border: 1px solid var(--ad-line); border-radius: 12px; }
+/* Brouillon à plat dans le panneau : le filet sous « À : … » sépare l'en-tête du texte (pas de carte dans la carte) */
+.ad-draft { padding-block: 0.25rem; }
 .ad-to { display: block; margin-block-end: 0.5rem; padding-block-end: 0.5rem; border-block-end: 1px solid var(--ad-line); font-size: 0.85rem; color: var(--text-secondary); }
 .ad-type { font-size: clamp(1.05rem, 1.8vw, 1.15rem); line-height: 1.55; }
 
