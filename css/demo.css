@@ -198,6 +198,15 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
 .aw-badges { grid-column: 2 / -1; display: inline-grid; justify-self: start; min-inline-size: 0; max-inline-size: 100%; }
 .aw-badges > * { grid-area: 1 / 1; justify-self: start; }
 
+/* Texte très agrandi (colonne de moins de 15 em) : l'heure passe sous l'expéditeur au lieu de couper les noms */
+.aw-in { container-type: inline-size; }
+@container (max-width: 15em) {
+    .aw-msg { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+    .aw-msg > .aw-who,
+    .aw-msg > .aw-time,
+    .aw-msg > .aw-badges { grid-column: 2; }
+}
+
 .aw-badge {
     padding: 0.15rem 0.65rem;
     border: 1px solid var(--aw-line);
