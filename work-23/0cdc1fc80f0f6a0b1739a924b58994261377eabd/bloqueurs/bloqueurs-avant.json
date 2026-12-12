@@ -1,0 +1,301 @@
+{
+ "largeur": 411,
+ "selecteurs": 15418,
+ "moteurs": {
+  "chromium": {
+   "fr/": {
+    "sans": {
+     "fenetre": 777,
+     "panneaux": 719,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 838
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   },
+   "en/": {
+    "sans": {
+     "fenetre": 754,
+     "panneaux": 696,
+     "onglets": 56,
+     "exemple": 28,
+     "figure": 826
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   },
+   "ar/": {
+    "sans": {
+     "fenetre": 710,
+     "panneaux": 652,
+     "onglets": 56,
+     "exemple": 28,
+     "figure": 781
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   }
+  },
+  "firefox": {
+   "fr/": {
+    "sans": {
+     "fenetre": 777,
+     "panneaux": 719,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 838
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   },
+   "en/": {
+    "sans": {
+     "fenetre": 754,
+     "panneaux": 696,
+     "onglets": 56,
+     "exemple": 28,
+     "figure": 826
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   },
+   "ar/": {
+    "sans": {
+     "fenetre": 709,
+     "panneaux": 651,
+     "onglets": 56,
+     "exemple": 28,
+     "figure": 781
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   }
+  },
+  "webkit": {
+   "fr/": {
+    "sans": {
+     "fenetre": 777,
+     "panneaux": 719,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 838
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   },
+   "en/": {
+    "sans": {
+     "fenetre": 754,
+     "panneaux": 696,
+     "onglets": 56,
+     "exemple": 28,
+     "figure": 826
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   },
+   "ar/": {
+    "sans": {
+     "fenetre": 709,
+     "panneaux": 651,
+     "onglets": 56,
+     "exemple": 28,
+     "figure": 781
+    },
+    "avec": {
+     "fenetre": 58,
+     "panneaux": 0,
+     "onglets": 0,
+     "exemple": 0,
+     "figure": 58
+    },
+    "identique": false,
+    "selecteursVisantLaDemo": [
+     ".ad-bar → div.ad-bar, div.ad-bar, div.ad-bar",
+     ".ad-body → p.ad-body, p.ad-body",
+     ".ad-btn → span.ad-btn.is-go, span.ad-btn, span.ad-btn.is-go",
+     ".ad-flag → span.ad-flag",
+     ".ad-label → span.ad-label, span.ad-label, span.ad-label",
+     ".ad-line → span.ad-line, span.ad-line, span.ad-line",
+     ".ad-msg → div.ad-msg, div.ad-msg, div.ad-msg",
+     ".ad-new → span.ad-new, span.ad-new",
+     ".ad-panel → section#ad-p1.ad-panel, section#ad-p2.ad-panel, section#ad-p3.ad-panel",
+     ".ad-slot → span.ad-slot, span.ad-slot",
+     ".ad-tabs → div.ad-tabs",
+     ".ad-tag → span.ad-tag",
+     ".ad-type → span.ad-type, span.ad-type"
+    ]
+   }
+  }
+ },
+ "ok": false
+}

@@ -1,0 +1,2 @@
+Règles réseau EasyList + Liste FR applicables testées : 67978
+Correspondances avec css/demo.css ou js/demo.js : 0

@@ -1,0 +1,175 @@
+{
+ "largeur": 1440,
+ "selecteurs": 15418,
+ "moteurs": {
+  "chromium": {
+   "fr/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   },
+   "en/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   },
+   "ar/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   }
+  },
+  "firefox": {
+   "fr/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   },
+   "en/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   },
+   "ar/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 400,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   }
+  },
+  "webkit": {
+   "fr/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 399,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 399,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   },
+   "en/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 399,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 399,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   },
+   "ar/": {
+    "sans": {
+     "fenetre": 458,
+     "panneaux": 399,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "avec": {
+     "fenetre": 458,
+     "panneaux": 399,
+     "onglets": 45,
+     "exemple": 28,
+     "figure": 519
+    },
+    "identique": true,
+    "selecteursVisantLaDemo": []
+   }
+  }
+ },
+ "ok": true
+}

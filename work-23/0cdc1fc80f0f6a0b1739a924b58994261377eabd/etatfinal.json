@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "live-fr/": {
+  "etape": "6",
+  "alerte": 0,
+  "q400": 0,
+  "q40": 1,
+  "confirmation": 1,
+  "iconeRisque": 0,
+  "iconeOK": 1,
+  "alerteAvant": true
+ },
+ "live-en/": {
+  "etape": "6",
+  "alerte": 0,
+  "q400": 0,
+  "q40": 1,
+  "confirmation": 1,
+  "iconeRisque": 0,
+  "iconeOK": 1,
+  "alerteAvant": true
+ },
+ "live-ar/": {
+  "etape": "6",
+  "alerte": 0,
+  "q400": 0,
+  "q40": 1,
+  "confirmation": 1,
+  "iconeRisque": 0,
+  "iconeOK": 1,
+  "alerteAvant": true
+ },
+ "reduit-fr": {
+  "etape": "6",
+  "alerte": 0,
+  "q400": 0,
+  "q40": 1,
+  "confirmation": 1,
+  "iconeRisque": 0,
+  "iconeOK": 1,
+  "alerteAvant": null
+ },
+ "reduit-ar": {
+  "etape": "6",
+  "alerte": 0,
+  "q400": 0,
+  "q40": 1,
+  "confirmation": 1,
+  "iconeRisque": 0,
+  "iconeOK": 1,
+  "alerteAvant": null
+ },
+ "sansjs-fr": {
+  "etape": "statique",
+  "alerte": 0,
+  "q400": 0,
+  "q40": 1,
+  "confirmation": 1,
+  "iconeRisque": 0,
+  "iconeOK": 1,
+  "alerteAvant": null
+ }
+}
