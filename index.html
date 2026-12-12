@@ -104,6 +104,7 @@
     
     <!-- Lien vers la feuille de style pour le mode sombre -->
     <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/demo.css">
     <link rel="stylesheet" href="css/consent.css">
     
     <!-- Données structurées Schema.org pour le SEO -->
@@ -580,6 +581,28 @@
                     vos processus existants.</p>
             </div>
 
+            <!-- Démonstration : une demande traitée de bout en bout (exemple fictif) -->
+            <figure class="agent-demo" aria-labelledby="agent-demo-titre" data-step="5">
+                <div class="agent-demo__head">
+                    <h3 id="agent-demo-titre" class="agent-demo__title">Une demande, de bout en bout</h3>
+                    <span class="agent-demo__tag">Exemple</span>
+                </div>
+                <ol class="agent-demo__steps">
+                    <li class="agent-demo__step is-in"><span class="agent-demo__meta">Demande reçue · 9&nbsp;h&nbsp;02</span><span class="agent-demo__text">«&nbsp;Bonjour, pourriez-vous me renvoyer la facture de mars&nbsp;? Je ne la retrouve plus.&nbsp;»</span></li>
+                    <li class="agent-demo__step is-work"><span class="agent-demo__meta">Classée · demande de document</span><span class="agent-demo__text">L'agent retrouve la facture <span class="agent-demo__ref">F-0312</span> et prépare la réponse avec la pièce jointe.</span></li>
+                    <li class="agent-demo__step is-draft"><span class="agent-demo__meta">À valider</span><span class="agent-demo__text">«&nbsp;Bonjour, voici la facture de mars en pièce jointe. Bonne journée.&nbsp;»</span><span class="agent-demo__actions" aria-hidden="true"><span class="is-go">Valider et envoyer</span><span>Modifier</span></span></li>
+                    <li class="agent-demo__step is-done"><span class="agent-demo__meta">Validée d'un clic · 9&nbsp;h&nbsp;05</span></li>
+                    <li class="agent-demo__step is-done"><span class="agent-demo__meta">Envoyée</span></li>
+                </ol>
+                <div class="agent-demo__foot">
+                    <span class="agent-demo__ok">Rien n'est parti sans vous</span>
+                    <button type="button" class="agent-demo__toggle" aria-pressed="false" aria-label="Mettre la démonstration en pause" data-label-pause="Mettre la démonstration en pause" data-label-play="Relancer la démonstration" hidden>
+                        <svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-pause"></use></svg>
+                        <svg class="icon icon-play" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-play"></use></svg>
+                    </button>
+                </div>
+            </figure>
+
             <!-- Étapes du processus (1 à 4) -->
             <div class="approach-steps">
                 <!-- Étape 1 -->
@@ -1028,6 +1051,7 @@
     <script src="js/theme.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/animations.js" defer></script>
+    <script src="js/demo.js" defer></script>
     <script src="js/scrolled-effect.js" defer></script>
     <script src="js/faq.js" defer></script>
     <script src="js/canvas-network.js" defer></script>

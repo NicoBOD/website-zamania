@@ -70,6 +70,7 @@
 
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/dark-mode.css">
+    <link rel="stylesheet" href="../css/demo.css">
     <link rel="stylesheet" href="../css/consent.css">
     <link rel="stylesheet" href="../css/rtl.css"> <script type="application/ld+json">
     {
@@ -339,6 +340,28 @@
                 <p>في زَمَانِيَا، نؤمن بأن أفضل التكنولوجيا هي التي تتكيف مع الإنسان، وليس العكس. منهجيتنا المثبتة تضمن تحولًا رقميًا ناجحًا ومستدامًا.</p>
                 <p>كل شركة فريدة من نوعها. لهذا السبب نطور حلول ذكاء اصطناعي تحترم ثقافة شركتك وتندمج بشكل طبيعي في عملياتك الحالية.</p>
             </div>
+
+            <!-- عرض توضيحي: طلب واحد من البداية إلى النهاية (مثال افتراضي) -->
+            <figure class="agent-demo" aria-labelledby="agent-demo-titre" data-step="5">
+                <div class="agent-demo__head">
+                    <h3 id="agent-demo-titre" class="agent-demo__title">طلب واحد، من البداية إلى النهاية</h3>
+                    <span class="agent-demo__tag">مثال</span>
+                </div>
+                <ol class="agent-demo__steps">
+                    <li class="agent-demo__step is-in"><span class="agent-demo__meta">طلب جديد · 9:02</span><span class="agent-demo__text">«مرحبًا، هل يمكنكم إرسال فاتورة شهر مارس مرة أخرى؟ لم أعد أجدها.»</span></li>
+                    <li class="agent-demo__step is-work"><span class="agent-demo__meta">تم التصنيف · طلب مستند</span><span class="agent-demo__text">يجد الوكيل الفاتورة <span class="agent-demo__ref">F-0312</span> ويُعدّ الرد مع المرفق.</span></li>
+                    <li class="agent-demo__step is-draft"><span class="agent-demo__meta">بانتظار موافقتك</span><span class="agent-demo__text">«مرحبًا، تجدون فاتورة شهر مارس في المرفق. يومًا سعيدًا.»</span><span class="agent-demo__actions" aria-hidden="true"><span class="is-go">الموافقة والإرسال</span><span>تعديل</span></span></li>
+                    <li class="agent-demo__step is-done"><span class="agent-demo__meta">تمت الموافقة بنقرة واحدة · 9:05</span></li>
+                    <li class="agent-demo__step is-done"><span class="agent-demo__meta">تم الإرسال</span></li>
+                </ol>
+                <div class="agent-demo__foot">
+                    <span class="agent-demo__ok">لم يُرسَل شيء دون موافقتك</span>
+                    <button type="button" class="agent-demo__toggle" aria-pressed="false" aria-label="إيقاف العرض مؤقتًا" data-label-pause="إيقاف العرض مؤقتًا" data-label-play="تشغيل العرض" hidden>
+                        <svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-pause"></use></svg>
+                        <svg class="icon icon-play" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-play"></use></svg>
+                    </button>
+                </div>
+            </figure>
 
             <div class="approach-steps">
                 <div class="step animate-scale">
@@ -715,6 +738,7 @@
     <script src="../js/consent.js" defer></script>
     <script src="../js/navigation.js" defer></script>
     <script src="../js/animations.js" defer></script>
+    <script src="../js/demo.js" defer></script>
     <script src="../js/scrolled-effect.js" defer></script>
     <script src="../js/faq.js" defer></script>
     <script src="../js/canvas-network.js" defer></script>

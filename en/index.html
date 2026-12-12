@@ -72,6 +72,7 @@
 
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/dark-mode.css">
+    <link rel="stylesheet" href="../css/demo.css">
     <link rel="stylesheet" href="../css/consent.css">
     
     <script type="application/ld+json">
@@ -359,6 +360,28 @@
                 <p>At ZamanIA, we believe the best technology is the one that adapts to humans, not the other way around. Our proven methodology guarantees a successful and sustainable digital transformation.</p>
                 <p>Every company is unique. That's why we develop custom artificial intelligence solutions that respect your corporate culture and integrate naturally into your existing processes.</p>
             </div>
+
+            <!-- Demo: one request handled start to finish (fictional example) -->
+            <figure class="agent-demo" aria-labelledby="agent-demo-titre" data-step="5">
+                <div class="agent-demo__head">
+                    <h3 id="agent-demo-titre" class="agent-demo__title">One request, start to finish</h3>
+                    <span class="agent-demo__tag">Example</span>
+                </div>
+                <ol class="agent-demo__steps">
+                    <li class="agent-demo__step is-in"><span class="agent-demo__meta">Request received · 9:02 am</span><span class="agent-demo__text">“Hello, could you resend the March invoice? I can't find it.”</span></li>
+                    <li class="agent-demo__step is-work"><span class="agent-demo__meta">Sorted · document request</span><span class="agent-demo__text">The agent finds invoice <span class="agent-demo__ref">F-0312</span> and drafts a reply with the attachment.</span></li>
+                    <li class="agent-demo__step is-draft"><span class="agent-demo__meta">To approve</span><span class="agent-demo__text">“Hello, please find the March invoice attached. Have a good day.”</span><span class="agent-demo__actions" aria-hidden="true"><span class="is-go">Approve and send</span><span>Edit</span></span></li>
+                    <li class="agent-demo__step is-done"><span class="agent-demo__meta">Approved in one click · 9:05 am</span></li>
+                    <li class="agent-demo__step is-done"><span class="agent-demo__meta">Sent</span></li>
+                </ol>
+                <div class="agent-demo__foot">
+                    <span class="agent-demo__ok">Nothing went out without you</span>
+                    <button type="button" class="agent-demo__toggle" aria-pressed="false" aria-label="Pause the demo" data-label-pause="Pause the demo" data-label-play="Play the demo" hidden>
+                        <svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-pause"></use></svg>
+                        <svg class="icon icon-play" aria-hidden="true" focusable="false"><use href="/images/icons.svg#ph-play"></use></svg>
+                    </button>
+                </div>
+            </figure>
 
             <div class="approach-steps">
                 <div class="step animate-scale">
@@ -755,6 +778,7 @@
     <script src="../js/consent.js" defer></script>
     <script src="../js/navigation.js" defer></script>
     <script src="../js/animations.js" defer></script>
+    <script src="../js/demo.js" defer></script>
     <script src="../js/scrolled-effect.js" defer></script>
     <script src="../js/faq.js" defer></script>
     <script src="../js/canvas-network.js" defer></script>
