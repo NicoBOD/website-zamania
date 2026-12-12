@@ -1,0 +1,531 @@
+/* ==========================================
+   DÉMO « L'HUMAIN GARDE LA MAIN » (#approche, WORK-23 · maquette M1 v2 « Onglets »)
+   ==========================================
+   Onglets nommés au-dessus d'une fenêtre d'outil ; à partir de 969 px, le
+   panneau se partage : message reçu et travail de l'agent | validation humaine.
+   - Sans JS : les 3 cas s'empilent dans leur état final, onglets et pause masqués.
+   - .is-live (JS) : panneaux superposés dans la même cellule ; les étapes sont
+     révélées par .is-on (opacity seule, la place est réservée : hauteur fixe).
+   - Transform et opacity uniquement, propriétés listées, var(--ease-out).
+   - Un seul accent or : l'action humaine principale (.aw-btn.is-go).
+   ========================================== */
+
+.agent-demo {
+    --aw-card: #ffffff;
+    --aw-band: #f1f4f7;
+    --aw-line: #e1e8ed;
+    --aw-ink: #87611f;                   /* or encre : repères, anneau, initiales */
+    --aw-risk: #8a6420;                  /* risk-mid */
+    --aw-risk-bg: rgba(138, 100, 32, 0.08);
+    --aw-sel: rgba(201, 160, 95, 0.32);  /* surlignage teinté */
+    --aw-cursor: #0f1419;
+    --aw-shadow: 0 24px 60px rgba(15, 20, 25, 0.12);
+    --aw-total: 0ms;                     /* durée du cas (posée par le JS) */
+    --i: 0;                              /* rang du mot dans le brouillon (posé par le JS) */
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 1120px;
+    margin: 0 auto;
+    text-align: start;
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .agent-demo {
+    --aw-card: #0f1419;
+    --aw-band: #1a1f2e;
+    --aw-line: #2d3748;
+    --aw-ink: #e8d4b0;
+    --aw-risk: #d4b589;                  /* gold-soft : risque lisible sur fond sombre */
+    --aw-risk-bg: rgba(212, 181, 137, 0.1);
+    --aw-sel: rgba(201, 160, 95, 0.3);
+    --aw-cursor: #f5f6f7;
+    --aw-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
+/* Texte agrandi (jusqu'à 200 %) : la figure se rétrécit avec la colonne, les onglets et badges passent à la ligne */
+.agent-demo { min-inline-size: 0; overflow-wrap: break-word; }
+.agent-demo .icon { inline-size: 1.15em; block-size: 1.15em; flex: none; fill: currentColor; }
+
+/* ---------- Onglets ---------- */
+.agent-demo .aw-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-block-end: 1rem; border-block-end: 1px solid var(--aw-line); }
+.agent-demo .aw-tabs[hidden] { display: none; }
+
+.aw-tab {
+    position: relative;
+    flex: 1 1 0;
+    min-block-size: 44px;
+    padding: 0.6rem 0.5rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.aw-tab[aria-selected="true"] { color: var(--text-primary); }
+
+/* Trait de l'onglet actif : il se remplit pendant la lecture automatique */
+.aw-tab::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    block-size: 2px;
+    background: var(--text-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+[dir="rtl"] .aw-tab::after { transform-origin: right center; }
+.aw-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.agent-demo.is-run .aw-tab[aria-selected="true"]::after { animation: aw-remplit var(--aw-total) linear both; }
+
+@keyframes aw-remplit { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (min-width: 640px) {
+    .aw-tab { flex: 0 0 auto; padding-inline: 1.1rem; }
+}
+
+/* ---------- Fenêtre et barre de titre ---------- */
+.aw-window {
+    position: relative;
+    overflow: hidden;
+    background: var(--aw-card);
+    border: 1px solid var(--aw-line);
+    border-radius: 14px;
+    box-shadow: var(--aw-shadow);
+}
+
+.aw-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 3.25rem;
+    padding: 0.35rem 0.5rem;
+    padding-inline-start: 1.1rem;
+    background: var(--aw-band);
+    border-block-end: 1px solid var(--aw-line);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.aw-app { display: inline-flex; align-items: center; gap: 0.5rem; min-inline-size: 0; }
+.aw-tag { padding: 0.1rem 0.6rem; border: 1px solid var(--aw-line); border-radius: 999px; }
+
+.aw-toggle {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.aw-toggle[hidden] { display: none; }
+.aw-toggle .icon { inline-size: 1.25rem; block-size: 1.25rem; }
+.aw-toggle .icon-play,
+.aw-toggle[aria-pressed="true"] .icon-pause { display: none; }
+.aw-toggle[aria-pressed="true"] .icon-play { display: block; }
+.agent-demo button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
+/* ---------- Panneau : message reçu | validation humaine ---------- */
+.aw-panels { display: grid; gap: 2rem; }
+.aw-panel { display: grid; align-content: start; gap: 1rem; padding: clamp(1rem, 3vw, 1.75rem); }
+.aw-case { margin: 0; font-family: inherit; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; line-height: 1.4; color: var(--text-secondary); }
+.aw-in,
+.aw-out { display: grid; align-content: start; gap: 1rem; min-inline-size: 0; }
+.aw-out { padding: 1rem; border-radius: 12px; background: var(--aw-band); }
+/* Une colonne qui suit le conteneur, jamais le contenu (texte agrandi : pas de débordement) */
+.aw-panels,
+.aw-panel,
+.aw-in,
+.aw-out,
+.aw-who,
+.aw-log,
+.aw-step,
+.aw-slot,
+.aw-bar,
+.aw-confirm,
+.aw-alert-slot,
+.aw-ghost,
+.aw-skel { grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 969px) {
+    .aw-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 1.75rem; align-items: stretch; }
+    .aw-case { grid-column: 1 / -1; }
+}
+
+@media (max-width: 479px) {
+    .aw-titlebar { gap: 0.5rem; letter-spacing: 0.02em; }
+    .aw-app .icon { display: none; }
+}
+
+/* ---------- En-tête de message ---------- */
+.aw-msg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.5rem 0.75rem; align-items: center; }
+
+/* Avatar à initiales : fond bande, texte or encre / or clair, jamais de cercle or plein */
+.aw-avatar {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 999px;
+    background: var(--aw-band);
+    border: 1px solid var(--aw-line);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--aw-ink);
+}
+
+.aw-who { display: grid; min-inline-size: 0; }
+.aw-from { font-weight: 600; line-height: 1.35; }
+.aw-subject,
+.aw-time { font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary); }
+.aw-time { align-self: start; white-space: nowrap; }
+.aw-badges { grid-column: 2 / -1; display: inline-grid; justify-self: start; min-inline-size: 0; max-inline-size: 100%; }
+.aw-badges > * { grid-area: 1 / 1; justify-self: start; }
+
+/* Texte très agrandi (colonne de moins de 15 em) : l'heure passe sous l'expéditeur au lieu de couper les noms */
+.aw-in { container-type: inline-size; }
+@container (max-width: 15em) {
+    .aw-msg { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+    .aw-msg > .aw-who,
+    .aw-msg > .aw-time,
+    .aw-msg > .aw-badges { grid-column: 2; }
+}
+
+.aw-badge {
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--aw-line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    color: var(--text-secondary);
+}
+
+.aw-badge.is-wait { border-color: var(--text-primary); color: var(--text-primary); }
+.aw-badge.is-ok { color: var(--text-primary); }
+.aw-body { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.15rem); line-height: 1.55; }
+
+/* ---------- Travail de l'agent ---------- */
+.aw-in .aw-work { padding-block-start: 1rem; border-block-start: 1px solid var(--aw-line); }
+.aw-label { display: block; margin-block-end: 0.35rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text-secondary); }
+.aw-log { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.aw-step,
+.aw-slot,
+.aw-state,
+.aw-bar { display: grid; }
+.aw-step > *,
+.aw-slot > *,
+.aw-state > *,
+.aw-bar > * { grid-area: 1 / 1; }
+
+.aw-real {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: center;
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.45;
+}
+
+.aw-state { color: var(--text-secondary); }
+.aw-done { color: var(--text-primary); }
+.aw-spin { transform-origin: 50% 50%; }
+
+/* Fantômes et squelettes : la place de ce qui arrive n'est jamais vide */
+.aw-ghost,
+.aw-skel { display: grid; align-content: start; gap: 0.75rem; padding-block: 0.45rem; }
+.aw-skel { gap: 0.6rem; padding-block: 0.4rem; }
+.aw-ghost i,
+.aw-skel i { display: block; block-size: 0.7rem; border-radius: 999px; background: var(--aw-line); }
+.aw-ghost i { inline-size: 62%; }
+.aw-skel i:nth-child(2) { inline-size: 86%; }
+.aw-skel i:nth-child(3) { inline-size: 58%; }
+
+/* ---------- Brouillon ---------- */
+/* Brouillon à plat dans le panneau : le filet sous « À : … » sépare l'en-tête du texte (pas de carte dans la carte) */
+.aw-draft { padding-block: 0.25rem; }
+.aw-to { display: block; margin-block-end: 0.5rem; padding-block-end: 0.5rem; border-block-end: 1px solid var(--aw-line); font-size: 0.85rem; color: var(--text-secondary); }
+.aw-type { font-size: clamp(1.05rem, 1.8vw, 1.15rem); line-height: 1.55; }
+
+/* ---------- Barre d'actions ---------- */
+.aw-bar { align-items: center; }
+.aw-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.aw-btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--aw-line);
+    border-radius: 4px;
+    background: var(--aw-card);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+/* L'action humaine principale ne s'allume en or que lorsqu'elle devient possible */
+.aw-btn.is-go { padding: 0; }
+.aw-btn-off,
+.aw-btn-on { grid-area: 1 / 1; display: grid; place-items: center; padding: 0.5rem 1rem; border-radius: 4px; }
+.aw-btn-on { background: var(--accent); color: #1a2332; opacity: 0; }
+.aw-btn.is-ready { border-color: var(--accent); }
+.aw-btn.is-ready .aw-btn-on { opacity: 1; }
+
+/* Anneau de l'action humaine : 2 px, or encre / or clair, sans lueur */
+.aw-btn.is-go::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--aw-ink);
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.aw-confirm { display: grid; gap: 0.25rem; }
+.aw-ok-line { display: inline-flex; align-items: center; gap: 0.5rem; font-size: clamp(1.05rem, 1.8vw, 1.15rem); font-weight: 600; line-height: 1.4; }
+.aw-pied { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text-secondary); }
+
+/* ---------- Curseur humain ---------- */
+.aw-cursor {
+    position: absolute;
+    inset-block-start: 0;
+    left: 0;                             /* repère physique : la cible est calculée en px depuis le bord gauche */
+    z-index: 3;
+    display: none;
+    color: var(--aw-cursor);
+    opacity: 0;
+    pointer-events: none;
+    transition-property: transform, opacity;
+    transition-duration: 550ms, 200ms;
+    transition-timing-function: var(--ease-out);
+}
+
+.aw-cursor .icon { display: block; inline-size: 1.75rem; block-size: 1.75rem; }
+
+/* ==========================================
+   SANS JS : état final, 3 cas empilés
+   ========================================== */
+.agent-demo:not(.is-live) [data-to] { display: none; }
+
+/* ==========================================
+   AVEC JS
+   ========================================== */
+.agent-demo.is-live .aw-case { display: none; }
+
+/* Changement de cas : fondu enchaîné de 300 ms, jamais de cadre vide */
+.agent-demo.is-live .aw-panels > .aw-panel { grid-area: 1 / 1; transition: opacity 300ms var(--ease-out), visibility 0s linear 0s; }
+
+.agent-demo.is-live .aw-panel[hidden] {
+    display: grid;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out), visibility 0s linear 300ms;
+}
+
+.agent-demo.is-live .aw-panel.is-fading { opacity: 0; }
+.agent-demo.is-live .aw-cursor { display: block; }
+.agent-demo.is-live .aw-cursor.is-on { opacity: 1; }
+
+/* Étapes : seule l'opacité change (et un léger glissement à l'apparition) */
+.agent-demo.is-live :is([data-from], [data-to]) { transition-property: opacity, transform; transition-duration: 400ms; transition-timing-function: var(--ease-out); }
+.agent-demo.is-live :is([data-from], [data-to]):not(.is-on) { opacity: 0; transition-duration: 250ms; }
+.agent-demo.is-live .aw-real:not(.is-on) { transform: translateY(6px); }
+/* Badge de statut : l'ancien ne s'efface qu'une fois le nouveau lisible (toujours un badge visible) */
+.agent-demo.is-live .aw-badge:not(.is-on) { transition-delay: 150ms; }
+.agent-demo.is-live .aw-btn-on { transition: opacity 300ms var(--ease-out); }
+
+/* Brouillon mot à mot (FR/EN) : 55 ms par mot ; en arabe, fondu de bloc de 400 ms */
+.agent-demo.is-live .aw-type .aw-w { opacity: 0; }
+.agent-demo.is-live .aw-type.is-on .aw-w { opacity: 1; transition: opacity 200ms var(--ease-out) calc(var(--i) * 55ms + 150ms); }
+
+/* Indicateur d'activité : rotation uniquement pendant l'étape de recherche */
+.agent-demo.is-live .aw-spin.is-on { animation: aw-tourne 900ms linear infinite; }
+
+@keyframes aw-tourne { to { transform: rotate(360deg); } }
+
+/* Squelettes : respiration discrète pendant que l'agent travaille */
+.agent-demo.is-live .aw-panel:is([data-step="2"], [data-step="3"]) :is(.aw-skel, .aw-ghost).is-on i { animation: aw-respire 1200ms var(--ease-out) infinite alternate; }
+
+@keyframes aw-respire { to { opacity: 0.45; } }
+
+/* Clic humain : appui scale(0.97) en 150 ms, puis anneau */
+.agent-demo.is-live .aw-btn.is-clicked,
+.agent-demo.is-live .aw-cursor.is-press .icon { animation: aw-appui 150ms var(--ease-out) 650ms 1 both; }
+.agent-demo.is-live .is-clicked::after { opacity: 1; transition: opacity 200ms var(--ease-out) 600ms; }
+
+@keyframes aw-appui { 50% { transform: scale(0.97); } to { transform: scale(1); } }
+
+/* Pause (bouton, hors écran, onglet caché) : tout est figé */
+.agent-demo.is-live.is-paused *,
+.agent-demo.is-live.is-paused *::after { animation-play-state: paused; }
+
+/* Remise à zéro instantanée (changement de cas, boucle) et mouvement réduit */
+.agent-demo .is-instant,
+.agent-demo .is-instant *,
+.agent-demo .is-instant *::after,
+.agent-demo.is-reduced *,
+.agent-demo.is-reduced *::after { transition: none !important; animation: none !important; }
+.agent-demo.is-reduced .aw-cursor { display: none; }
+
+/* ==========================================
+   S1 · SUPPORT CLIENT : facture retrouvée, vignette PDF, pièce jointe
+   ========================================== */
+.aw-file {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-self: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: 0.5rem;
+    padding-inline-end: 0.9rem;
+    background: var(--aw-card);
+    border: 1px solid var(--aw-line);
+    border-radius: 4px;
+}
+
+/* Vignette PDF en CSS : page à coin arrondi, sans image */
+.aw-pdf {
+    display: grid;
+    place-items: end center;
+    inline-size: 2.25rem;
+    block-size: 2.75rem;
+    padding-block-end: 0.3rem;
+    background: var(--aw-band);
+    border: 1px solid var(--aw-line);
+    border-radius: 4px 12px 4px 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+}
+
+.aw-fmeta { display: grid; min-inline-size: 0; line-height: 1.35; }
+.aw-fname { font-weight: 600; overflow-wrap: anywhere; }
+.aw-fsize { font-size: 0.85rem; color: var(--text-secondary); }
+.aw-ghost i.is-chip { inline-size: 10.5rem; max-inline-size: calc(100% - 1.75rem); block-size: 3.1rem; margin-inline-start: 1.75rem; border-radius: 4px; }
+.aw-attach { display: inline-flex; align-items: center; gap: 0.35rem; margin-block-start: 0.6rem; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); }
+.agent-demo.is-live .aw-file:not(.is-on) { transform: translateY(6px); }
+
+/* ==========================================
+   S2 · PROSPECTION : l'humain remplace une phrase, la correction reste visible
+   ========================================== */
+.aw-mark {
+    display: inline-flex;
+    margin-block-start: 0.6rem;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--aw-ink);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--aw-ink);
+}
+
+/* Nouveau texte souligné or encre, ancien texte remplacé (jamais barré) */
+/* Bloc insécable tant qu'il tient sur une ligne : le point reste collé à la correction, le texte agrandi peut passer à la ligne */
+.aw-nobr { display: inline-block; max-inline-size: 100%; }
+.aw-edit { position: relative; display: inline-grid; max-inline-size: 100%; }
+.aw-edit > * { grid-area: 1 / 1; }
+.aw-u { text-decoration: underline 2px var(--aw-ink); text-underline-offset: 0.25em; }
+
+.aw-sel {
+    margin-inline: -0.15em;
+    border-radius: 4px;
+    background: var(--aw-sel);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+[dir="rtl"] .aw-sel { transform-origin: right center; }
+
+.aw-edit::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--aw-ink);
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.agent-demo:not(.is-live) .aw-sel { display: none; }
+
+/* Sélection teintée (curseur), puis remplacement à 1,3 s */
+.agent-demo.is-live .aw-edit.is-clicked .aw-sel { animation: aw-selection 1300ms var(--ease-out) 650ms 1 both; }
+
+@keyframes aw-selection {
+    0% { opacity: 1; transform: scaleX(0); }
+    30%, 75% { opacity: 1; transform: scaleX(1); }
+    100% { opacity: 0; transform: scaleX(1); }
+}
+
+.agent-demo.is-live .aw-edit .aw-new.is-on,
+.agent-demo.is-live .aw-mark.is-on,
+.agent-demo.is-live #aw-p2 .aw-badge[data-from="4"].is-on { transition-delay: 1350ms; }
+.agent-demo.is-live .aw-edit .aw-old:not(.is-on) { transition-delay: 1300ms; }
+.agent-demo.is-live #aw-p2 .aw-badge[data-to="3"]:not(.is-on) { transition-delay: 1500ms; }
+
+/* ==========================================
+   S3 · COMMANDES : anomalie en risk-mid, l'agent s'arrête, l'humain tranche
+   ========================================== */
+.aw-order { inline-size: 100%; border-collapse: collapse; font-size: clamp(1.05rem, 1.8vw, 1.15rem); line-height: 1.45; }
+.aw-order th { padding: 0 0 0.4rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; text-align: start; color: var(--text-secondary); }
+.aw-order th:last-child,
+.aw-order td:last-child { inline-size: min(6rem, 35%); text-align: end; }
+.aw-order :is(th, td) { overflow-wrap: anywhere; }
+.aw-order td { padding: 0.5rem 0; border-block-start: 1px solid var(--aw-line); }
+.aw-flag { margin-inline-end: 0.4rem; vertical-align: -0.15em; }
+.aw-flag,
+.aw-done.is-risk { display: inline-flex; color: var(--aw-risk); }
+.aw-badge.is-risk { border-color: var(--aw-risk); color: var(--aw-risk); background: var(--aw-risk-bg); }
+.aw-qty { display: inline-grid; font-weight: 600; }
+.aw-qty > *,
+.aw-alert-slot > * { grid-area: 1 / 1; }
+.aw-qty .aw-old { color: var(--aw-risk); }
+.aw-qty .aw-new { text-decoration: underline 2px var(--aw-ink); text-underline-offset: 0.25em; }
+.aw-alert-slot { display: grid; }
+
+.aw-alert {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-self: start;
+    gap: 0.6rem;
+    margin: 0.75rem 0 0;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--aw-risk);
+    border-radius: 12px;
+    background: var(--aw-card);
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.5;
+}
+
+.aw-alert .icon { margin-block-start: 0.2em; color: var(--aw-risk); }
+.aw-alert strong { font-weight: 600; color: var(--aw-risk); }
+.aw-ghost.is-block { margin-block-start: 0.75rem; padding: 1rem 0.9rem; border: 1px solid var(--aw-line); border-radius: 12px; }
+.aw-ghost.is-block i:nth-child(2) { inline-size: 44%; }
+.agent-demo.is-live .aw-alert:not(.is-on) { transform: translateY(6px); }
+.agent-demo.is-live .aw-qty .aw-new.is-on { transition-delay: 150ms; }
