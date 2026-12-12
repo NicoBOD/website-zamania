@@ -16,11 +16,11 @@
     const fig = document.querySelector('.agent-demo');
     if (!fig) return;
     const root = document.documentElement;
-    const panels = [...fig.querySelectorAll('.ad-panel')];
-    const tabs = [...fig.querySelectorAll('.ad-tab')];
-    const nav = fig.querySelector('.ad-tabs');
-    const btn = fig.querySelector('.ad-toggle');
-    const cursor = fig.querySelector('.ad-cursor');
+    const panels = [...fig.querySelectorAll('.aw-panel')];
+    const tabs = [...fig.querySelectorAll('.aw-tab')];
+    const nav = fig.querySelector('.aw-tabs');
+    const btn = fig.querySelector('.aw-toggle');
+    const cursor = fig.querySelector('.aw-cursor');
     if (!panels.length || panels.length !== tabs.length || !btn || !cursor) return;
     const rtl = root.dir === 'rtl';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,7 +44,7 @@
 
     /* Brouillon mot à mot en FR/EN ; en arabe, fondu de bloc (pas de découpage) */
     if (root.lang !== 'ar') {
-        fig.querySelectorAll('.ad-type').forEach((el) => {
+        fig.querySelectorAll('.aw-type').forEach((el) => {
             let i = 0;
             [...el.childNodes].forEach((n) => {
                 if (n.nodeType === 3) {
@@ -53,14 +53,14 @@
                         if (!mot) return;
                         if (/^[ \n\t]+$/.test(mot)) { frag.append(mot); return; }
                         const s = document.createElement('span');
-                        s.className = 'ad-w';
+                        s.className = 'aw-w';
                         s.style.setProperty('--i', i++);
                         s.textContent = mot;
                         frag.append(s);
                     });
                     n.replaceWith(frag);
-                } else if (n.classList && n.classList.contains('ad-nobr')) {
-                    n.classList.add('ad-w');
+                } else if (n.classList && n.classList.contains('aw-nobr')) {
+                    n.classList.add('aw-w');
                     n.style.setProperty('--i', i++);
                 }
             });
@@ -145,7 +145,7 @@
 
     function relancerProgression() {
         const total = reduce || !auto ? 0 : durees[cur].reduce((a, b) => a + b, 0);
-        fig.style.setProperty('--ad-total', `${total}ms`);
+        fig.style.setProperty('--aw-total', `${total}ms`);
         fig.classList.remove('is-run');
         void fig.offsetWidth;
         if (total) fig.classList.add('is-run');
