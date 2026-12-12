@@ -43,10 +43,12 @@
 }
 
 html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
+/* Texte agrandi (jusqu'à 200 %) : la figure se rétrécit avec la colonne, les onglets et badges passent à la ligne */
+.agent-demo { min-inline-size: 0; overflow-wrap: break-word; }
 .agent-demo .icon { inline-size: 1.15em; block-size: 1.15em; flex: none; fill: currentColor; }
 
 /* ---------- Onglets ---------- */
-.agent-demo .aw-tabs { display: flex; gap: 0.25rem; margin-block-end: 1rem; border-block-end: 1px solid var(--aw-line); }
+.agent-demo .aw-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-block-end: 1rem; border-block-end: 1px solid var(--aw-line); }
 .agent-demo .aw-tabs[hidden] { display: none; }
 
 .aw-tab {
@@ -145,6 +147,20 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
 .aw-in,
 .aw-out { display: grid; align-content: start; gap: 1rem; min-inline-size: 0; }
 .aw-out { padding: 1rem; border-radius: 12px; background: var(--aw-band); }
+/* Une colonne qui suit le conteneur, jamais le contenu (texte agrandi : pas de débordement) */
+.aw-panels,
+.aw-panel,
+.aw-in,
+.aw-out,
+.aw-who,
+.aw-log,
+.aw-step,
+.aw-slot,
+.aw-bar,
+.aw-confirm,
+.aw-alert-slot,
+.aw-ghost,
+.aw-skel { grid-template-columns: minmax(0, 1fr); }
 
 @media (min-width: 969px) {
     .aw-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 1.75rem; align-items: stretch; }
@@ -179,7 +195,7 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
 .aw-subject,
 .aw-time { font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary); }
 .aw-time { align-self: start; white-space: nowrap; }
-.aw-badges { grid-column: 2 / -1; display: inline-grid; justify-self: start; }
+.aw-badges { grid-column: 2 / -1; display: inline-grid; justify-self: start; min-inline-size: 0; max-inline-size: 100%; }
 .aw-badges > * { grid-area: 1 / 1; justify-self: start; }
 
 .aw-badge {
@@ -189,7 +205,7 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
     font-size: 0.85rem;
     font-weight: 500;
     line-height: 1.5;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     color: var(--text-secondary);
 }
 
@@ -373,6 +389,8 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
     align-items: center;
     gap: 0.75rem;
     justify-self: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     padding: 0.5rem;
     padding-inline-end: 0.9rem;
     background: var(--aw-card);
@@ -396,10 +414,10 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
     color: var(--text-primary);
 }
 
-.aw-fmeta { display: grid; line-height: 1.35; }
-.aw-fname { font-weight: 600; }
+.aw-fmeta { display: grid; min-inline-size: 0; line-height: 1.35; }
+.aw-fname { font-weight: 600; overflow-wrap: anywhere; }
 .aw-fsize { font-size: 0.85rem; color: var(--text-secondary); }
-.aw-ghost i.is-chip { inline-size: 10.5rem; block-size: 3.1rem; margin-inline-start: 1.75rem; border-radius: 4px; }
+.aw-ghost i.is-chip { inline-size: 10.5rem; max-inline-size: calc(100% - 1.75rem); block-size: 3.1rem; margin-inline-start: 1.75rem; border-radius: 4px; }
 .aw-attach { display: inline-flex; align-items: center; gap: 0.35rem; margin-block-start: 0.6rem; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); }
 .agent-demo.is-live .aw-file:not(.is-on) { transform: translateY(6px); }
 
@@ -418,8 +436,9 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
 }
 
 /* Nouveau texte souligné or encre, ancien texte remplacé (jamais barré) */
-.aw-nobr { white-space: nowrap; }
-.aw-edit { position: relative; display: inline-grid; }
+/* Bloc insécable tant qu'il tient sur une ligne : le point reste collé à la correction, le texte agrandi peut passer à la ligne */
+.aw-nobr { display: inline-block; max-inline-size: 100%; }
+.aw-edit { position: relative; display: inline-grid; max-inline-size: 100%; }
 .aw-edit > * { grid-area: 1 / 1; }
 .aw-u { text-decoration: underline 2px var(--aw-ink); text-underline-offset: 0.25em; }
 
@@ -467,7 +486,8 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
 .aw-order { inline-size: 100%; border-collapse: collapse; font-size: clamp(1.05rem, 1.8vw, 1.15rem); line-height: 1.45; }
 .aw-order th { padding: 0 0 0.4rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; text-align: start; color: var(--text-secondary); }
 .aw-order th:last-child,
-.aw-order td:last-child { inline-size: 6rem; text-align: end; }
+.aw-order td:last-child { inline-size: min(6rem, 35%); text-align: end; }
+.aw-order :is(th, td) { overflow-wrap: anywhere; }
 .aw-order td { padding: 0.5rem 0; border-block-start: 1px solid var(--aw-line); }
 .aw-flag { margin-inline-end: 0.4rem; vertical-align: -0.15em; }
 .aw-flag,
