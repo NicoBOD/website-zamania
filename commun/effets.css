@@ -58,3 +58,11 @@ html[dir="rtl"] .step { border: 1px solid var(--border); border-radius: 14px; }
     box-shadow: var(--shadow-hover);
 }
 .cta-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Cas d'usage : bande pleine largeur, l'en-tête s'aligne sur la même colonne que les autres sections */
+.cas-usage-section .section-header { max-width: min(1120px, 90%); padding-inline: 0; }
+/* Sur la bande bleu nuit des Cas d'usage (dans les deux modes) : filets et étiquettes éclaircis */
+.cas-usage-section .section-header,
+.cas-usage-section .section-index { border-color: rgba(232, 212, 176, 0.25); }
+.cas-usage-section .section-index { color: #a8b3c1; }
+.cas-usage-section .section-index-num { color: #c9a05f; }

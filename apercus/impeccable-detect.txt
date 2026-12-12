@@ -1,0 +1,20 @@
+impeccable detect 4.13.11, pages servies avec le CSS de origin/main + commun/effets.css + <M>/variante.css
+main FR  total  20  {'cramped-padding': 2, 'dark-glow': 3, 'design-system-color': 1, 'design-system-radius': 5, 'kicker-above-heading': 5, 'side-tab': 4}
+main AR  total  17  {'cramped-padding': 2, 'dark-glow': 3, 'design-system-color': 1, 'design-system-radius': 5, 'kicker-above-heading': 6}
+M1       total   9  {'cramped-padding': 2, 'dark-glow': 1, 'design-system-color': 1, 'design-system-radius': 5}
+          dark-glow : Colored box-shadow glow (#c9a05f) on dark page
+ar/M1    total  10  {'cramped-padding': 2, 'dark-glow': 1, 'design-system-color': 1, 'design-system-radius': 5, 'kicker-above-heading': 1}
+          kicker-above-heading : kicker "ذكاء اصطناعي مُفصّل على المقاس" above h1 "أعد الوقت لشركتك مع وكيل ذكاء اصطناعي ذكي"
+          dark-glow : Colored box-shadow glow (#c9a05f) on dark page
+M2       total   9  {'cramped-padding': 2, 'dark-glow': 1, 'design-system-color': 1, 'design-system-radius': 5}
+          dark-glow : Colored box-shadow glow (#c9a05f) on dark page
+ar/M2    total  10  {'cramped-padding': 2, 'dark-glow': 1, 'design-system-color': 1, 'design-system-radius': 5, 'kicker-above-heading': 1}
+          kicker-above-heading : kicker "ذكاء اصطناعي مُفصّل على المقاس" above h1 "أعد الوقت لشركتك مع وكيل ذكاء اصطناعي ذكي"
+          dark-glow : Colored box-shadow glow (#c9a05f) on dark page
+M3       total   9  {'cramped-padding': 2, 'dark-glow': 1, 'design-system-color': 1, 'design-system-radius': 5}
+          dark-glow : Colored box-shadow glow (#c9a05f) on dark page
+ar/M3    total  10  {'cramped-padding': 2, 'dark-glow': 1, 'design-system-color': 1, 'design-system-radius': 5, 'kicker-above-heading': 1}
+          kicker-above-heading : kicker "ذكاء اصطناعي مُفصّل على المقاس" above h1 "أعد الوقت لشركتك مع وكيل ذكاء اصطناعي ذكي"
+          dark-glow : Colored box-shadow glow (#c9a05f) on dark page
+Note : la lueur restante (#c9a05f) vient des règles d'origine encore présentes dans css/styles.css et css/dark-mode.css,
+neutralisées par la maquette mais lues par l'analyse statique ; en supprimant ces ombres or des sources (Build), dark-glow = 0 (vérifié).
