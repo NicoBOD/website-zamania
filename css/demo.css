@@ -35,8 +35,8 @@
     --ad-band: #1a1f2e;
     --ad-line: #2d3748;
     --ad-ink: #e8d4b0;
-    --ad-risk: #e3b76c;                  /* équivalent clair de risk-mid, contraste vérifié */
-    --ad-risk-bg: rgba(227, 183, 108, 0.1);
+    --ad-risk: #d4b589;                  /* gold-soft : risque lisible sur fond sombre */
+    --ad-risk-bg: rgba(212, 181, 137, 0.1);
     --ad-sel: rgba(201, 160, 95, 0.3);
     --ad-cursor: #f5f6f7;
     --ad-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
@@ -104,8 +104,8 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
     align-items: center;
     gap: 0.75rem;
     min-block-size: 3.25rem;
-    padding-block: 0.35rem;
-    padding-inline: 1.1rem 0.5rem;
+    padding: 0.35rem 0.5rem;
+    padding-inline-start: 1.1rem;
     background: var(--ad-band);
     border-block-end: 1px solid var(--ad-line);
     font-size: 0.85rem;
@@ -261,7 +261,7 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
 /* L'action humaine principale ne s'allume en or que lorsqu'elle devient possible */
 .ad-btn.is-go { padding: 0; }
 .ad-btn-off,
-.ad-btn-on { grid-area: 1 / 1; display: grid; place-items: center; padding: 0.5rem 1rem; border-radius: 3px; }
+.ad-btn-on { grid-area: 1 / 1; display: grid; place-items: center; padding: 0.5rem 1rem; border-radius: 4px; }
 .ad-btn-on { background: var(--accent); color: #1a2332; opacity: 0; }
 .ad-btn.is-ready { border-color: var(--accent); }
 .ad-btn.is-ready .ad-btn-on { opacity: 1; }
@@ -272,7 +272,7 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
     position: absolute;
     inset: -5px;
     border: 2px solid var(--ad-ink);
-    border-radius: 7px;
+    border-radius: 12px;
     opacity: 0;
     pointer-events: none;
 }
@@ -372,8 +372,8 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
     align-items: center;
     gap: 0.75rem;
     justify-self: start;
-    padding-block: 0.5rem;
-    padding-inline: 0.5rem 0.9rem;
+    padding: 0.5rem;
+    padding-inline-end: 0.9rem;
     background: var(--ad-card);
     border: 1px solid var(--ad-line);
     border-radius: 4px;
@@ -389,7 +389,7 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
     background: var(--ad-band);
     border: 1px solid var(--ad-line);
     border-radius: 4px 12px 4px 4px;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--text-primary);
@@ -438,7 +438,7 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
     position: absolute;
     inset: -5px;
     border: 2px solid var(--ad-ink);
-    border-radius: 7px;
+    border-radius: 12px;
     opacity: 0;
     pointer-events: none;
 }
