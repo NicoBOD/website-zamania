@@ -1,0 +1,16 @@
+/* M2 · Titres seuls avec un filet : aucun surtitre de section (seul le hero garde le sien).
+   Filet pleine largeur au-dessus des sections de l'offre ; Pour qui, Blog et FAQ en titre seul. */
+.section-header[data-entete="services"],
+.section-header[data-entete="approche"],
+.section-header[data-entete="avantages"],
+.section-header[data-entete="cas-usage"] {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: clamp(1.5rem, 3vw, 2.25rem);
+}
+.section-header h2 { max-width: 24ch; text-wrap: balance; }
+/* Étape : fond teinté, sans bordure */
+.step,
+html[dir="rtl"] .step { border-color: transparent; background: var(--mq-teinte); }
+/* Icône : aplat très léger, carré à angles doux (pas de cercle) */
+.benefit-icon { padding: 0.9rem; border-radius: 12px; background: var(--mq-teinte); display: inline-flex; }
+.benefit-icon svg { width: 32px; height: 32px; }
