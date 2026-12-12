@@ -151,7 +151,8 @@ Anti-références : sites d'agences IA génériques (dégradés violets, cerveau
 ## Layout
 
 - Conteneur `1120px` (`--wrap`), gouttière fluide `clamp(1.25rem, 5vw, 3rem)`, sections espacées de `clamp(4rem, 9vw, 7rem)`.
-- **Alignement à gauche par défaut.** Le centrage est réservé au CTA final.
+- **Alignement à gauche par défaut.** Le centrage est réservé au CTA final et aux en-têtes de section empilés sous 969 px (décision de Nicolas, 12/12/2026).
+- **En-têtes de section (accueil) :** sans surtitre ; à partir de 969 px, titre (38 %) et chapeau (62 %, `clamp(1.15rem, 1.6vw, 1.4rem)`, interlignage 1.5) côte à côte au-dessus d'un filet ; dans Approche, titre et chapeau d'un côté, poignée de main de l'autre. Sous 969 px : empilés, centrés, filet court centré.
 - Étapes en deux colonnes (titre 38 % / contenu 62 %) séparées par un filet, numérotées « Étape 1 ».
 - Points de rupture : 968, 640, 480, 420 px. Mobile d'abord : à 390×844, le H1 et le bouton principal sont visibles sans défiler.
 - Cibles tactiles ≥ 44×44 px.
