@@ -1,0 +1,17 @@
+/* M1 · Numérotation éditoriale : « 01 — Nos services IA » en étiquette non capitale,
+   sur les 4 chapitres de l'offre ; Pour qui, Blog et FAQ en titre seul. */
+.section-index {
+    display: flex; align-items: baseline; gap: 0.75rem;
+    margin: 0 0 1rem; padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--border);
+    font: 500 0.85rem/1.4 'Work Sans', sans-serif; letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+html[dir="rtl"] .section-index { font-family: 'Tajawal', 'Work Sans', sans-serif; letter-spacing: 0; font-size: 0.95rem; }
+.section-index-num {
+    font: 400 1.6rem/1 'Cormorant Garamond', Georgia, serif;
+    color: var(--mq-or-texte); letter-spacing: 0;
+}
+.section-header h2 { max-width: 22ch; text-wrap: balance; }
+/* Étape : bordure complète 1 px */
+.step { background: var(--surface); }

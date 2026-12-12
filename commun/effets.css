@@ -1,0 +1,60 @@
+/* WORK-20 · Effets génériques retirés (commun aux 3 variantes).
+   Aplats à la place des dégradés or, aucune ombre or, aucune barre latérale. */
+:root { --mq-or-texte: #87611f; --mq-teinte: rgba(201, 160, 95, 0.12); }
+[data-theme="dark"] { --mq-or-texte: #c9a05f; --mq-teinte: rgba(201, 160, 95, 0.10); }
+
+/* En-têtes : alignés au début de ligne (droite en arabe), le centrage reste au CTA final */
+.section-header { text-align: start; max-width: 1120px; margin-inline: auto; }
+.section-header .subtitle,
+.section-header .section-subtitle { margin-inline: 0; max-width: 62ch; }
+.section-header .handshake-container { margin-inline: 0; }
+
+/* Bouton Contact de l'en-tête : or à plat */
+.cta-nav,
+.cta-nav:hover { background: var(--accent); box-shadow: none; }
+.cta-nav:hover { background: #d4b589; box-shadow: var(--shadow-hover); }
+
+/* Cercle derrière la mascotte : aplat, sans lueur (la mascotte ne change pas) */
+.visual-circle,
+[data-theme="dark"] .visual-circle { background: #e8d4b0; box-shadow: none; }
+[data-theme="dark"] .visual-circle { background: #1a1f2e; border: 1px solid #2d3748; }
+
+/* Voiles dégradés au survol : retirés */
+.service-card::before,
+.step::before { content: none; }
+
+/* Étapes Approche : plus de barre latérale (bordure ou fond teinté selon la variante) */
+.step,
+html[dir="rtl"] .step { border: 1px solid var(--border); border-radius: 14px; }
+.step-number { color: var(--mq-or-texte); }
+.step:hover .step-content h3 { color: var(--text-primary); }
+
+/* Icônes Avantages : au trait, jamais dans un cercle coloré */
+.benefit-icon {
+    width: auto; height: auto; background: none; border-radius: 0;
+    color: var(--mq-or-texte); margin: 0 auto 1.25rem;
+}
+.benefit-icon svg { width: 40px; height: 40px; }
+
+/* FAQ et carrousel : survol neutre, sans lueur */
+.faq-item:hover,
+[data-theme="dark"] .faq-item:hover { box-shadow: var(--shadow-hover); }
+.carousel-card:hover { box-shadow: var(--shadow-hover); }
+
+/* CTA final : bouton or à plat, sans pulsation, sans reflet, sans grossissement */
+.cta-primary,
+[data-theme="dark"] .cta-primary {
+    background: var(--accent) !important;
+    border: 1px solid var(--accent) !important;
+    box-shadow: none;
+    animation: none;
+    border-radius: 4px !important;
+}
+.cta-primary::before { content: none; }
+.cta-primary:hover,
+[data-theme="dark"] .cta-primary:hover {
+    background: #d4b589 !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+.cta-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
