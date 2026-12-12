@@ -62,9 +62,11 @@
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --duration-fast: 150ms;
     --duration-base: 200ms;
-    --duration-reveal: 500ms;
-    --reveal-distance: 16px;
+    --duration-reveal: 600ms;
+    --duration-morph: 450ms;     /* image de la carte du blog → image de l'article */
+    --reveal-distance: 24px;
     --reveal-stagger: 60ms;
+    --reveal-zoom: 1.06;         /* mise au point des illustrations à l'apparition */
 }
 
 /* Rôles, mode sombre (mode par défaut du site) */
@@ -77,6 +79,7 @@
     --color-line: #2d3748;
     --color-link: var(--color-gold);
     --shadow-piece: 0 24px 60px rgba(0, 0, 0, 0.45);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -86,5 +89,6 @@
         --duration-reveal: 0ms;
         --reveal-distance: 0px;
         --reveal-stagger: 0ms;
+        --reveal-zoom: 1;
     }
 }
