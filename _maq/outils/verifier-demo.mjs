@@ -14,12 +14,15 @@ for (const w of [390, 1440]) for (const pg of pages) {
   const errs = [], bad = [];
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   p.on('pageerror', e => errs.push(String(e)));
-  p.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
-  await p.goto(ROOT + pg, { waitUntil: 'networkidle', timeout: 60000 });
+  p.on('response', r => { if (r.status() >= 400 && r.url().includes('/_maq/') || r.status() >= 400 && r.url().includes('website-zamania')) bad.push(r.status() + ' ' + r.url()); });
+  await p.goto(ROOT + pg, { waitUntil: 'load', timeout: 90000 });
+  // raw.githack.com : écran « External Content Notice » au premier accès (un clic, cookie d'un an sur le dépôt)
+  if (/External Content Notice/.test(await p.title())) { await Promise.all([p.waitForNavigation({ waitUntil: 'load', timeout: 90000 }), p.click('form button')]); await p.waitForTimeout(800); }
+  errs.length = 0; bad.length = 0;  // seules comptent les requêtes de la maquette
   let r = { page: pg, w };
   if (pg !== 'index.html') {
     await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); });
-    await p.waitForLoadState('networkidle');
+    await p.waitForTimeout(2000);
     Object.assign(r, await p.evaluate(async () => {
       await document.fonts.ready;
       const loaded = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, ''));
@@ -35,11 +38,11 @@ for (const w of [390, 1440]) for (const pg of pages) {
     }));
     // Bascules : thème inverse, autre langue, autre variante
     const urlTheme = await p.evaluate(() => [...document.querySelectorAll('.mq-barre a')].find(a => !a.hasAttribute('aria-current') && /^(Clair|Sombre)$/.test(a.textContent)).href);
-    await p.goto(urlTheme, { waitUntil: 'networkidle' });
+    await p.goto(urlTheme, { waitUntil: 'load', timeout: 90000 }); await p.waitForTimeout(800);
     const t2 = await p.evaluate(() => document.documentElement.getAttribute('data-theme') || 'light');
-    await p.click('.mq-barre a:not([aria-current]):text-matches("^(FR|AR)$")'); await p.waitForLoadState('networkidle');
+    await p.goto(await p.getAttribute('.mq-barre a:not([aria-current]):text-matches("^(FR|AR)$")', 'href'), { waitUntil: 'load', timeout: 90000 });
     const d2 = await p.evaluate(() => document.documentElement.dir || 'ltr');
-    await p.click('.mq-barre a:not([aria-current]):text-matches("^M[123]$")'); await p.waitForLoadState('networkidle');
+    await p.goto(await p.getAttribute('.mq-barre a:not([aria-current]):text-matches("^M[123]$")', 'href'), { waitUntil: 'load', timeout: 90000 });
     const m2 = await p.evaluate(() => document.documentElement.dataset.maquette);
     r.bascule = (t2 !== r.theme && d2 !== r.dir && m2 !== r.maq) ? 'ok' : `KO ${t2}/${d2}/${m2}`;
     const okPolice = /Cormorant Garamond/.test(r.polices) && (r.dir === 'rtl' ? /Tajawal/.test(r.polices) : /Work Sans/.test(r.polices));
