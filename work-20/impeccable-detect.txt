@@ -1,0 +1,9 @@
+impeccable detect 4.13.11 — main (82b8d4d) → feat/WORK-20-entetes-effets
+ar/index.html: cramped-padding 2→2, dark-glow 3→0, design-system-color 1→1, design-system-radius 5→5, kicker-above-heading 6→1
+css/blog.css: design-system-color 7→7, design-system-font-size 19→19, design-system-radius 12→12
+css/dark-mode.css: design-system-color 3→3, design-system-radius 1→1
+css/rtl.css: design-system-color 1→1
+css/styles.css: design-system-color 14→11, design-system-font-size 32→32, design-system-radius 9→9, side-tab 1→0
+en/index.html: cramped-padding 2→2, dark-glow 3→0, design-system-color 1→1, design-system-radius 5→5, kicker-above-heading 6→1, marketing-buzzword 1→1, side-tab 4→0
+index.html: cramped-padding 2→2, dark-glow 3→0, design-system-color 1→1, design-system-radius 5→5, kicker-above-heading 5→0, side-tab 4→0
+total 158 → 122
