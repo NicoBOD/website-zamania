@@ -459,3 +459,43 @@ html[lang="ar"] .agent-demo { font-family: 'Tajawal', 'Work Sans', sans-serif; }
 .agent-demo.is-live #ad-p2 .ad-badge[data-from="4"].is-on { transition-delay: 1350ms; }
 .agent-demo.is-live .ad-edit .ad-old:not(.is-on) { transition-delay: 1300ms; }
 .agent-demo.is-live #ad-p2 .ad-badge[data-to="3"]:not(.is-on) { transition-delay: 1500ms; }
+
+/* ==========================================
+   S3 · COMMANDES : anomalie en risk-mid, l'agent s'arrête, l'humain tranche
+   ========================================== */
+.ad-order { inline-size: 100%; border-collapse: collapse; font-size: clamp(1.05rem, 1.8vw, 1.15rem); line-height: 1.45; }
+.ad-order th { padding: 0 0 0.4rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; text-align: start; color: var(--text-secondary); }
+.ad-order th:last-child,
+.ad-order td:last-child { inline-size: 6rem; text-align: end; }
+.ad-order td { padding: 0.5rem 0; border-block-start: 1px solid var(--ad-line); }
+.ad-flag { margin-inline-end: 0.4rem; vertical-align: -0.15em; }
+.ad-flag,
+.ad-done.is-risk { display: inline-flex; color: var(--ad-risk); }
+.ad-badge.is-risk { border-color: var(--ad-risk); color: var(--ad-risk); background: var(--ad-risk-bg); }
+.ad-qty { display: inline-grid; font-weight: 600; }
+.ad-qty > *,
+.ad-alert-slot > * { grid-area: 1 / 1; }
+.ad-qty .ad-old { color: var(--ad-risk); }
+.ad-qty .ad-new { text-decoration: underline 2px var(--ad-ink); text-underline-offset: 0.25em; }
+.ad-alert-slot { display: grid; }
+
+.ad-alert {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-self: start;
+    gap: 0.6rem;
+    margin: 0.75rem 0 0;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--ad-risk);
+    border-radius: 12px;
+    background: var(--ad-card);
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.5;
+}
+
+.ad-alert .icon { margin-block-start: 0.2em; color: var(--ad-risk); }
+.ad-alert strong { font-weight: 600; color: var(--ad-risk); }
+.ad-ghost.is-block { margin-block-start: 0.75rem; padding: 1rem 0.9rem; border: 1px solid var(--ad-line); border-radius: 12px; }
+.ad-ghost.is-block i:nth-child(2) { inline-size: 44%; }
+.agent-demo.is-live .ad-alert:not(.is-on) { transform: translateY(6px); }
+.agent-demo.is-live .ad-qty .ad-new.is-on { transition-delay: 150ms; }
