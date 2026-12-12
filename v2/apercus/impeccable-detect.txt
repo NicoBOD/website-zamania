@@ -1,0 +1,109 @@
+# impeccable detect · maquettes v2 WORK-23 (12/12/2026)
+
+## Fichiers de la démo (CSS/JS) : code 0, aucun constat
+
+5 files scanned with regex matching only (.css, .js).
+Rules that need a parsed page (tiny-text, low-contrast and other element rules) did not run on them; findings are an undercount, not a clean bill of health.
+For the full check, scan the running dev server (npx impeccable detect http://localhost:PORT) or a static site's built .html.
+
+## Pages de maquette (M1-M3 FR/AR) : code 2, constats par type
+      6 [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+      6 [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+      6 [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+      3 [kicker-above-heading] kicker "Avantages Clients" above h2 "Transformation digitale mesurable"
+      3 [kicker-above-heading] kicker "Notre Approche" above h2 "Technologie IA + expertise humaine"
+      3 [kicker-above-heading] kicker "مزايا العملاء" above h2 "تحول رقمي قابل للقياس"
+      3 [kicker-above-heading] kicker "منهجيتنا" above h2 "تكنولوجيا متطورة + خبرة بشرية"
+     12 [side-tab] border-left: 3px + border-radius: 4px
+
+Tous ces constats existent à l'identique sur main (index.html, ar/index.html) : étapes .step (side-tab), halo or du site (dark-glow), surtitres, padding de #approche. Aucun ne vise .agent-demo.
+
+## Référence main
+
+/sdc/multica-runner/workspaces/workspace-1-4b9822db603d/work-23-7a5ffbeffb45/workdir/website-zamania/index.html
+  line 586: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 595: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 604: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 613: [side-tab] border-left: 3px + border-radius: 4px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  line 398: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 963: [dark-glow] Zero-offset box-shadow glow (#c9a05f)
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 554: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  line 686: [cramped-padding] <section> "cas-usage-section": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "Nos Services IA" above h2 "Solutions d'automatisation des processus par IA"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Notre Approche" above h2 "Technologie IA + expertise humaine"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Avantages Clients" above h2 "Transformation digitale mesurable"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "Cas d'usage concrets" above h2 "Des exemples d'automatisations IA"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "F.A.Q." above h2 "Questions fréquentes"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+/sdc/multica-runner/workspaces/workspace-1-4b9822db603d/work-23-7a5ffbeffb45/workdir/website-zamania/ar/index.html
+  line 214: [dark-glow] Colored box-shadow glow (#c9a05f) on dark background
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 664: [dark-glow] Zero-offset box-shadow glow (#c9a05f)
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+  line 322: [cramped-padding] <section> "approach": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  line 425: [cramped-padding] <section> "cas-usage-section": children flush against bg on right/left (no inset)
+    → Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.
+  [kicker-above-heading] kicker "ذكاء اصطناعي مُفصّل على المقاس" above h1 "أعد الوقت لشركتك مع وكيل ذكاء اصطناعي ذكي"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "خدمات الذكاء الاصطناعي" above h2 "حلول أتمتة العمليات بالذكاء الاصطناعي"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "منهجيتنا" above h2 "تكنولوجيا متطورة + خبرة بشرية"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "مزايا العملاء" above h2 "تحول رقمي قابل للقياس"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "أمثلة واقعية" above h2 "أمثلة على أتمتة الذكاء الاصطناعي"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [kicker-above-heading] kicker "الأسئلة الشائعة" above h2 "أسئلة متكررة"
+    → A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.
+  [dark-glow] Colored box-shadow glow (#c9a05f) on dark page
+    → Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default "cool" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.
+
+25 anti-patterns found.
+
+── Advisory (not counted as failures) ──
+
+/sdc/multica-runner/workspaces/workspace-1-4b9822db603d/work-23-7a5ffbeffb45/workdir/website-zamania/index.html
+  [design-system-radius] border-radius 30px on button is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 50px on a "Contact" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 2px on a "Demander une démo" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 8px on div "Optimisation de productivité Augmentatio" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 5px on a "Lire l'article" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-color] text color rgb(184, 187, 196) on p "L'automatisation par intelligence artifi" is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+
+/sdc/multica-runner/workspaces/workspace-1-4b9822db603d/work-23-7a5ffbeffb45/workdir/website-zamania/ar/index.html
+  [design-system-radius] border-radius 30px on button is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 50px on a "تواصل معنا" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 2px on a "طلب تجربة (Demo)" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 8px on div "تحسين الإنتاجية زيادة متوسطة بنسبة 40% ف" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-radius] border-radius 5px on a "اقرأ المقال" is outside the DESIGN.md rounded scale
+    → A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.
+  [design-system-color] text color rgb(184, 187, 196) on p "تسمح الأتمتة بتحرير فرقك من المهام المتك" is outside DESIGN.md colors
+    → A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.
+
+12 advisory notes. Suppress with --no-advisory.

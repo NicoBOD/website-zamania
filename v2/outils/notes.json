@@ -1,0 +1,53 @@
+{
+  "M1": {
+    "nom": "Onglets",
+    "notes": [
+      "Onglets nommés au-dessus de la fenêtre d'outil ; le trait de l'onglet actif se remplit pendant la lecture automatique (repère du temps restant).",
+      "À partir de 969 px : volet gauche = message reçu + travail de l'agent ; volet bande = ce que vous validez (brouillon, actions).",
+      "Un seul accent or : l'action humaine principale, qui ne s'allume que quand elle devient possible."
+    ],
+    "notes390": [
+      "Une colonne : message, journal de l'agent, puis la zone de validation.",
+      "Onglets sur toute la largeur, cible ≥ 44 px ; bouton pause dans la barre de titre."
+    ]
+  },
+  "M2": {
+    "nom": "Carrousel",
+    "notes": [
+      "Fenêtre plus étroite (920 px) en fil de conversation : message reçu au début, réponse préparée en fin de ligne.",
+      "Boutons précédent/suivant de 44 px, compteur « 1 / 3 » et points ; le point actif se remplit pendant la lecture automatique.",
+      "Le nom du cas est affiché en tête de chaque diapositive."
+    ],
+    "notes390": [
+      "Même fil, en pleine largeur ; flèches inversées en arabe (précédent à droite)."
+    ]
+  },
+  "M3": {
+    "nom": "Boîte de réception",
+    "notes": [
+      "Les 3 cas sont 3 messages d'une boîte de réception : la liste est la navigation (onglets verticaux, flèches ↑/↓ et ←/→).",
+      "Le message ouvert occupe la droite (la gauche en arabe) ; le trait sous le message actif se remplit pendant la lecture automatique.",
+      "La plus « outil » des trois ; plus haute à 390 px."
+    ],
+    "notes390": [
+      "Sous 969 px, la liste devient une rangée d'onglets (nom du cas seul)."
+    ]
+  },
+  "scenarios": {
+    "1": {
+      "nom": "Support client",
+      "notes": ["Badge : Nouveau → En préparation → À valider → Envoyé.", "Le curseur humain atteint « Valider et envoyer » avant « Envoyé » ; le pied « Rien n'est parti sans vous » arrive avec la confirmation."],
+      "etapes": {"1": "1 · message reçu (panneau déjà rempli)", "2": "2 · recherche (seule étape avec rotation)", "3": "3 · facture retrouvée + vignette PDF", "4": "4 · le brouillon s'écrit", "5": "5 · le curseur clique « Valider et envoyer »", "6": "6 · Envoyé · 9 h 05"}
+    },
+    "2": {
+      "nom": "Prospection",
+      "notes": ["Badge : Nouveau contact → Qualifié → À valider → Modifié par vous → Envoyé.", "« jeudi à 10 h » est sélectionné (fond teinté) puis remplacé par « mardi à 14 h », souligné or encre, avec l'étiquette « Modifié par vous » avant l'envoi. Aucune lettre barrée."],
+      "etapes": {"1": "1 · formulaire du site reçu", "2": "2 · qualification", "3": "3 · agenda consulté, le brouillon s'écrit", "4a": "4 · le curseur sélectionne « jeudi à 10 h »", "4b": "4 · remplacé par « mardi à 14 h »", "5": "5 · le curseur clique « Envoyer »", "6": "6 · Envoyé · 10 h 17"}
+    },
+    "3": {
+      "nom": "Commandes",
+      "notes": ["Badge : Reçue → Vérification → En attente de votre décision → Corrigée par vous.", "Alerte en risk-mid (#8a6420, ocre clair en sombre) avec ph-warning, jamais en or ; aucune confirmation avant le clic humain sur « Corriger à 40 »."],
+      "etapes": {"1": "1 · commande n° 2047 reçue", "2": "2 · vérification", "3": "3 · anomalie : commande en attente", "4": "4 · trois choix proposés", "5": "5 · le curseur clique « Corriger à 40 »", "6": "6 · quantité corrigée à 40"}
+    }
+  }
+}

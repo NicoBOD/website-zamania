@@ -1,0 +1,720 @@
+/* ==========================================
+   DÉMO « L'HUMAIN GARDE LA MAIN » · socle commun v2 (proposé : css/demo.css)
+   ==========================================
+   Fenêtre d'outil, en-tête de message, volet agent, badges, curseur, états.
+   La disposition propre à chaque variante est dans <M>/variante.css.
+   - Sans JS : les 3 panneaux s'empilent dans leur état final.
+   - .is-live (JS) : panneaux superposés dans la même cellule, étapes
+     révélées par .is-on (opacity seule, la place est toujours réservée :
+     aucune variation de hauteur).
+   - Transform et opacity uniquement, propriétés listées, var(--ease-out).
+   - Un seul accent or : l'action humaine principale (.ad-btn.is-go).
+   ========================================== */
+
+.agent-demo {
+    --ad-card: #ffffff;
+    --ad-band: #f1f4f7;
+    --ad-line: #e1e8ed;
+    --ad-ink: #87611f;                   /* or encre : repères, anneau */
+    --ad-risk: #8a6420;                  /* risk-mid */
+    --ad-risk-bg: rgba(138, 100, 32, 0.08);
+    --ad-sel: rgba(201, 160, 95, 0.32);  /* surlignage teinté */
+    --ad-cursor: #0f1419;
+    --ad-shadow: 0 24px 60px rgba(15, 20, 25, 0.12);
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 1120px;
+    margin: 0 auto;
+    text-align: start;
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .agent-demo {
+    --ad-card: #0f1419;
+    --ad-band: #1a1f2e;
+    --ad-line: #2d3748;
+    --ad-ink: #e8d4b0;
+    --ad-risk: #e3b76c;                  /* équivalent clair, 8,9:1 sur #0f1419 */
+    --ad-risk-bg: rgba(227, 183, 108, 0.1);
+    --ad-sel: rgba(201, 160, 95, 0.3);
+    --ad-cursor: #f5f6f7;
+    --ad-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+html[lang="ar"] .agent-demo {
+    font-family: 'Tajawal', 'Work Sans', sans-serif;
+}
+
+.agent-demo .icon {
+    inline-size: 1.15em;
+    block-size: 1.15em;
+    flex: none;
+    fill: currentColor;
+}
+
+/* ---------- Fenêtre ---------- */
+.ad-window {
+    position: relative;
+    background: var(--ad-card);
+    border: 1px solid var(--ad-line);
+    border-radius: 14px;
+    box-shadow: var(--ad-shadow);
+    overflow: hidden;
+}
+
+.ad-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 3.25rem;
+    padding: 0.35rem 0.5rem 0.35rem 1.1rem;
+    padding-inline: 1.1rem 0.5rem;
+    background: var(--ad-band);
+    border-block-end: 1px solid var(--ad-line);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.ad-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+}
+
+@media (max-width: 479px) {
+    .ad-titlebar { gap: 0.5rem; letter-spacing: 0.02em; }
+    .ad-app .icon { display: none; }
+}
+
+.ad-tag {
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--ad-line);
+    border-radius: 999px;
+    color: var(--text-secondary);
+}
+
+.ad-toggle {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.ad-toggle[hidden] { display: none; }
+.ad-toggle .icon { inline-size: 1.25rem; block-size: 1.25rem; }
+.ad-toggle .icon-play,
+.ad-toggle[aria-pressed="true"] .icon-pause { display: none; }
+.ad-toggle[aria-pressed="true"] .icon-play { display: block; }
+
+.agent-demo button:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+/* ---------- Panneaux ---------- */
+.ad-panels {
+    display: grid;
+    gap: 2rem;
+}
+
+.ad-panel {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.ad-case {
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.ad-in,
+.ad-out {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    min-inline-size: 0;
+}
+
+.ad-out {
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--ad-band);
+}
+
+/* ---------- En-tête de message ---------- */
+.ad-msg {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+    align-items: center;
+}
+
+.ad-avatar {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 999px;
+    background: var(--ad-band);
+    border: 1px solid var(--ad-line);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ad-ink);
+}
+
+.ad-who {
+    display: grid;
+    min-inline-size: 0;
+}
+
+.ad-from {
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.ad-subject,
+.ad-time {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.ad-time { align-self: start; white-space: nowrap; }
+
+.ad-badges {
+    grid-column: 2 / -1;
+    display: inline-grid;
+    justify-self: start;
+}
+
+.ad-badges > * { grid-area: 1 / 1; justify-self: start; }
+
+.ad-badge {
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--ad-line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: var(--text-secondary);
+}
+
+.ad-badge.is-wait { border-color: var(--text-primary); color: var(--text-primary); }
+.ad-badge.is-risk { border-color: var(--ad-risk); color: var(--ad-risk); background: var(--ad-risk-bg); }
+.ad-badge.is-ok { color: var(--text-primary); }
+
+.ad-body {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.55;
+}
+
+/* ---------- Commande (S3) ---------- */
+.ad-order {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.45;
+}
+
+.ad-order th {
+    padding: 0 0 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: start;
+    color: var(--text-secondary);
+}
+
+.ad-order th:last-child,
+.ad-order td:last-child { text-align: end; inline-size: 6rem; }
+
+.ad-order td {
+    padding: 0.5rem 0;
+    border-block-start: 1px solid var(--ad-line);
+}
+
+.ad-row-risk td:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.ad-flag { display: inline-flex; color: var(--ad-risk); }
+
+.ad-qty {
+    display: inline-grid;
+    font-weight: 600;
+}
+
+.ad-qty .ad-old { color: var(--ad-risk); }
+
+/* ---------- Volet agent ---------- */
+.ad-label {
+    display: block;
+    margin-block-end: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.ad-step,
+.ad-alert-slot,
+.ad-slot,
+.ad-state,
+.ad-bar {
+    display: grid;
+}
+
+.ad-step > *,
+.ad-alert-slot > *,
+.ad-slot > *,
+.ad-state > *,
+.ad-bar > * { grid-area: 1 / 1; }
+
+.ad-log {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ad-real {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.6rem;
+    row-gap: 0.6rem;
+    align-items: center;
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.45;
+}
+
+.ad-state { color: var(--text-secondary); }
+.ad-done { color: var(--text-primary); }
+.ad-done.is-risk { color: var(--ad-risk); }
+
+.ad-file {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-self: start;
+    padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+    padding-inline: 0.5rem 0.9rem;
+    background: var(--ad-card);
+    border: 1px solid var(--ad-line);
+    border-radius: 4px;
+}
+
+/* Vignette PDF en CSS : page à coin plié */
+.ad-pdf {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    inline-size: 2.25rem;
+    block-size: 2.75rem;
+    padding-block-end: 0.3rem;
+    background: var(--ad-band);
+    border: 1px solid var(--ad-line);
+    border-radius: 4px 12px 4px 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+}
+
+.ad-fmeta { display: grid; line-height: 1.35; }
+.ad-fname { font-weight: 600; }
+.ad-fsize { font-size: 0.85rem; color: var(--text-secondary); }
+
+.ad-alert {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-self: start;
+    gap: 0.6rem;
+    margin: 0.75rem 0 0;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--ad-risk);
+    border-radius: 12px;
+    background: var(--ad-card);
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.5;
+}
+
+.ad-alert .icon { margin-block-start: 0.2em; color: var(--ad-risk); }
+.ad-alert strong { font-weight: 600; color: var(--ad-risk); }
+
+/* Fantômes et squelettes : la place du contenu à venir n'est jamais vide */
+.ad-ghost {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-block: 0.45rem;
+}
+
+.ad-ghost i {
+    display: block;
+    inline-size: 62%;
+    block-size: 0.7rem;
+    border-radius: 999px;
+    background: var(--ad-line);
+}
+
+.ad-ghost i.is-chip {
+    inline-size: 10.5rem;
+    block-size: 3.1rem;
+    margin-inline-start: 1.75rem;
+    border-radius: 4px;
+}
+
+.ad-ghost.is-block {
+    margin-block-start: 0.75rem;
+    padding: 1rem 0.9rem;
+    border: 1px solid var(--ad-line);
+    border-radius: 12px;
+}
+
+.ad-ghost.is-block i:nth-child(2) { inline-size: 44%; }
+
+.ad-skel {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding-block: 0.4rem;
+}
+
+.ad-skel i {
+    display: block;
+    block-size: 0.7rem;
+    border-radius: 999px;
+    background: var(--ad-line);
+}
+
+.ad-skel i:nth-child(2) { inline-size: 86%; }
+.ad-skel i:nth-child(3) { inline-size: 58%; }
+.ad-skel.is-short i { inline-size: 64%; }
+
+/* ---------- Brouillon ---------- */
+.ad-draft {
+    padding: 0.9rem 1rem;
+    background: var(--ad-card);
+    border: 1px solid var(--ad-line);
+    border-radius: 12px;
+}
+
+.ad-to {
+    display: block;
+    margin-block-end: 0.5rem;
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid var(--ad-line);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.ad-type {
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.55;
+}
+
+.ad-attach,
+.ad-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-block-start: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.ad-mark {
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--ad-ink);
+    border-radius: 999px;
+    color: var(--ad-ink);
+}
+
+/* Correction humaine : nouveau texte souligné or encre, ancien remplacé (jamais barré) */
+.ad-nobr { white-space: nowrap; }
+
+.ad-edit {
+    position: relative;
+    display: inline-grid;
+    white-space: nowrap;
+}
+
+.ad-edit > *,
+.ad-qty > * { grid-area: 1 / 1; }
+
+.ad-u,
+.ad-qty .ad-new {
+    text-decoration: underline;
+    text-decoration-color: var(--ad-ink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+}
+
+.ad-qty .ad-new { color: var(--text-primary); }
+
+.ad-sel {
+    border-radius: 4px;
+    background: var(--ad-sel);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    margin-inline: -0.15em;
+}
+
+[dir="rtl"] .ad-sel { transform-origin: right center; }
+
+/* ---------- Barre d'actions ---------- */
+.ad-bar { align-items: center; }
+
+.ad-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ad-btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--ad-line);
+    border-radius: 4px;
+    background: var(--ad-card);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.ad-btn.is-go { padding: 0; overflow: visible; }
+.ad-btn-off,
+.ad-btn-on {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+}
+
+.ad-btn-on {
+    background: var(--accent);
+    color: #1a2332;
+    opacity: 0;
+}
+
+.ad-btn.is-ready .ad-btn-on { opacity: 1; }
+.ad-btn.is-ready { border-color: var(--accent); }
+
+/* Anneau de l'action humaine : 2 px, or encre / or clair, sans lueur */
+.ad-btn.is-go::after,
+.ad-edit::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--ad-ink);
+    border-radius: 7px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ad-confirm {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.ad-ok-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    line-height: 1.4;
+}
+
+.ad-pied {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+/* ---------- Navigation (commune aux variantes) ---------- */
+.agent-demo .ad-nav[hidden] { display: none; }
+
+/* ---------- Curseur humain ---------- */
+.ad-cursor {
+    position: absolute;
+    inset-block-start: 0;
+    left: 0;                             /* repère physique : la cible est calculée en px depuis le bord gauche */
+    z-index: 3;
+    display: none;
+    color: var(--ad-cursor);
+    opacity: 0;
+    pointer-events: none;
+    transition-property: transform, opacity;
+    transition-duration: 550ms, 200ms;
+    transition-timing-function: var(--ease-out);
+}
+
+.ad-cursor .icon {
+    display: block;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+}
+
+/* ==========================================
+   SANS JS : état final, 3 cas empilés
+   ========================================== */
+.agent-demo:not(.is-live) [data-to],
+.agent-demo:not(.is-live) .ad-sel { display: none; }
+
+/* ==========================================
+   AVEC JS
+   ========================================== */
+/* Changement de cas : fondu enchaîné de 300 ms, jamais de cadre vide */
+.agent-demo.is-live .ad-panels > .ad-panel {
+    grid-area: 1 / 1;
+    transition: opacity 300ms var(--ease-out), visibility 0s linear 0s;
+}
+
+.agent-demo.is-live .ad-panel[hidden] {
+    display: grid;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out), visibility 0s linear 300ms;
+}
+
+.agent-demo.is-live .ad-panel.is-fading { opacity: 0; }
+
+.agent-demo.is-live .ad-cursor { display: block; }
+.agent-demo.is-live .ad-cursor.is-on { opacity: 1; }
+
+/* Étapes : la place est réservée, seule l'opacité change */
+.agent-demo.is-live :is([data-from], [data-to]) {
+    transition-property: opacity, transform;
+    transition-duration: 400ms;
+    transition-timing-function: var(--ease-out);
+}
+
+.agent-demo.is-live :is([data-from], [data-to]):not(.is-on) {
+    opacity: 0;
+    transition-duration: 250ms;
+}
+
+.agent-demo.is-live .ad-real:not(.is-on),
+.agent-demo.is-live .ad-file:not(.is-on),
+.agent-demo.is-live .ad-alert:not(.is-on) { transform: translateY(6px); }
+
+.agent-demo.is-live .ad-btn-on { transition: opacity 300ms var(--ease-out); }
+
+/* Brouillon mot à mot (FR/EN) : 55 ms par mot ; en arabe, fondu de bloc de 400 ms */
+.agent-demo.is-live .ad-type .ad-w { opacity: 0; }
+.agent-demo.is-live .ad-type.is-on .ad-w {
+    opacity: 1;
+    transition: opacity 200ms var(--ease-out) calc(var(--i) * 55ms + 150ms);
+}
+
+/* Indicateur d'activité : rotation uniquement pendant l'étape « Recherche » */
+.agent-demo.is-live .ad-spin.is-on { animation: ad-tourne 900ms linear infinite; }
+.agent-demo.is-live:is(.is-paused) .ad-spin.is-on { animation-play-state: paused; }
+
+@keyframes ad-tourne { to { transform: rotate(360deg); } }
+
+.ad-spin { transform-origin: 50% 50%; }
+
+/* Squelettes du brouillon : respiration discrète pendant que l'agent travaille */
+.agent-demo.is-live .ad-panel:is([data-step="2"], [data-step="3"]) :is(.ad-skel, .ad-ghost).is-on i {
+    animation: ad-respire 1200ms var(--ease-out) infinite alternate;
+}
+
+@keyframes ad-respire { to { opacity: 0.45; } }
+
+/* Clic humain : appui scale(0.97) 150 ms, puis anneau */
+.agent-demo.is-live .ad-btn.is-clicked { animation: ad-appui 150ms var(--ease-out) 650ms 1 both; }
+.agent-demo.is-live .is-clicked::after {
+    opacity: 1;
+    transition: opacity 200ms var(--ease-out) 600ms;
+}
+
+@keyframes ad-appui {
+    50% { transform: scale(0.97); }
+    to { transform: scale(1); }
+}
+
+.agent-demo.is-live .ad-cursor.is-press .icon { animation: ad-appui 150ms var(--ease-out) 650ms 1 both; }
+
+/* S2 : sélection teintée puis remplacement */
+.agent-demo.is-live .ad-edit.is-clicked .ad-sel {
+    animation: ad-selection 1300ms var(--ease-out) 650ms 1 both;
+}
+
+@keyframes ad-selection {
+    0% { opacity: 1; transform: scaleX(0); }
+    30% { opacity: 1; transform: scaleX(1); }
+    75% { opacity: 1; transform: scaleX(1); }
+    100% { opacity: 0; transform: scaleX(1); }
+}
+
+.agent-demo.is-live .ad-edit .ad-new.is-on,
+.agent-demo.is-live .ad-mark.is-on { transition-delay: 1350ms; }
+.agent-demo.is-live .ad-edit .ad-old:not(.is-on) { transition-delay: 1250ms; }
+.agent-demo.is-live #ad-p2 .ad-badge[data-from="4"].is-on { transition-delay: 1350ms; }
+.agent-demo.is-live #ad-p2 .ad-badge[data-to="3"]:not(.is-on) { transition-delay: 1300ms; }
+
+/* S3 et clic : la confirmation arrive après l'appui */
+.agent-demo.is-live .ad-qty .ad-new.is-on { transition-delay: 150ms; }
+
+/* Pause : tout est figé */
+.agent-demo.is-live.is-paused *,
+.agent-demo.is-live.is-paused *::after { animation-play-state: paused; }
+
+/* Remise à zéro instantanée (changement de cas, boucle) */
+.agent-demo .is-instant,
+.agent-demo .is-instant *,
+.agent-demo .is-instant *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Mouvement réduit : états finaux, aucune transition */
+.agent-demo.is-reduced *,
+.agent-demo.is-reduced *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+.agent-demo.is-reduced .ad-cursor { display: none; }
+
+/* Journal de l'agent sous le message reçu */
+.ad-in .ad-work {
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--ad-line);
+}

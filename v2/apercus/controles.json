@@ -1,0 +1,1120 @@
+{
+  "pages": [
+    {
+      "maquette": "M1",
+      "lang": "fr",
+      "largeur": 390,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.91,
+        "t": "Boîte de travail de l'agent"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M1",
+      "lang": "fr",
+      "largeur": 390,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "Envoyer"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M1",
+      "lang": "fr",
+      "largeur": 1440,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.91,
+        "t": "Boîte de travail de l'agent"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M1",
+      "lang": "fr",
+      "largeur": 1440,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "Envoyer"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M1",
+      "lang": "ar",
+      "largeur": 390,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.91,
+        "t": "مساحة عمل الوكيل"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M1",
+      "lang": "ar",
+      "largeur": 390,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "إرسال"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M1",
+      "lang": "ar",
+      "largeur": 1440,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.91,
+        "t": "مساحة عمل الوكيل"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M1",
+      "lang": "ar",
+      "largeur": 1440,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "إرسال"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M2",
+      "lang": "fr",
+      "largeur": 390,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.85,
+        "t": "En attente de votre décision"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M2",
+      "lang": "fr",
+      "largeur": 390,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "Envoyer"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M2",
+      "lang": "fr",
+      "largeur": 1440,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.85,
+        "t": "En attente de votre décision"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M2",
+      "lang": "fr",
+      "largeur": 1440,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "Envoyer"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M2",
+      "lang": "ar",
+      "largeur": 390,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.85,
+        "t": "بانتظار قراركم"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M2",
+      "lang": "ar",
+      "largeur": 390,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "إرسال"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M2",
+      "lang": "ar",
+      "largeur": 1440,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.85,
+        "t": "بانتظار قراركم"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M2",
+      "lang": "ar",
+      "largeur": 1440,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "إرسال"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M3",
+      "lang": "fr",
+      "largeur": 390,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.91,
+        "t": "Boîte de travail de l'agent"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M3",
+      "lang": "fr",
+      "largeur": 390,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "Envoyer"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M3",
+      "lang": "fr",
+      "largeur": 1440,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.91,
+        "t": "Boîte de travail de l'agent"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M3",
+      "lang": "fr",
+      "largeur": 1440,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "Envoyer"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M3",
+      "lang": "ar",
+      "largeur": 390,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.91,
+        "t": "مساحة عمل الوكيل"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M3",
+      "lang": "ar",
+      "largeur": 390,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 16.8,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "إرسال"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M3",
+      "lang": "ar",
+      "largeur": 1440,
+      "theme": "clair",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 4.91,
+        "t": "مساحة عمل الوكيل"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    },
+    {
+      "maquette": "M3",
+      "lang": "ar",
+      "largeur": 1440,
+      "theme": "sombre",
+      "erreursConsole": [],
+      "http4xx": [],
+      "figures": 1,
+      "panneaux": 3,
+      "libellesManquants": [],
+      "debordement": false,
+      "imagesCassees": [],
+      "texteMinPx": 18.4,
+      "metaMinPx": 13.6,
+      "contrasteMin": {
+        "r": 6.52,
+        "t": "إرسال"
+      },
+      "sousLe45": [],
+      "deborde": 0,
+      "poigneeDeMain": true
+    }
+  ],
+  "boucle": {
+    "M3-fr-1440": {
+      "ordre": "1 → 2 → 3 → 1",
+      "dureesS": {
+        "S1": 13.7,
+        "S2": 14.2,
+        "S3": 13.4
+      },
+      "ecartHauteurPx": 0,
+      "curseurSurBouton": true,
+      "confirmationAvantClic": false,
+      "erreurs": []
+    },
+    "M2-fr-1440": {
+      "ordre": "1 → 2 → 3 → 1",
+      "dureesS": {
+        "S1": 13.7,
+        "S2": 14.4,
+        "S3": 13.1
+      },
+      "ecartHauteurPx": 0,
+      "curseurSurBouton": true,
+      "confirmationAvantClic": false,
+      "erreurs": []
+    },
+    "M1-fr-1440": {
+      "ordre": "1 → 2 → 3 → 1",
+      "dureesS": {
+        "S1": 13.7,
+        "S2": 14.4,
+        "S3": 13.1
+      },
+      "ecartHauteurPx": 0,
+      "curseurSurBouton": true,
+      "confirmationAvantClic": false,
+      "erreurs": []
+    },
+    "M1-ar-390": {
+      "ordre": "1 → 2 → 3 → 1",
+      "dureesS": {
+        "S1": 13.6,
+        "S2": 14.4,
+        "S3": 13.4
+      },
+      "ecartHauteurPx": 0,
+      "curseurSurBouton": true,
+      "confirmationAvantClic": false,
+      "erreurs": []
+    },
+    "M2-ar-390": {
+      "ordre": "1 → 2 → 3 → 1",
+      "dureesS": {
+        "S1": 13.7,
+        "S2": 14.4,
+        "S3": 13.1
+      },
+      "ecartHauteurPx": 0,
+      "curseurSurBouton": true,
+      "confirmationAvantClic": false,
+      "erreurs": []
+    },
+    "M3-ar-390": {
+      "ordre": "1 → 2 → 3 → 1",
+      "dureesS": {
+        "S1": 13.6,
+        "S2": 14.2,
+        "S3": 13.4
+      },
+      "ecartHauteurPx": 0,
+      "curseurSurBouton": true,
+      "confirmationAvantClic": false,
+      "erreurs": []
+    }
+  },
+  "navigation": {
+    "M3-fr": {
+      "clavier": {
+        "flecheAvant": "ad-t2:true",
+        "fin": "ad-t3",
+        "debut": "ad-t1",
+        "deuxFoisAvant": "ad-t3",
+        "ok": true
+      },
+      "choixManuel": {
+        "scenariosVus": "3",
+        "resteSurLeChoix": true
+      }
+    },
+    "M2-fr": {
+      "carrousel": {
+        "prec": [
+          44,
+          44
+        ],
+        "suiv": [
+          44,
+          44
+        ],
+        "precADroite": false,
+        "iconePrec": "ph-caret-left",
+        "role": "carrousel",
+        "diapo": "diapositive",
+        "labelDiapo": "1 sur 3 · Support client"
+      },
+      "choixManuel": {
+        "scenariosVus": "3",
+        "resteSurLeChoix": true
+      }
+    },
+    "M1-ar": {
+      "clavier": {
+        "flecheAvant": "ad-t2:true",
+        "fin": "ad-t3",
+        "debut": "ad-t1",
+        "deuxFoisAvant": "ad-t3",
+        "ok": true
+      },
+      "choixManuel": {
+        "scenariosVus": "3",
+        "resteSurLeChoix": true
+      }
+    },
+    "M3-ar": {
+      "clavier": {
+        "flecheAvant": "ad-t2:true",
+        "fin": "ad-t3",
+        "debut": "ad-t1",
+        "deuxFoisAvant": "ad-t3",
+        "ok": true
+      },
+      "choixManuel": {
+        "scenariosVus": "3",
+        "resteSurLeChoix": true
+      }
+    },
+    "M2-ar": {
+      "carrousel": {
+        "prec": [
+          44,
+          44
+        ],
+        "suiv": [
+          44,
+          44
+        ],
+        "precADroite": true,
+        "iconePrec": "ph-caret-right",
+        "role": "عرض دوّار",
+        "diapo": "شريحة",
+        "labelDiapo": "1 من 3 · دعم العملاء"
+      },
+      "choixManuel": {
+        "scenariosVus": "3",
+        "resteSurLeChoix": true
+      }
+    },
+    "M1-fr": {
+      "clavier": {
+        "flecheAvant": "ad-t2:true",
+        "fin": "ad-t3",
+        "debut": "ad-t1",
+        "deuxFoisAvant": "ad-t3",
+        "ok": true
+      },
+      "choixManuel": {
+        "scenariosVus": "3",
+        "resteSurLeChoix": true
+      }
+    }
+  },
+  "pause": {
+    "M1": {
+      "apresAppui": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apres6s": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apresAllerRetourEcran": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apresSecondAppui": {
+        "cle": "1.3",
+        "pressed": "false",
+        "label": "Mettre la démonstration en pause",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "figeePendantPause": true,
+      "reprise": true,
+      "horsEcran": {
+        "avant": "1.4",
+        "apres6s": "1.4",
+        "retour": "1.5",
+        "fige": true
+      },
+      "ongletCache": {
+        "avant": "1.5",
+        "apres5s": "1.5",
+        "retour": "1.6",
+        "fige": true
+      }
+    },
+    "M3": {
+      "apresAppui": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apres6s": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apresAllerRetourEcran": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apresSecondAppui": {
+        "cle": "1.3",
+        "pressed": "false",
+        "label": "Mettre la démonstration en pause",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "figeePendantPause": true,
+      "reprise": true,
+      "horsEcran": {
+        "avant": "1.4",
+        "apres6s": "1.4",
+        "retour": "1.5",
+        "fige": true
+      },
+      "ongletCache": {
+        "avant": "1.5",
+        "apres5s": "1.5",
+        "retour": "1.6",
+        "fige": true
+      }
+    },
+    "M2": {
+      "apresAppui": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apres6s": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apresAllerRetourEcran": {
+        "cle": "1.2",
+        "pressed": "true",
+        "label": "Relancer la démonstration",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "apresSecondAppui": {
+        "cle": "1.3",
+        "pressed": "false",
+        "label": "Mettre la démonstration en pause",
+        "taille": [
+          44,
+          44
+        ],
+        "focus": "solid 2px"
+      },
+      "figeePendantPause": true,
+      "reprise": true,
+      "horsEcran": {
+        "avant": "1.4",
+        "apres6s": "1.4",
+        "retour": "1.5",
+        "fige": true
+      },
+      "ongletCache": {
+        "avant": "1.5",
+        "apres5s": "1.5",
+        "retour": "1.6",
+        "fige": true
+      }
+    }
+  },
+  "reduit": {
+    "M1-fr": {
+      "depart": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "apres6s": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "rienNeBouge": true,
+      "parCas": [
+        {
+          "cle": "2.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        },
+        {
+          "cle": "3.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        }
+      ],
+      "ok": true
+    },
+    "M1-ar": {
+      "depart": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "apres6s": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "rienNeBouge": true,
+      "parCas": [
+        {
+          "cle": "2.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        },
+        {
+          "cle": "3.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        }
+      ],
+      "ok": true
+    },
+    "M2-fr": {
+      "depart": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "apres6s": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "rienNeBouge": true,
+      "parCas": [
+        {
+          "cle": "2.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        },
+        {
+          "cle": "3.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        }
+      ],
+      "ok": true
+    },
+    "M2-ar": {
+      "depart": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "apres6s": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "rienNeBouge": true,
+      "parCas": [
+        {
+          "cle": "2.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        },
+        {
+          "cle": "3.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        }
+      ],
+      "ok": true
+    },
+    "M3-fr": {
+      "depart": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "apres6s": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "rienNeBouge": true,
+      "parCas": [
+        {
+          "cle": "2.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        },
+        {
+          "cle": "3.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        }
+      ],
+      "ok": true
+    },
+    "M3-ar": {
+      "depart": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "apres6s": {
+        "cle": "1.6",
+        "confirmation": "1",
+        "curseur": "none",
+        "pause": false
+      },
+      "rienNeBouge": true,
+      "parCas": [
+        {
+          "cle": "2.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        },
+        {
+          "cle": "3.6",
+          "confirmation": "1",
+          "curseur": "none",
+          "pause": false
+        }
+      ],
+      "ok": true
+    }
+  },
+  "sansJs": {
+    "M1": {
+      "panneauxVisibles": 3,
+      "titresVisibles": 3,
+      "confirmations": 3,
+      "navigationVisible": false,
+      "pauseVisible": false,
+      "ancienTexteVisible": 0
+    },
+    "M2": {
+      "panneauxVisibles": 3,
+      "titresVisibles": 3,
+      "confirmations": 3,
+      "navigationVisible": false,
+      "pauseVisible": false,
+      "ancienTexteVisible": 0
+    },
+    "M3": {
+      "panneauxVisibles": 3,
+      "titresVisibles": 3,
+      "confirmations": 3,
+      "navigationVisible": false,
+      "pauseVisible": false,
+      "ancienTexteVisible": 0
+    }
+  },
+  "ecriture": {
+    "fr": {
+      "mots": 29
+    },
+    "ar": {
+      "mots": 0
+    }
+  },
+  "poids": {
+    "M1-fr": {
+      "figureOctets": 13714,
+      "cssOctets": 19757,
+      "jsOctets": 11485
+    },
+    "M1-ar": {
+      "figureOctets": 14478,
+      "cssOctets": 19757,
+      "jsOctets": 11485
+    },
+    "M2-fr": {
+      "figureOctets": 13952,
+      "cssOctets": 20649,
+      "jsOctets": 11485
+    },
+    "M2-ar": {
+      "figureOctets": 14716,
+      "cssOctets": 20649,
+      "jsOctets": 11485
+    },
+    "M3-fr": {
+      "figureOctets": 14243,
+      "cssOctets": 20516,
+      "jsOctets": 11485
+    },
+    "M3-ar": {
+      "figureOctets": 15049,
+      "cssOctets": 20516,
+      "jsOctets": 11485
+    }
+  }
+}

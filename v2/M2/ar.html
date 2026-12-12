@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-maquette="M2">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>WORK-23 v2 · M2 Carrousel · AR</title>
+    <script src="../commun/tete.js"></script>
+    <link rel="stylesheet" href="../site/css/fonts.css">
+    <link rel="stylesheet" href="../site/css/styles.css">
+    <link rel="stylesheet" href="../site/css/dark-mode.css">
+    <link rel="stylesheet" href="../site/css/rtl.css">
+    <style>
+        /* Animation Poignée de main (identique à l'original) */
+        .handshake-container {
+            max-width: 300px;
+            margin: 2rem auto 0;
+            display: block;
+        }
+        .handshake-anim {
+            display: block;
+            width: 100%;
+            height: auto;
+            animation: handshakeAction 2s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes handshakeAction {
+            0% { transform: translateY(0) rotate(0deg); }
+            15% { transform: translateY(-15px) rotate(-2deg); }
+            30% { transform: translateY(0) rotate(0deg); }
+            45% { transform: translateY(-10px) rotate(-1deg); }
+            60% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-5px); }
+            90% { transform: translateY(0); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+    <!-- Proposé pour le Build : css/demo.css = commun/demo.css + M2/variante.css -->
+    <link rel="stylesheet" href="../commun/demo.css">
+    <link rel="stylesheet" href="variante.css">
+    <link rel="stylesheet" href="../commun/maquette.css">
+</head>
+<body>
+<header itemscope itemtype="https://schema.org/WPHeader">
+        <nav itemscope itemtype="https://schema.org/SiteNavigationElement" aria-label="القائمة الرئيسية">
+            <a href="#" class="logo" itemprop="url" aria-label="عودة للصفحة الرئيسية">
+                <picture>
+                  <source type="image/avif" srcset="../site/images/logo-82.avif 1x, ../site/images/logo-165.avif 2x">
+                  <source type="image/webp" srcset="../site/images/logo-82.webp 1x, ../site/images/logo-165.webp 2x">
+                  <img src="../site/images/logo.png" alt="شعار ZamanIA" class="logo-img" width="349" height="360" onerror="this.style.display='none';">
+                </picture>
+                <!-- Nom de l'entreprise avec mise en valeur de "IA" -->
+                زَمَانِ<span class="highlight-ia">يَا</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#services" itemprop="url"><span itemprop="name">خدماتنا</span></a></li>
+                <li><a href="#approche" itemprop="url"><span itemprop="name">منهجيتنا</span></a></li>
+                <li><a href="#avantages" itemprop="url"><span itemprop="name">المميزات</span></a></li>
+                <li><a href="#cas-usage" itemprop="url"><span itemprop="name">أمثلة واقعية</span></a></li>
+                <li><a href="#" itemprop="url"><span itemprop="name">المدونة</span></a></li>
+                <li><a href="#faq" itemprop="url"><span itemprop="name">الأسئلة الشائعة</span></a></li>
+                
+
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="تغيير المظهر">
+                        <span class="theme-toggle-slider">
+                            <span class="theme-toggle-icon"><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="#"></use></svg><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="#"></use></svg></span>
+                        </span>
+                    </button>
+                </li>
+                
+
+                <li><a href="#contact" class="cta-nav">تواصل معنا</a></li>
+            </ul>
+            <div class="lang-dropdown">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-label="تغيير اللغة (الحالية: العربية)">
+                    <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span class="lang-code" lang="ar">عربي</span>
+                    <svg class="lang-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <ul class="lang-menu" aria-label="اللغات المتاحة">
+                    <li><a href="#" hreflang="fr" class="lang-option"><span lang="fr" dir="ltr">Français</span></a></li>
+                    <li><a href="#" hreflang="en" class="lang-option"><span lang="en" dir="ltr">English</span></a></li>
+                    <li><a href="#" hreflang="ar" class="lang-option active" aria-current="page"><span lang="ar" dir="rtl">العربية</span><svg class="lang-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></a></li>
+                </ul>
+            </div>
+            
+            <button class="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false"><svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="#"></use></svg><svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="#"></use></svg></button>
+        </nav>
+    </header>
+
+    <main>
+    <section id="approche" class="approach">
+        <div class="section-header animate">
+            <div class="section-label">منهجيتنا</div>
+            <h2>تكنولوجيا متطورة + خبرة بشرية</h2>
+            <p class="subtitle">نجمع بين أحدث تقنيات الذكاء الاصطناعي وفهم عميق لتحديات عملك لابتكار حلول تحدث فرقًا حقيقيًا.</p>
+            
+            <div class="handshake-container">
+                <picture>
+                  <source type="image/avif" srcset="../site/images/ia-humain-300.avif 1x, ../site/images/ia-humain-600.avif 2x">
+                  <source type="image/webp" srcset="../site/images/ia-humain-300.webp 1x, ../site/images/ia-humain-600.webp 2x">
+                  <img src="../site/images/ia-humain.png" alt="تعاون بين الإنسان والذكاء الاصطناعي" class="handshake-anim" width="1024" height="763" loading="lazy" decoding="async">
+                </picture>
+            </div>
+        </div>
+
+        <div class="approach-content">
+            <div class="approach-text animate">
+                <p>في زَمَانِيَا، نؤمن بأن أفضل التكنولوجيا هي التي تتكيف مع الإنسان، وليس العكس. منهجيتنا المثبتة تضمن تحولًا رقميًا ناجحًا ومستدامًا.</p>
+                <p>كل شركة فريدة من نوعها. لهذا السبب نطور حلول ذكاء اصطناعي تحترم ثقافة شركتك وتندمج بشكل طبيعي في عملياتك الحالية.</p>
+            </div>
+
+        <!-- Démonstration : l'humain garde la main sur l'IA (exemples fictifs) -->
+        <figure class="agent-demo" data-variant="m2" data-nav="carousel" aria-label="مساحة عمل الوكيل · مثال">
+            <div class="ad-window">
+            <div class="ad-titlebar">
+                <span class="ad-app"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-tray"></use></svg><span>مساحة عمل الوكيل</span></span>
+                <span class="ad-tag">مثال</span>
+                <button type="button" class="ad-toggle" aria-pressed="false" aria-label="إيقاف العرض مؤقتًا" data-label-pause="إيقاف العرض مؤقتًا" data-label-play="تشغيل العرض" hidden><svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-pause"></use></svg><svg class="icon icon-play" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-play"></use></svg></button>
+            </div>
+            <div class="ad-nav ad-carousel" hidden>
+                <button type="button" class="ad-arrow ad-prev" aria-label="السيناريو السابق"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-caret-right"></use></svg></button>
+                <span class="ad-where" aria-hidden="true"><span class="ad-count"><span class="ad-count-cur">1</span> / 3</span><span class="ad-dots"><i class="ad-dot"></i><i class="ad-dot"></i><i class="ad-dot"></i></span></span>
+                <button type="button" class="ad-arrow ad-next" aria-label="السيناريو التالي"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-caret-left"></use></svg></button>
+            </div>
+            <div class="ad-panels" data-label-role="عرض دوّار" data-label-slide="شريحة" data-label-of="من" data-label="حالات الاستخدام">
+            <section class="ad-panel" id="ad-p1" data-scenario="1" data-durations="2200,1800,1900,2600,1800,3000">
+                <h3 class="ad-case">دعم العملاء</h3>
+                <div class="ad-in">
+                    <div class="ad-msg">
+                        <span class="ad-avatar" aria-hidden="true">ل ح</span>
+                        <span class="ad-who"><span class="ad-from">ليلى حداد</span><span class="ad-subject">فاتورة شهر مارس</span></span>
+                        <span class="ad-time"><bdi dir="ltr">9:02</bdi></span>
+                        <span class="ad-badges"><span class="ad-badge" data-from="1" data-to="1" aria-hidden="true">جديد</span><span class="ad-badge" data-from="2" data-to="3" aria-hidden="true">قيد التحضير</span><span class="ad-badge is-wait" data-from="4" data-to="5" aria-hidden="true">بانتظار موافقتك</span><span class="ad-badge is-ok" data-from="6">تم الإرسال</span></span>
+                    </div>
+                    <p class="ad-body">«مرحبًا، هل يمكنكم إرسال فاتورة شهر مارس مرة أخرى؟ لم أعد أجدها.»</p>
+                    <div class="ad-work">
+                        <span class="ad-label">الوكيل</span>
+                        <ul class="ad-log"><li class="ad-step"><span class="ad-ghost" data-to="1" aria-hidden="true"><i></i></span><span class="ad-real" data-from="2"><span class="ad-state"><svg class="icon ad-spin" data-from="2" data-to="2" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-circle-notch"></use></svg><svg class="icon ad-done" data-from="3" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-check"></use></svg></span><span class="ad-line">جارٍ البحث في فواتيركم…</span></span></li><li class="ad-step"><span class="ad-ghost" data-to="2" aria-hidden="true"><i></i><i class="is-chip"></i></span><span class="ad-real" data-from="3"><span class="ad-state"><svg class="icon ad-done" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-check"></use></svg></span><span class="ad-line">تم العثور على الفاتورة <bdi dir="ltr">F-0312</bdi></span><span class="ad-file" data-from="3"><span class="ad-pdf" aria-hidden="true">PDF</span><span class="ad-fmeta"><span class="ad-fname"><bdi dir="ltr">F-0312.pdf</bdi></span><span class="ad-fsize">84 كيلوبايت</span></span></span></span></li></ul>
+                    </div>
+                </div>
+                <div class="ad-out">
+                    <div class="ad-draft">
+                        <span class="ad-label">الرد المُعَدّ</span>
+                        <span class="ad-to">إلى: ليلى حداد · رد: فاتورة شهر مارس</span>
+                        <span class="ad-slot">
+                            <span class="ad-skel" data-from="1" data-to="3" aria-hidden="true"><i></i><i></i></span>
+                            <span class="ad-type" data-from="4">مرحبًا السيدة حداد، تجدون فاتورة شهر مارس في المرفق. يومًا سعيدًا.</span>
+                        </span>
+                        <span class="ad-attach" data-from="4"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-paperclip"></use></svg><bdi dir="ltr">F-0312.pdf</bdi></span>
+                    </div>
+                    <div class="ad-bar">
+                        <span class="ad-actions" data-from="1" data-to="5" aria-hidden="true"><span class="ad-btn is-go" data-ready="4" data-click="5"><span class="ad-btn-off">الموافقة والإرسال</span><span class="ad-btn-on">الموافقة والإرسال</span></span><span class="ad-btn">تعديل</span></span>
+                        <span class="ad-confirm" data-from="6"><span class="ad-ok-line"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-check"></use></svg><span>تم الإرسال · 9:05</span></span><span class="ad-pied">لم يُرسَل شيء دون موافقتكم</span></span>
+                    </div>
+                </div>
+            </section>
+            <section class="ad-panel" id="ad-p2" data-scenario="2" data-durations="2200,1800,2700,2800,1800,3000">
+                <h3 class="ad-case">استقطاب العملاء</h3>
+                <div class="ad-in">
+                    <div class="ad-msg">
+                        <span class="ad-avatar" aria-hidden="true">ي م</span>
+                        <span class="ad-who"><span class="ad-from">يوسف منصور · شركة منصور</span><span class="ad-subject"><span class="ad-channel">نموذج الموقع</span> · طلب معلومات</span></span>
+                        <span class="ad-time"><bdi dir="ltr">10:14</bdi></span>
+                        <span class="ad-badges"><span class="ad-badge" data-from="1" data-to="1" aria-hidden="true">عميل جديد</span><span class="ad-badge" data-from="2" data-to="2" aria-hidden="true">مؤهَّل</span><span class="ad-badge is-wait" data-from="3" data-to="3" aria-hidden="true">بانتظار موافقتك</span><span class="ad-badge is-wait" data-from="4" data-to="5" aria-hidden="true">عدّلتموه بأنفسكم</span><span class="ad-badge is-ok" data-from="6">تم الإرسال</span></span>
+                    </div>
+                    <p class="ad-body">«مرحبًا، نريد أتمتة متابعة عملائنا. هل يمكنكم الاتصال بنا؟»</p>
+                    <div class="ad-work">
+                        <span class="ad-label">الوكيل</span>
+                        <ul class="ad-log"><li class="ad-step"><span class="ad-ghost" data-to="1" aria-hidden="true"><i></i></span><span class="ad-real" data-from="2"><span class="ad-state"><svg class="icon ad-spin" data-from="2" data-to="2" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-circle-notch"></use></svg><svg class="icon ad-done" data-from="3" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-check"></use></svg></span><span class="ad-line">التصنيف: طلب جاد · أولوية عالية</span></span></li><li class="ad-step"><span class="ad-ghost" data-to="2" aria-hidden="true"><i></i></span><span class="ad-real" data-from="3"><span class="ad-state"><svg class="icon ad-done" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-check"></use></svg></span><span class="ad-line">تم الاطلاع على الأجندة · موعدان متاحان هذا الأسبوع</span></span></li></ul>
+                    </div>
+                </div>
+                <div class="ad-out">
+                    <div class="ad-draft">
+                        <span class="ad-label">الرد المُعَدّ</span>
+                        <span class="ad-to">إلى: يوسف منصور · رد: طلب معلومات</span>
+                        <span class="ad-slot">
+                            <span class="ad-skel" data-from="1" data-to="2" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="ad-type" data-from="3">مرحبًا السيد منصور، شكرًا على رسالتكم. أقترح مكالمة مدتها 30 دقيقة يوم <span class="ad-nobr"><span class="ad-edit" data-click="4"><span class="ad-sel" aria-hidden="true"></span><span class="ad-new" data-from="4"><span class="ad-u">الثلاثاء الساعة 2 ظهرًا</span>.</span><span class="ad-old" data-to="3" aria-hidden="true">الخميس الساعة 10 صباحًا.</span></span></span></span>
+                        </span>
+                        <span class="ad-mark" data-from="4">عدّلتموه بأنفسكم</span>
+                    </div>
+                    <div class="ad-bar">
+                        <span class="ad-actions" data-from="1" data-to="5" aria-hidden="true"><span class="ad-btn is-go" data-ready="3" data-click="5"><span class="ad-btn-off">إرسال</span><span class="ad-btn-on">إرسال</span></span><span class="ad-btn">تعديل</span></span>
+                        <span class="ad-confirm" data-from="6"><span class="ad-ok-line"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-check"></use></svg><span>تم الإرسال · 10:17</span></span></span>
+                    </div>
+                </div>
+            </section>
+            <section class="ad-panel" id="ad-p3" data-scenario="3" data-durations="2200,1800,2400,1900,1800,3200">
+                <h3 class="ad-case">الطلبيات</h3>
+                <div class="ad-in">
+                    <div class="ad-msg">
+                        <span class="ad-avatar" aria-hidden="true">ن</span>
+                        <span class="ad-who"><span class="ad-from">شركة النور</span><span class="ad-subject">الطلبية رقم <bdi dir="ltr">2047</bdi></span></span>
+                        <span class="ad-time"><bdi dir="ltr">11:40</bdi></span>
+                        <span class="ad-badges"><span class="ad-badge" data-from="1" data-to="1" aria-hidden="true">مستلمة</span><span class="ad-badge" data-from="2" data-to="2" aria-hidden="true">قيد التحقق</span><span class="ad-badge is-risk" data-from="3" data-to="5" aria-hidden="true">بانتظار قراركم</span><span class="ad-badge is-ok" data-from="6">صحّحتموها بأنفسكم</span></span>
+                    </div>
+                    <table class="ad-order">
+                        <thead><tr><th scope="col">الصنف</th><th scope="col">الكمية</th></tr></thead>
+                        <tbody><tr class="ad-row-risk" data-flag="3-5"><td><span class="ad-flag" data-from="3" data-to="5" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-warning"></use></svg></span>رزم ورق A4</td><td><span class="ad-qty"><span class="ad-new" data-from="6">40</span><span class="ad-old" data-to="5" aria-hidden="true">400</span></span></td></tr><tr><td>خراطيش حبر أسود</td><td>6</td></tr><tr><td>ملفات بذراع</td><td>12</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="ad-out">
+                    <div class="ad-work">
+                        <span class="ad-label">الوكيل</span>
+                        <ul class="ad-log"><li class="ad-step"><span class="ad-ghost" data-to="1" aria-hidden="true"><i></i></span><span class="ad-real" data-from="2"><span class="ad-state"><svg class="icon ad-spin" data-from="2" data-to="2" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-circle-notch"></use></svg><svg class="icon ad-done is-risk" data-from="3" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-warning"></use></svg></span><span class="ad-line">جارٍ التحقق من الطلبية…</span></span></li></ul>
+                        <div class="ad-alert-slot"><span class="ad-ghost is-block" data-to="2" aria-hidden="true"><i></i><i></i></span><p class="ad-alert" data-from="3"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-warning"></use></svg><span><strong>كمية غير معتادة: 400 بدلًا من 40 في المتوسط.</strong> أوقفتُ الطلبية مؤقتًا. ماذا تريدون أن تفعلوا؟</span></p></div>
+                    </div>
+                    <div class="ad-bar">
+                        <span class="ad-actions" data-from="1" data-to="3" aria-hidden="true"><span class="ad-btn">اعتماد الطلبية</span></span><span class="ad-actions" data-from="4" data-to="5" aria-hidden="true"><span class="ad-btn is-go" data-ready="4" data-click="5"><span class="ad-btn-off">تصحيح إلى 40</span><span class="ad-btn-on">تصحيح إلى 40</span></span><span class="ad-btn">تأكيد 400</span><span class="ad-btn">رفض</span></span>
+                        <span class="ad-confirm" data-from="6"><span class="ad-ok-line"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-check"></use></svg><span>صُحّحت الطلبية إلى 40 · لم يُعتمد شيء دون موافقتكم</span></span></span>
+                    </div>
+                </div>
+            </section>
+            </div>
+            </div>
+            <span class="ad-cursor" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="../site/images/icons.svg#ph-cursor"></use></svg></span>
+        </figure>
+
+
+            <div class="approach-steps">
+                <div class="step animate-scale">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>التحليل والتدقيق</h3>
+                        <p>فهم متعمق لعملياتك وتحديد فرص التحسين.</p>
+                    </div>
+                </div>
+
+                <div class="step animate-scale">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>تصميم مخصص</h3>
+                        <p>تطوير حلول شخصية تتماشى مع أهدافك الاستراتيجية.</p>
+                    </div>
+                </div>
+
+                <div class="step animate-scale">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>النشر والتدريب</h3>
+                        <p>تكامل سلس ومرافقة لفرقك لضمان تبني ناجح للتقنية.</p>
+                    </div>
+                </div>
+
+                <div class="step animate-scale">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>التحسين المستمر</h3>
+                        <p>متابعة الأداء وتعديلات لتعظيم العائد على الاستثمار.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="avantages">
+        <div class="section-header animate">
+            <div class="section-label">مزايا العملاء</div>
+            <h2>تحول رقمي قابل للقياس</h2>
+            <p class="subtitle">يلاحظ عملاؤنا نتائج ملموسة منذ الأسابيع الأولى: توفير في الوقت، تقليل الأخطاء، وفرق عمل أكثر سعادة.</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+                <h3>تحسين الإنتاجية</h3>
+                <p>زيادة متوسطة بنسبة 40% في الإنتاجية بفضل أتمتة المهام المتكررة والمستهلكة للوقت.</p>
+            </div>
+
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
+                <h3>ابتكار استراتيجي</h3>
+                <p>حرر وقتًا للابتكار. تركز فرقك الآن على المهام ذات القيمة المضافة العالية.</p>
+            </div>
+
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                <h3>استشارات استراتيجية</h3>
+                <p>مرافقة شخصية لتحديد وتحقيق أهداف التحول الرقمي الخاصة بك مع مؤشرات أداء قابلة للقياس.</p>
+            </div>
+
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.611 1.611a2.404 2.404 0 0 1-1.704.706 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.404 2.404 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.404 2.404 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg></div>
+                <h3>تكامل سلس</h3>
+                <p>حلول مصممة لتندمج تمامًا مع نظامك التكنولوجي الحالي دون انقطاع.</p>
+            </div>
+
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <h3>أمان وامتثال</h3>
+                <p>احترام معايير RGPD وتأمين كامل لبياناتك الحساسة وفق أفضل الممارسات في القطاع.</p>
+            </div>
+
+            <div class="benefit-item animate-scale">
+                <div class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+                <h3>عائد استثمار سريع</h3>
+                <p>عائد على الاستثمار يُلاحظ في المتوسط خلال أقل من 6 أشهر بفضل تحسين التكاليف التشغيلية.</p>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <nav class="mq-barre" aria-label="Maquettes" data-lang="ar"></nav>
+    <script src="../site/js/animations.js" defer></script>
+    <!-- Proposé pour le Build : js/demo.js -->
+    <script src="../commun/demo.js" defer></script>
+    <script src="../commun/maquette.js" defer></script>
+</body>
+</html>
