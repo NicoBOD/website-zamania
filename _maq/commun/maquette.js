@@ -13,7 +13,7 @@
     const url = (m, l, t) => `${racine}${m}/${l}.html?theme=${t}`;
     const lien = (txt, href, actif) => `<a href="${href}"${actif ? ' aria-current="true"' : ''}>${txt}</a>`;
     nav.innerHTML = [
-        ['M1', 'M2', 'M3'].map(m => lien(m, url(m, lang, theme), m === mq)).join(''),
+        ['M1', 'M2', 'M3', 'M3v2'].map(m => lien(m === 'M3v2' ? 'M3 v2' : m, url(m, lang, theme), m === mq)).join(''),
         ['fr', 'ar'].map(l => lien(l.toUpperCase(), url(mq, l, theme), l === lang)).join(''),
         lien('Sombre', url(mq, lang, 'dark'), theme === 'dark') + lien('Clair', url(mq, lang, 'light'), theme === 'light'),
         `<a href="${racine}index.html">Sommaire</a>`,

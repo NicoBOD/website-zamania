@@ -5,7 +5,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(execSync('npm root -g').toString().trim() + '/playwright');
 const ROOT = process.argv[2];
 const pages = ['index.html'];
-for (const M of ['M1', 'M2', 'M3']) for (const l of ['fr', 'ar']) for (const t of ['light', 'dark']) pages.push(`${M}/${l}.html?theme=${t}`);
+for (const M of ['M1', 'M2', 'M3', 'M3v2']) for (const l of ['fr', 'ar']) for (const t of ['light', 'dark']) pages.push(`${M}/${l}.html?theme=${t}`);
+const FILTRE = process.argv[3] ? new RegExp(process.argv[3]) : null;
+if (FILTRE) pages.splice(0, pages.length, ...pages.filter(x => FILTRE.test(x)));
 const b = await chromium.launch();
 let ko = 0; const lignes = [];
 for (const w of [390, 1440]) for (const pg of pages) {
@@ -42,7 +44,7 @@ for (const w of [390, 1440]) for (const pg of pages) {
     const t2 = await p.evaluate(() => document.documentElement.getAttribute('data-theme') || 'light');
     await p.goto(await p.getAttribute('.mq-barre a:not([aria-current]):text-matches("^(FR|AR)$")', 'href'), { waitUntil: 'load', timeout: 90000 });
     const d2 = await p.evaluate(() => document.documentElement.dir || 'ltr');
-    await p.goto(await p.getAttribute('.mq-barre a:not([aria-current]):text-matches("^M[123]$")', 'href'), { waitUntil: 'load', timeout: 90000 });
+    await p.goto(await p.getAttribute('.mq-barre a:not([aria-current]):text-matches("^M[123]$|^M3 v2$")', 'href'), { waitUntil: 'load', timeout: 90000 });
     const m2 = await p.evaluate(() => document.documentElement.dataset.maquette);
     r.bascule = (t2 !== r.theme && d2 !== r.dir && m2 !== r.maq) ? 'ok' : `KO ${t2}/${d2}/${m2}`;
     const okPolice = /Cormorant Garamond/.test(r.polices) && (r.dir === 'rtl' ? /Tajawal/.test(r.polices) : /Work Sans/.test(r.polices));
