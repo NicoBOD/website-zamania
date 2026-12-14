@@ -58,19 +58,16 @@
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* Cercle visuel du hero - ombre plus prononcée */
+/* Cercle visuel du hero : aplat sombre avec filet, sans lueur */
 [data-theme="dark"] .visual-circle {
-    box-shadow: 0 20px 60px rgba(201, 160, 95, 0.4);
+    background: #1a1f2e;
+    border: 1px solid #2d3748;
 }
 
-/* Effet de dégradé plus visible sur les cartes */
-[data-theme="dark"] .service-card:hover::before {
-    opacity: 0.08;
-}
-
-/* Effet de fond plus visible sur les étapes */
-[data-theme="dark"] .step:hover::before {
-    opacity: 0.15;
+/* Or sur fond sombre : numéros d'étape et icônes Avantages */
+[data-theme="dark"] .step-number,
+[data-theme="dark"] .benefit-icon {
+    color: var(--accent);
 }
 
 /* Bouton CTA principal - couleur inversée au survol */
@@ -221,7 +218,7 @@
 
 [data-theme="dark"] .faq-item:hover {
     border-color: rgba(201, 160, 95, 0.5);
-    box-shadow: 0 4px 20px rgba(201, 160, 95, 0.15);
+    box-shadow: var(--shadow-hover);
 }
 
 [data-theme="dark"] .faq-question:hover {

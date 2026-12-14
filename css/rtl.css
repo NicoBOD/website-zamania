@@ -27,12 +27,6 @@ html[dir="rtl"] .hero::before {
     left: -20%;
 }
 
-/* Les étapes de l'approche : Bordure colorée à droite */
-html[dir="rtl"] .step {
-    border-left: none;
-    border-right: 3px solid var(--accent);
-}
-
 html[dir="rtl"] .nav-links a::after {
     transform-origin: right;
 }
