@@ -1,6 +1,6 @@
 # AGENTS.md — Contrat de développement de `website-zamania`
 
-> **Source unique de vérité** pour tous les agents IA (`Lead-Architect`, `Builder`, `Reviewer-Merger`) et les humains intervenant sur `NicoBOD/website-zamania` (site public `https://zamania.fr`).
+> **Source unique de vérité** pour tous les agents IA (`Architecte`, `Codeur`, `Relecteur`) et les humains intervenant sur `NicoBOD/website-zamania` (site public `https://zamania.fr`).
 >
 > **Règles d'or :**
 > 1. **Toujours en français** : commits, PR, commentaires de revue et documentation (les pages `/en/` et `/ar/` gardent bien sûr leur langue cible).
@@ -71,14 +71,14 @@
   * Worktree isolé, branche `feat/<ticket-id>-<slug>` ou `fix/<ticket-id>-<slug>`, jamais de push direct sur `main`, jamais de `git push --force` (`--force-with-lease` uniquement après rebase).
   * Commits *Conventional Commits* en français ; PR `< 400` lignes de diff hors assets ; inclure `Closes <TICKET-ID>`.
 * **Rôles Multica :**
-  * **`Lead-Architect` (Spec) :** lit `AGENTS.md`, vérifie la parité FR/EN/AR si concernée, rédige la spec sans modifier de code.
-  * **`Builder` (Build) :** code en worktree isolé, valide `check_site.py` + `playwright-mcp` (max 5 essais sinon `Blocked`), ouvre la PR. Ne fusionne jamais.
-  * **`Reviewer-Merger` (Code Review & Merge auto) :** aucun commit de code, vérifie CI verte + parité + Playwright, publie `[Review #N/3]` (`[Blocker]`/`[Nitpick]`). Si `≥ 1 [Blocker]` et `N < 3` → `Build` ; si `N >= 3` → `Blocked` ; si `0 [Blocker]` et CI verte → `gh pr merge --squash --delete-branch` (webhook GitHub → `Done`).
+  * **`Architecte` (Spec) :** lit `AGENTS.md`, vérifie la parité FR/EN/AR si concernée, rédige la spec sans modifier de code.
+  * **`Codeur` (Build) :** code en worktree isolé, valide `check_site.py` + `playwright-mcp` (max 5 essais sinon `Blocked`), ouvre la PR. Ne fusionne jamais.
+  * **`Relecteur` (Code Review & Merge auto) :** aucun commit de code, vérifie CI verte + parité + Playwright, publie `[Review #N/3]` (`[Blocker]`/`[Nitpick]`). Si `≥ 1 [Blocker]` et `N < 3` → `Build` ; si `N >= 3` → `Blocked` ; si `0 [Blocker]` et CI verte → `gh pr merge --squash --delete-branch` (webhook GitHub → `Done`).
 * **Tickets de design (label `design`) : workflow Multica `Zamania-Design`** (projet `website-zamania (design)`) :
-  * `Lead-Architect-Web` (Spec, avec `impeccable`, section « Ce qui disparaît ou est réécrit » obligatoire) → **Maquettes** (escouade `Atelier-Visuel` : `Illustrateur-A` et `Illustrateur-B` proposent 3 images chacun avec Nano Banana 3 ; `Builder-Design` propose 2 ou 3 maquettes de mise en page ; aucun code du site) → **Choix de Nicolas** (étape humaine) → `Builder-Design` (Build : implémente uniquement la proposition choisie) → `Reviewer-Web` (Code Review : conformité **et** qualité ; un travail conforme mais médiocre est un `[Blocker]`) → **Validation design** (étape humaine) → **Fusion** → `Done`.
+  * `Architecte-Zamania` (Spec, avec `impeccable`, section « Ce qui disparaît ou est réécrit » obligatoire) → **Maquettes** (escouade `Atelier-Visuel` : `Illustrateur-A` et `Illustrateur-B` proposent 3 images chacun avec Nano Banana 3 ; `Codeur-Zamania` propose 2 ou 3 maquettes de mise en page ; aucun code du site) → **Choix de Nicolas** (étape humaine) → `Codeur-Zamania` (Build : implémente uniquement la proposition choisie) → `Relecteur-Zamania` (Code Review : conformité **et** qualité ; un travail conforme mais médiocre est un `[Blocker]`) → **Validation design** (étape humaine) → **Fusion** → `Done`.
   * **Un seul ticket visuel à la fois par fichier** : un ticket qui modifie les mêmes fichiers qu'un ticket visuel encore ouvert attend (relation « bloqué par »).
   * **Illustrations :** jamais dessinées à la main en SVG ; toujours produites par les Illustrateurs (skill `illustration-nano-banana`), livrées en WebP responsive.
-  * Le `Reviewer-Web` **ne fusionne jamais** une PR `design` en Code Review : si `0 [Blocker]` et CI verte, il passe le ticket en Validation design.
+  * Le `Relecteur-Zamania` **ne fusionne jamais** une PR `design` en Code Review : si `0 [Blocker]` et CI verte, il passe le ticket en Validation design.
   * **Porte `design-ok` :** seul Nicolas pose le label `design-ok` sur la PR, après avoir regardé les captures. En Fusion, l'agent vérifie la présence de `design-ok` et la CI verte avant `gh pr merge --squash --delete-branch` ; sinon, aucune fusion.
   * Les tickets techniques (sans label `design`) restent dans le workflow `Dev-Autonome` (fusion automatique inchangée).
 
