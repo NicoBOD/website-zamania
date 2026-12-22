@@ -7,7 +7,15 @@
         <atom:link href="https://zamania.fr/ar/feed.xml" rel="self" type="application/rss+xml"/>
         <description>أتمتة الذكاء الاصطناعي للشركات الصغيرة والمتوسطة: تحليلات وحالات استخدام وممارسات عملية.</description>
         <language>ar</language>
-        <lastBuildDate>Sun, 08 Nov 2026 08:00:00 +0200</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 08:00:00 +0200</lastBuildDate>
+        <item>
+            <title>لوحة قيادة المدير: ملخص تلقائي بالذكاء الاصطناعي كل صباح اثنين</title>
+            <link>https://zamania.fr/ar/blog/tableau-bord-dirigeant-synthese-automatique-ia.html</link>
+            <guid isPermaLink="true">https://zamania.fr/ar/blog/tableau-bord-dirigeant-synthese-automatique-ia.html</guid>
+            <description>وداعا لتصدير الجداول كل يوم اثنين: وكيل ذكاء اصطناعي يجمع مؤشراتكم الرئيسية ويكتب ملخصا بالتنبيهات التي يجب على الإدارة معالجتها أولا.</description>
+            <enclosure url="https://zamania.fr/images/blog/img-tableau-bord-dirigeant-synthese-automatique-ia.jpg" type="image/jpeg" length="0"/>
+            <pubDate>Tue, 22 Dec 2026 08:00:00 +0200</pubDate>
+        </item>
         <item>
             <title>نظام CRM ونظام ERP لا يتحدثان معاً: كلفة البيانات المتضاربة وكيف يوحّد وكيل ذكاء اصطناعي أنظمتكم</title>
             <link>https://zamania.fr/ar/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html</link>
