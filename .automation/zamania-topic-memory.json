@@ -1,7 +1,7 @@
 {
   "project": "zamania-blog",
   "version": 1,
-  "updated_at": "2026-12-10T15:30:00+00:00",
+  "updated_at": "2026-12-22T00:21:11+00:00",
   "rules": {
     "recent_window": 2,
     "history_window": 6,
@@ -535,6 +535,30 @@
         "fr": "https://zamania.fr/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html",
         "en": "https://zamania.fr/en/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html",
         "ar": "https://zamania.fr/ar/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html"
+      }
+    },
+    {
+      "slug": "tableau-bord-dirigeant-synthese-automatique-ia",
+      "published_at": "2026-12-22T00:25:00Z",
+      "title_fr": "Tableau de bord dirigeant : passez des exports Excel du lundi matin à une synthèse décisionnelle automatique",
+      "summary_fr": "Le dirigeant reçoit chaque lundi une vue unique de l'activité, avec les alertes utiles, sans passer une demi-journée à assembler des tableaux.",
+      "angle": "Un agent IA consolide chaque semaine les chiffres de vos outils (CRM, facturation, planning, support) et rédige une synthèse argumentée avec les écarts à traiter en priorité.",
+      "business_positioning": "Gain de temps de direction et décisions plus rapides ; ROI mesuré en heures de pilotage récupérées et en anomalies détectées plus tôt.",
+      "theme_family": "executive-reporting-synthesis",
+      "angle_family": null,
+      "keywords": [
+        "reporting automatique",
+        "tableau de bord dirigeant",
+        "pilotage PME",
+        "synthèse IA",
+        "KPI"
+      ],
+      "proposal_date": "2026-12-01",
+      "choice": "1",
+      "links": {
+        "fr": "https://zamania.fr/blog/tableau-bord-dirigeant-synthese-automatique-ia.html",
+        "en": "https://zamania.fr/en/blog/tableau-bord-dirigeant-synthese-automatique-ia.html",
+        "ar": "https://zamania.fr/ar/blog/tableau-bord-dirigeant-synthese-automatique-ia.html"
       }
     }
   ]

@@ -7,7 +7,15 @@
         <atom:link href="https://zamania.fr/en/feed.xml" rel="self" type="application/rss+xml"/>
         <description>AI automation for SMBs: insights, use cases and best practices to save time and protect your margins.</description>
         <language>en</language>
-        <lastBuildDate>Sun, 08 Nov 2026 08:00:00 +0200</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 08:00:00 +0200</lastBuildDate>
+        <item>
+            <title>Executive dashboard: an automatic AI-written summary every Monday morning</title>
+            <link>https://zamania.fr/en/blog/tableau-bord-dirigeant-synthese-automatique-ia.html</link>
+            <guid isPermaLink="true">https://zamania.fr/en/blog/tableau-bord-dirigeant-synthese-automatique-ia.html</guid>
+            <description>No more Monday spreadsheet exports: an AI agent consolidates your key indicators and writes a summary with the alerts leadership should handle first.</description>
+            <enclosure url="https://zamania.fr/images/blog/img-tableau-bord-dirigeant-synthese-automatique-ia.jpg" type="image/jpeg" length="0"/>
+            <pubDate>Tue, 22 Dec 2026 08:00:00 +0200</pubDate>
+        </item>
         <item>
             <title>CRM and ERP Out of Sync: The Cost of Conflicting Data and How an AI Agent Reconciles Your Systems</title>
             <link>https://zamania.fr/en/blog/crm-erp-donnees-contradictoires-agent-ia-reconciliation.html</link>
